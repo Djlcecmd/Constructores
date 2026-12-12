@@ -84,9 +84,9 @@ const PAL=['#f5b73b','#4fa3e8','#e0705f','#6fcf7f','#b98be0','#e0b97a','#6ccdc4'
 const nm=d=>N[d]||(d>=28e6?'Héroe especial':d>=26e6?'Hechizo especial':d>=4e6?'Tropa especial':'Edificio especial'),now=()=>Date.now()/1000,p2=n=>String(n).padStart(2,'0');
 let S={acc:[],set:{sz:1,wake:0,lt:null,al:[30],ck:22,hp:23},tab:'t',ft:{c:1,l:1,h:1,g:1,b:1},fa:null},MD={},W=null,NX=0;
 try{const r=JSON.parse(localStorage.getItem('cot'));if(r){S.acc=r.acc||[];Object.assign(S.set,r.set)}}catch(e){}
-S.acc.forEach(a=>{a.b=Math.min(7,a.b);a.l=Math.min(2,a.l)});
+S.acc.forEach(a=>{a.b=Math.min(7,a.b);a.l=Math.min(2,a.l)});S.set.ck=22;S.set.hp=23;
 if(S.set.lt==null)S.set.lt=matchMedia('(prefers-color-scheme: light)').matches?1:0;
-const sv=()=>{try{localStorage.setItem('cot',JSON.stringify({acc:S.acc,set:S.set}))}catch(e){}};
+const sv=np=>{try{localStorage.setItem('cot',JSON.stringify({acc:S.acc,set:S.set}))}catch(e){}if(!np)push()};
 function fl(s){if(s<=0)return'¡Listo!';const d=s/86400|0,h=s%86400/3600|0,m=s%3600/60|0;return d?`${d}d ${h}h ${m}min`:h?`${h}h ${m}min`:m?`${m}min`:`${s|0}s`}
 function fs(s){if(s<=0)return'Listo';const d=s/86400|0,h=s%86400/3600|0,m=s%3600/60|0;return d?`${d}d ${h}h`:h?`${h}h`:m?`${m}min`:`${s|0}s`}
 const fc=s=>{s=Math.max(0,s|0);return`${p2(s/3600|0)}:${p2(s%3600/60|0)}:${p2(s%60)}`};
@@ -120,7 +120,30 @@ return 'Error '+s+rs}
 if(e instanceof TypeError)return 'Sin conexión o el navegador bloqueó la petición. Si usas Brave, desactiva los escudos para esta página o prueba en Chrome.';
 return 'Error inesperado: '+((e&&e.message)||e)}
 const GSM=()=>/^https:\/\/script\.google(usercontent)?\.com\//.test((S.set.px||'').trim());
-async function api(a){const GS=GSM(),T=a.tok||S.set.tok;if(!T&&!GS)return;const b=((S.set.px||'').trim().split('?')[0]||'https://cocproxy.royaleapi.dev/v1').replace(/\/$/,'');
+const GSU=()=>GSM()?(S.set.px||'').trim().split('?')[0]:'';
+let SYN=0;
+function push(now){const u=GSU();if(!u)return;S.set.dirty=1;try{localStorage.setItem('cot',JSON.stringify({acc:S.acc,set:S.set}))}catch(e){}clearTimeout(SYN);SYN=setTimeout(up,now?0:1500)}
+async function up(){const u=GSU();if(!u)return;if(!S.acc.length&&!S.set.sts){delete S.set.dirty;return}
+try{const ts=Date.now(),acc=S.acc.map(a=>{const c={...a};delete c.tok;return c});const r=await fetch(u,{method:'POST',body:JSON.stringify({ts,acc})});const j=JSON.parse(await r.text());if(j.error)throw 0;S.set.sts=ts;delete S.set.dirty;sv(1)}catch(e){msg('⚠ No se pudieron subir los cambios; se reintentará',6000)}}
+async function pull(){const u=GSU();if(!u)return;if(S.set.dirty)return up();
+try{const r=await fetch(u+'?a=get'),j=JSON.parse(await r.text());if(j.error)throw 0;
+if(!j.ts){if(S.acc.length)push(1);return}
+if(!S.set.sts&&S.acc.length){const m=new Map((j.acc||[]).map(a=>[a.tag,a]));S.acc.forEach(a=>{const o=m.get(a.tag);if(!o||(a.ts||0)>(o.ts||0))m.set(a.tag,a)});S.acc=[...m.values()];S.set.sts=j.ts;sv(1);push(1);R();msg('☁ Cuentas unidas y sincronizadas');return}
+if(j.ts>(S.set.sts||0)&&j.acc){S.acc=j.acc;S.set.sts=j.ts;sv(1);R();msg('☁ Cuentas sincronizadas')}else if(S.tab=='s')msg('☁ Ya está al día')}catch(e){msg('⚠ No se pudo sincronizar',6000)}}
+async function scan(){const u=GSU();if(!u){S.sc={err:'Pega primero la URL de tu Apps Script.'};return R()}
+const t=(S.sq||'').replace('#','').trim().toUpperCase();if(!t){S.sc={err:'Escribe una etiqueta.'};return R()}
+S.sc=null;S.scl=1;R();
+try{const r=await fetch(u+'?tag='+encodeURIComponent(t)),j=JSON.parse(await r.text());if(j.error)throw{st:j.status,rs:j.reason};S.sc=j}catch(e){S.sc={err:apiErr(e,{tag:'#'+t})}}
+S.scl=0;R()}
+document.addEventListener('input',e=>{if(e.target.id=='sq')S.sq=e.target.value});
+const HRN={'Barbarian King':'Rey','Archer Queen':'Reina','Grand Warden':'Centinela','Royal Champion':'Campeona','Minion Prince':'Príncipe'},RLS={member:'Miembro',admin:'Veterano',coLeader:'Colíder',leader:'Líder'};
+function scH(){const j=S.sc;if(S.scl)return'<div class="sm">Consultando…</div>';if(!j)return'';if(j.err)return`<div class="sm" style="color:#ef7d6e">${esc(j.err)}</div>`;
+const L=j.leagueTier||j.league,hm=x=>(x||[]).filter(h=>h.village!='builderBase'&&!/^Super /.test(h.name)),mx=x=>{const h=hm(x);return h.length?h.filter(y=>y.level>=y.maxLevel).length+' de '+h.length+' al máximo':''},
+rw=(k,v)=>v==null||v===''?'':`<div style="display:flex;justify-content:space-between;gap:10px;padding:3px 0"><span class="mu">${k}</span><b style="text-align:right">${esc(String(v))}</b></div>`;
+const he=hm(j.heroes).map(h=>(HRN[h.name]||h.name)+' '+h.level+'/'+h.maxLevel).join(' · '),cl=j.clan?j.clan.name+' ('+j.clan.tag+') · nivel '+j.clan.clanLevel:'Sin clan';
+return`<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><b style="font-size:1.15em">${esc(j.name)}</b><small>${esc(j.tag)}</small>${lgB({lgn:L&&L.name&&!/unranked/i.test(L.name)?L.name:'',lgi:(L&&L.iconUrls&&(L.iconUrls.small||L.iconUrls.medium))||''})}</div>`
++rw('Ayuntamiento',j.townHallLevel?'TH'+j.townHallLevel+(j.townHallWeaponLevel?' · arma '+j.townHallWeaponLevel:''):'')+rw('Nivel de experiencia',j.expLevel)+rw('Trofeos',j.trophies!=null?j.trophies+' (récord '+j.bestTrophies+')':'')+rw('Clan',cl)+rw('Rol',RLS[j.role]||j.role)+rw('Guerra',j.warPreference=='in'?'Participa':j.warPreference=='out'?'No participa':'')+rw('Estrellas de guerra',j.warStars)+rw('Ataques / defensas ganadas',j.attackWins!=null?j.attackWins+' / '+j.defenseWins:'')+rw('Donaciones (da / recibe)',j.donations!=null?j.donations+' / '+j.donationsReceived:'')+rw('Aportes a la capital',j.clanCapitalContributions)+rw('Base del constructor',j.builderHallLevel?'Taller nivel '+j.builderHallLevel+' · '+(j.builderBaseTrophies||0)+' trofeos':'')+rw('Héroes',he)+rw('Héroes al máximo',mx(j.heroes))+rw('Tropas',mx(j.troops))+rw('Hechizos',mx(j.spells))+rw('Etiquetas',(j.labels||[]).map(l=>l.name).join(', '))}
+async function api(a){const GS=GSM(),T=a.tok||S.set.tok;if(!T&&!GS){msg('⚠ Pega la URL de tu Apps Script en Ajustes');return}const b=((S.set.px||'').trim().split('?')[0]||'https://cocproxy.royaleapi.dev/v1').replace(/\/$/,'');
 try{const r=GS?await fetch(b+'?tag='+encodeURIComponent(a.tag.replace('#',''))):await fetch(b+'/players/%23'+a.tag.replace('#',''),{headers:{Authorization:'Bearer '+T}});if(!r.ok){let rs='';try{const e=await r.json();rs=e.reason||e.message||''}catch(_){}throw{st:r.status,rs}}const tx=await r.text();let j;try{j=JSON.parse(tx)}catch(_){throw{st:-1,rs:''}}if(j.error)throw{st:j.status,rs:j.reason};const L=j.leagueTier||j.league;
 if(j.name&&!a.cn)a.name=j.name;if(L&&L.name&&!/unranked/i.test(L.name)){a.lgn=L.name;a.lgi=(L.iconUrls&&(L.iconUrls.small||L.iconUrls.medium||L.iconUrls.tiny||L.iconUrls.large))||'';const c=lcap(L.name);if(c){a.lm=c;a.la=1}else a.la=0}else{a.la=0;delete a.lgn;delete a.lgi}sv();R();msg('✅ API: '+(j.name||a.tag)+(a.lgn?' · '+lgEs(a.lgn)+(a.la?' · '+a.lm+' ataques/sem':''):' · sin liga'))}catch(e){msg('⚠ '+apiErr(e,a),10000)}}
 function msg(t,ms){const d=document.createElement('div');d.textContent=t;$('#ts').append(d);setTimeout(()=>d.remove(),ms||4000)}
@@ -137,7 +160,7 @@ if(o){const{b,...q}=p;Object.assign(o,q,{man:{},hb:{}});delete o.pb;delete o.pl;
 else S.acc.push({...p,tag:j.tag,name:name||j.tag,col:PAL[S.acc.length%PAL.length],l:1,man:{},d:{}});
 const A1=o||S.acc[S.acc.length-1];if(tok)A1.tok=tok;if(name)A1.cn=1;sv();closeM();R();api(A1);msg('✅ '+(o?'Actualizada: ':'Añadida: ')+(name||(o?o.name:j.tag)));return 1}
 function openM(k,i){MD={k,i};$('#md').classList.remove('hide');$('#mt').textContent={add:'Añadir / actualizar cuenta',ren:'Renombrar',tok:'Token de API de esta cuenta',exp:'Exportar (copia este texto)',imp:'Importar copia de seguridad'}[k];
-$('#nm').classList.toggle('hide',k!='add'&&k!='ren');$('#tk').classList.toggle('hide',k!='add'&&k!='tok');$('#tk').value=k=='tok'?(S.acc[i].tok||''):'';$('#ta').classList.toggle('hide',k=='ren'||k=='tok');$('#ta').value=k=='exp'?JSON.stringify({acc:S.acc,set:S.set}):'';$('#nm').value=k=='ren'?S.acc[i].name:'';
+$('#nm').classList.toggle('hide',k!='add'&&k!='ren');$('#tk').classList.add('hide');$('#tk').value=k=='tok'?(S.acc[i].tok||''):'';$('#ta').classList.toggle('hide',k=='ren'||k=='tok');$('#ta').value=k=='exp'?JSON.stringify({acc:S.acc,set:S.set}):'';$('#nm').value=k=='ren'?S.acc[i].name:'';
 if(k=='exp'){try{navigator.clipboard.writeText($('#ta').value).then(()=>msg('📋 Copiado'))}catch(e){}}}
 const closeM=()=>$('#md').classList.add('hide');
 $('#ta').addEventListener('paste',e=>{if(MD.k=='exp')return;const t=(e.clipboardData||window.clipboardData).getData('text');if(t){e.preventDefault();load(t,$('#nm').value.trim(),$('#tk').value.trim())}});
@@ -163,14 +186,13 @@ return`<div class="card"><div class="ah"><div><b style="color:${a.col}">${esc(a.
 <div class="st"><span class="g">${ic(IC.bld,16)} ${a.b}</span><button data-a="b-" data-i="${i}">−</button><button data-a="b+" data-i="${i}">+</button><span class="lb">${ic(IC.lab,16)} ${a.l}</span><button data-a="l-" data-i="${i}">−</button><button data-a="l+" data-i="${i}">+</button></div>
 <div class="sm">TH${a.th||'?'}${a.hr&&a.hr.length?' · '+esc(a.hr.map(sh).join(' · ')):''}</div>
 <div class="pg">${pl('ck','Torre del reloj',IC.ck,'#5ec8e5',ck)}${hs}</div>
-<div class="btns"><button data-a="lg" data-i="${i}">🏆 Liga ${d.lg}/${LM(a)} sem.</button><button data-a="m-" data-i="${i}">−</button><button data-a="m+" data-i="${i}">+</button><button class="chip" data-a="tok" data-i="${i}" style="color:${(a.tok||S.set.tok||GSM())?'var(--ok)':'var(--mu)'}">${(a.tok||S.set.tok||GSM())?'API':'Sin API'}</button><button data-a="ren" data-i="${i}">Renombrar</button><button class="dg" data-a="del" data-i="${i}">Eliminar</button></div></div>`}).join('')||'<div class="card">Aún no hay cuentas. Copia el JSON en el juego y toca Añadir cuenta.</div>'}
+<div class="btns"><button data-a="lg" data-i="${i}">🏆 Liga ${d.lg}/${LM(a)} sem.</button><button data-a="m-" data-i="${i}">−</button><button data-a="m+" data-i="${i}">+</button><button class="chip" data-a="tok" data-i="${i}" style="color:${(a.tok||S.set.tok||GSM())?'var(--ok)':'var(--mu)'}">↻ Liga</button><button data-a="ren" data-i="${i}">Renombrar</button><button class="dg" data-a="del" data-i="${i}">Eliminar</button></div></div>`}).join('')||'<div class="card">Aún no hay cuentas. Copia el JSON en el juego y toca Añadir cuenta.</div>'}
 function vS(){const s=S.set,sw=(k,v)=>`<button class="sw ${v?'on':''}" data-a="${k}"><i></i></button>`,st=(k,v)=>`<div class="cnt chs"><button data-a="${k}-">−</button><b>${v} h</b><button data-a="${k}+">+</button></div>`;
 return`<div class="card"><b>Tamaño del texto</b><div class="chs" style="margin-top:8px">${[['Pequeño',.9],['Normal',1],['Grande',1.15]].map(([l,v])=>`<button class="chb ${s.sz==v?'on':''}" data-a="sz" data-v="${v}">${l}</button>`).join('')}</div></div>
-<div class="card r2"><div><b>Mantener pantalla encendida</b><div class="sm">Mientras la página esté abierta.</div></div>${sw('wake',s.wake)}</div>
 <div class="card r2"><b>Tema claro</b>${sw('lt',s.lt)}</div>
 <h3>ALERTAS DE FINALIZACIÓN</h3><div class="sm" style="margin-bottom:8px">Avisos mientras la página esté abierta (selección múltiple).</div><div class="chs">${[[0,'Ahora'],[30,'30s'],[60,'1m'],[300,'5m'],[600,'10m'],[1800,'30m']].map(([v,l])=>`<button class="chb ${s.al.includes(v)?'on':''}" data-a="al" data-v="${v}">${l}</button>`).join('')}</div>
-<h3>COOLDOWNS MANUALES</h3><div class="card r2"><div><b>Torre del reloj</b><div class="sm">Horas al marcarla usada a mano.</div></div>${st('k',s.ck)}</div><div class="card r2"><div><b>Ayudantes</b><div class="sm">Horas al marcarlos usados a mano.</div></div>${st('h',s.hp)}</div>
-<h3>API DE CLASH OF CLANS</h3><div class="card"><input data-s="tok" placeholder="Token global (opcional)" value="${esc(s.tok||'')}" style="width:100%"><input data-s="px" placeholder="URL de tu Apps Script (o proxy; por defecto https://cocproxy.royaleapi.dev/v1)" value="${esc(s.px||'')}" style="width:100%;margin-top:8px"><div class="sm" style="margin-top:6px">Con token, la liga y el límite semanal se sincronizan solos al importar. Crea tu clave en developer.clashofclans.com con la IP 45.79.218.79 (proxy de RoyaleAPI). Si falla, el límite queda manual.</div></div><h3>EXPORTAR / IMPORTAR</h3><div class="sm" style="margin-bottom:8px">Copia todas las cuentas para moverlas a otro dispositivo.</div><div class="btns"><button data-a="exp">⬆ Exportar (copiar)</button><button data-a="imp">⬇ Importar</button></div>`}
+<h3>SINCRONIZACIÓN Y LIGA</h3><div class="card"><input data-s="px" placeholder="URL de tu Apps Script (termina en /exec)" value="${esc(s.px||'')}" style="width:100%"><div class="sm" style="margin-top:6px">Con la URL, tus cuentas se guardan en tu Google Drive y se sincronizan solas entre dispositivos; la liga se consulta por la API. ${s.px?(s.dirty?'Cambios pendientes de subir.':s.sts?'Última sincronización: '+fdd(s.sts/1000)+'.':''):''}</div><div class="btns" style="margin-top:8px"><button data-a="sy">☁ Sincronizar ahora</button></div></div>
+<h3>CONSULTAR JUGADOR</h3><div class="card"><input id="sq" placeholder="Etiqueta, ej. #GRUQ0PVJG" value="${esc(S.sq||'')}" style="width:100%"><div class="btns" style="margin-top:8px"><button data-a="sc">🔎 Consultar</button></div><div style="margin-top:8px">${scH()}</div></div>`}
 function ap(){document.documentElement.style.fontSize=S.set.sz*16+'px';document.documentElement.dataset.theme=S.set.lt?'light':'dark'}
 function R(){S.acc.forEach(a=>{a.hp=fixHp(a.hp||[])});ap();$('#main').innerHTML=S.tab=='t'?vT():S.tab=='c'?vC():vS();document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v==S.tab));tick()}
 function tick(){const n=now();document.querySelectorAll('[data-e][data-f]').forEach(e=>{const r=e.dataset.e-n,f=e.dataset.f;e.textContent=f=='c'?fc(r):f=='a'?fs(Math.max(1,-r)):f=='s'?fs(r):fl(r);if(f!='c'&&f!='a')e.classList.toggle(e.dataset.c||'ok',r<=0)});
@@ -181,9 +203,9 @@ async function wl(){try{if(S.set.wake&&navigator.wakeLock)W=await navigator.wake
 let arm=null,LP=0,LT=0,LI=-1,LA=0;
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const k=b.dataset.a,v=b.dataset.v,i=+b.dataset.i,a=S.acc[i],n=now(),s=S.set;
 if(k=='tab')S.tab=v;else if(k=='ft')S.ft[v]=S.ft[v]?0:1;else if(k=='fa')S.fa=v||null;
-else if(k=='quick')return quick();else if(k=='add'||k=='exp'||k=='imp')return openM(k);else if(k=='x')return closeM();
+else if(k=='quick')return quick();else if(k=='add'||k=='exp'||k=='imp')return openM(k);else if(k=='x')return closeM();else if(k=='sy')return pull();else if(k=='sc')return scan();
 else if(k=='ok'){if(MD.k=='ren'){S.acc[MD.i].name=$('#nm').value.trim()||S.acc[MD.i].name;S.acc[MD.i].cn=1;sv();closeM()}else if(MD.k=='tok'){const a=S.acc[MD.i];a.tok=$('#tk').value.trim();if(!a.tok)delete a.tok;closeM();api(a)}else if(MD.k=='exp')closeM();else if(!load($('#ta').value,$('#nm').value.trim(),$('#tk').value.trim()))return}
-else if(k=='ren')return openM('ren',i);else if(k=='tok')return openM('tok',i);
+else if(k=='ren')return openM('ren',i);else if(k=='tok')return api(S.acc[i]);
 else if(k=='del'){if(arm!=i){arm=i;b.textContent='¿Seguro? Toca otra vez';return}arm=null;S.acc.splice(i,1)}
 else if(k=='b+')a.b=Math.min(7,a.b+1);else if(k=='b-')a.b=Math.max(0,a.b-1);else if(k=='l+')a.l=Math.min(2,a.l+1);else if(k=='l-')a.l=Math.max(0,a.l-1);
 else if(k=='up'||k=='dn'){const j=k=='up'?i-1:i+1;[S.acc[i],S.acc[j]]=[S.acc[j],S.acc[i]]}
@@ -199,11 +221,11 @@ else if(k=='al'){const x=+v,j=s.al.indexOf(x);j<0?s.al.push(x):s.al.splice(j,1);
 else if(k=='k-')s.ck=Math.max(1,s.ck-1);else if(k=='k+')s.ck++;else if(k=='h-')s.hp=Math.max(1,s.hp-1);else if(k=='h+')s.hp++;
 sv();R()});
 document.addEventListener('toggle',e=>{if(e.target.id=='cmp')S.co=e.target.open;if(e.target.id=='sm')S.sc=!e.target.open},true);
-document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.s;if(k){S.set[k]=e.target.value.trim();sv()}});
+document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.s;if(k){S.set[k]=e.target.value.trim();sv(1);if(k=='px')pull()}});
 document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('[data-a=lg]');if(!b)return;LP=0;clearTimeout(LT);LT=setTimeout(()=>{LP=1;const a=S.acc[+b.dataset.i];if(a){const d=dd(a);d.lg=Math.max(0,d.lg-1);sv();R()}},550)});
 ['pointerup','pointercancel'].forEach(t=>document.addEventListener(t,()=>clearTimeout(LT)));
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
-R();setInterval(()=>{tick();chk();if(S.tab=='t'&&NX&&now()>=NX)R()},1000);
+R();setInterval(()=>{tick();chk();if(S.tab=='t'&&NX&&now()>=NX)R()},1000);pull();document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull()});
 </script>
 </body>
 </html>
