@@ -121,15 +121,16 @@ if(e instanceof TypeError)return 'Sin conexión o el navegador bloqueó la petic
 return 'Error inesperado: '+((e&&e.message)||e)}
 const GSM=()=>/^https:\/\/script\.google(usercontent)?\.com\//.test((S.set.px||'').trim());
 const GSU=()=>GSM()?(S.set.px||'').trim().split('?')[0]:'';
+function synErr(e){if(e instanceof TypeError)return'sin conexión o el navegador bloqueó la petición.';if(e&&e.rs!=null)return'el script respondió «'+(e.rs||'error')+'». Revisa permisos de Drive y que la nueva versión esté implementada.';return'el script no devolvió datos válidos. Revisa que la URL sea la de la implementación actualizada (termina en /exec) y que ejecutaste doGet para dar permisos.'}
 let SYN=0;
 function push(now){const u=GSU();if(!u)return;S.set.dirty=1;try{localStorage.setItem('cot',JSON.stringify({acc:S.acc,set:S.set}))}catch(e){}clearTimeout(SYN);SYN=setTimeout(up,now?0:1500)}
 async function up(){const u=GSU();if(!u)return;if(!S.acc.length&&!S.set.sts){delete S.set.dirty;return}
-try{const ts=Date.now(),acc=S.acc.map(a=>{const c={...a};delete c.tok;return c});const r=await fetch(u,{method:'POST',body:JSON.stringify({ts,acc})});const j=JSON.parse(await r.text());if(j.error)throw 0;S.set.sts=ts;delete S.set.dirty;sv(1)}catch(e){msg('⚠ No se pudieron subir los cambios; se reintentará',6000)}}
+try{const ts=Date.now(),acc=S.acc.map(a=>{const c={...a};delete c.tok;return c});const r=await fetch(u,{method:'POST',body:JSON.stringify({ts,acc})});const j=JSON.parse(await r.text());if(j.error)throw{rs:j.reason};S.set.sts=ts;delete S.set.dirty;sv(1)}catch(e){msg('⚠ No se pudo subir: '+synErr(e),10000)}}
 async function pull(){const u=GSU();if(!u)return;if(S.set.dirty)return up();
-try{const r=await fetch(u+'?a=get'),j=JSON.parse(await r.text());if(j.error)throw 0;
+try{const r=await fetch(u+'?a=get'),j=JSON.parse(await r.text());if(j.error)throw{rs:j.reason};
 if(!j.ts){if(S.acc.length)push(1);return}
 if(!S.set.sts&&S.acc.length){const m=new Map((j.acc||[]).map(a=>[a.tag,a]));S.acc.forEach(a=>{const o=m.get(a.tag);if(!o||(a.ts||0)>(o.ts||0))m.set(a.tag,a)});S.acc=[...m.values()];S.set.sts=j.ts;sv(1);push(1);R();msg('☁ Cuentas unidas y sincronizadas');return}
-if(j.ts>(S.set.sts||0)&&j.acc){S.acc=j.acc;S.set.sts=j.ts;sv(1);R();msg('☁ Cuentas sincronizadas')}else if(S.tab=='s')msg('☁ Ya está al día')}catch(e){msg('⚠ No se pudo sincronizar',6000)}}
+if(j.ts>(S.set.sts||0)&&j.acc){S.acc=j.acc;S.set.sts=j.ts;sv(1);R();msg('☁ Cuentas sincronizadas')}else if(S.tab=='s')msg('☁ Ya está al día')}catch(e){msg('⚠ No se pudo sincronizar: '+synErr(e),10000)}}
 async function scan(){const u=GSU();if(!u){S.sc={err:'Pega primero la URL de tu Apps Script.'};return R()}
 const t=(S.sq||'').replace('#','').trim().toUpperCase();if(!t){S.sc={err:'Escribe una etiqueta.'};return R()}
 S.sc=null;S.scl=1;R();
@@ -149,8 +150,8 @@ if(j.name&&!a.cn)a.name=j.name;if(L&&L.name&&!/unranked/i.test(L.name)){a.lgn=L.
 function msg(t,ms){const d=document.createElement('div');d.textContent=t;$('#ts').append(d);setTimeout(()=>d.remove(),ms||4000)}
 function parse(j){const ts=j.timestamp,t=[];
 for(const k in KT)(j[k]||[]).forEach(e=>{if(e.timer!=null)t.push({ty:KT[k],n:nm(e.data),lv:e.lvl,end:ts+e.timer})});
-const c=j.boosts&&j.boosts.clocktower_cooldown,th=(j.buildings||[]).find(e=>e.data==1000001);
-return{ts,t,ck:c!=null?ts+c:0,hp:(j.helpers||[]).map(e=>({n:HN[e.data]||'Ayudante especial',lv:e.lvl,end:e.helper_cooldown!=null?ts+e.helper_cooldown:0})),
+const c=j.boosts&&j.boosts.clocktower_cooldown,ctB=[].concat(j.buildings2||[],j.buildings||[]).some(e=>e.data==1000053),ct=(Array.isArray(j.buildings2)||Array.isArray(j.buildings))?(ctB||c!=null?1:0):undefined,th=(j.buildings||[]).find(e=>e.data==1000001);
+return{ts,t,ct,ck:c!=null?ts+c:0,hp:(j.helpers||[]).map(e=>({n:HN[e.data]||'Ayudante especial',lv:e.lvl,end:e.helper_cooldown!=null?ts+e.helper_cooldown:0})),
 b:Math.min(7,(j.buildings||[]).filter(e=>e.data==1000015).reduce((s,e)=>s+(e.cnt||1),0)||5),th:th?th.lvl:0,hr:(j.heroes||[]).map(e=>nm(e.data)+' '+e.lvl)}}
 function load(txt,name,tok){let j;try{j=JSON.parse(txt.slice(txt.indexOf('{'),txt.lastIndexOf('}')+1))}catch(e){msg('❌ No es un JSON válido o está incompleto');return 0}
 if(j.acc){S.acc=j.acc.map(a=>({...a,b:Math.min(7,a.b),l:Math.min(2,a.l)}));Object.assign(S.set,j.set||{});sv();R();msg('✅ Importado');return 1}
@@ -170,7 +171,7 @@ A.forEach(a=>ET(a).forEach(t=>{if(S.ft[t.ty])it.push({a,...t})}));it.sort((x,y)=
 let T=0,Wk=0,D=0,I=0;
 const rows=A.map(a=>{const B=Math.min(7,a.b),L=Math.min(2,a.l),c=ET(a).filter(t=>t.ty=='c'||t.ty=='h'),wk=c.filter(t=>t.end>n).length,dn=c.length-wk,lb=ET(a).filter(t=>t.ty=='l'&&t.end>n).length,id=Math.max(0,B-wk),
 ck=ce(a),la=a.hp.some((h,j)=>!h.ph&&/laborat/i.test(h.n)&&he(a,j)<=n)?1:0,ba=a.hp.some((h,j)=>!h.ph&&/constructor/i.test(h.n)&&he(a,j)<=n)?1:0,ht=a.hp.filter(h=>!h.ph&&/laborat|constructor/i.test(h.n)).length,hc=la&&ba?'red':ba?'or':la?'lil':'mu';T+=B;Wk+=wk;D+=dn;I+=id;
-const d=dd(a),ix=S.acc.indexOf(a),cap=LM(a);return`<div class="tr"><b data-a="po" data-v="${esc(a.tag)}" style="color:${a.col};cursor:pointer">${esc(a.name)}${potB(a,'c')}${potB(a,'l')}</b><span class="${n-a.ts>=86400?'old':'mu'}" data-e="${a.ts}" data-f="a"></span><span class="${wk<B?'or':''}">${wk}/${B}</span><span class="${lb<L?'or':''}">${lb}/${L}</span><span ${ck>n?`data-e="${ck}" data-f="s" data-c="or"`:'class="or"'}>${ck>n?'':'✔'}</span><span class="${hc}">${ht?la+ba+'/'+ht:'–'}</span><span class="${d.lg>=cap?'ok':'or'}" data-a="lg" data-i="${ix}" style="cursor:pointer">${d.lg}/${cap}</span></div>${S.po==a.tag?potRow(a,ix):''}`}).join('');
+const d=dd(a),ix=S.acc.indexOf(a),cap=LM(a);return`<div class="tr"><b data-a="po" data-v="${esc(a.tag)}" style="color:${a.col};cursor:pointer">${esc(a.name)}${potB(a,'c')}${potB(a,'l')}</b><span class="${n-a.ts>=86400?'old':'mu'}" data-e="${a.ts}" data-f="a"></span><span class="${wk<B?'or':''}">${wk}/${B}</span><span class="${lb<L?'or':''}">${lb}/${L}</span>${a.ct===0?'<span class="red" title="Torre del reloj sin construir">✖</span>':`<span ${ck>n?`data-e="${ck}" data-f="s" data-c="or"`:'class="or"'}>${ck>n?'':'✔'}</span>`}<span class="${hc}">${ht?la+ba+'/'+ht:'–'}</span><span class="${d.lg>=cap?'ok':'or'}" data-a="lg" data-i="${ix}" style="cursor:pointer">${d.lg}/${cap}</span></div>${S.po==a.tag?potRow(a,ix):''}`}).join('');
 const nx=it.find(x=>x.end>n);NX=nx?nx.end:0;
 return`<p class="sm">Los temporizadores de todas tus cuentas en una pantalla, ordenados por finalización.</p>
 <details id="sm" ${S.sc?'':'open'} class="card"><summary><b class="y">Constructores ${T}</b><b class="gr">Trabajando ${Wk}</b><b>Completado ${D}</b><b class="or">Vagueando ${I}</b></summary>
@@ -185,7 +186,7 @@ const hs=a.hp.map((h,j)=>j).sort((x,y)=>ho(a.hp[x])-ho(a.hp[y])).map(j=>{const h
 return`<div class="card"><div class="ah"><div><b style="color:${a.col}">${esc(a.name)}</b> <small>${esc(a.tag)}</small>${lgB(a)}<div class="sm">activas ${a.t.filter(t=>t.end>n).length} · Datos de ${fdd(a.ts)}</div></div><div class="ud"><button data-a="up" data-i="${i}" ${i?'':'disabled'}>↑</button><button data-a="dn" data-i="${i}" ${i<S.acc.length-1?'':'disabled'}>↓</button></div></div>
 <div class="st"><span class="g">${ic(IC.bld,16)} ${a.b}</span><button data-a="b-" data-i="${i}">−</button><button data-a="b+" data-i="${i}">+</button><span class="lb">${ic(IC.lab,16)} ${a.l}</span><button data-a="l-" data-i="${i}">−</button><button data-a="l+" data-i="${i}">+</button></div>
 <div class="sm">TH${a.th||'?'}${a.hr&&a.hr.length?' · '+esc(a.hr.map(sh).join(' · ')):''}</div>
-<div class="pg">${pl('ck','Torre del reloj',IC.ck,'#5ec8e5',ck)}${hs}</div>
+<div class="pg">${a.ct===0?`<button class="pill" title="Torre del reloj sin construir" disabled style="border-color:#d12f24"><span style="color:#5ec8e5">${ic(IC.ck,18)}</span><span class="pn">Torre</span><b class="red">✖</b></button>`:pl('ck','Torre del reloj',IC.ck,'#5ec8e5',ck)}${hs}</div>
 <div class="btns"><button data-a="lg" data-i="${i}">🏆 Liga ${d.lg}/${LM(a)} sem.</button><button data-a="m-" data-i="${i}">−</button><button data-a="m+" data-i="${i}">+</button><button class="chip" data-a="tok" data-i="${i}" style="color:${(a.tok||S.set.tok||GSM())?'var(--ok)':'var(--mu)'}">↻ Liga</button><button data-a="ren" data-i="${i}">Renombrar</button><button class="dg" data-a="del" data-i="${i}">Eliminar</button></div></div>`}).join('')||'<div class="card">Aún no hay cuentas. Copia el JSON en el juego y toca Añadir cuenta.</div>'}
 function vS(){const s=S.set,sw=(k,v)=>`<button class="sw ${v?'on':''}" data-a="${k}"><i></i></button>`,st=(k,v)=>`<div class="cnt chs"><button data-a="${k}-">−</button><b>${v} h</b><button data-a="${k}+">+</button></div>`;
 return`<div class="card"><b>Tamaño del texto</b><div class="chs" style="margin-top:8px">${[['Pequeño',.9],['Normal',1],['Grande',1.15]].map(([l,v])=>`<button class="chb ${s.sz==v?'on':''}" data-a="sz" data-v="${v}">${l}</button>`).join('')}</div></div>
