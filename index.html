@@ -264,12 +264,12 @@ else if(k=='del'){if(arm!=i){arm=i;b.textContent='¿Seguro? Toca otra vez';retur
 else if(k=='b+')a.b=Math.min(7,a.b+1);else if(k=='b-')a.b=Math.max(0,a.b-1);else if(k=='l+')a.l=Math.min(2,a.l+1);else if(k=='l-')a.l=Math.max(0,a.l-1);
 else if(k=='top'){if(i>0)S.acc.unshift(S.acc.splice(i,1)[0])}else if(k=='up'||k=='dn'){const j=k=='up'?i-1:i+1;[S.acc[i],S.acc[j]]=[S.acc[j],S.acc[i]]}
 else if(k=='ck'){a.man=a.man||{};a.man.ck=ce(a)>n?0:n+s.ck*3600}
-else if(k=='ckt'){a.man=a.man||{};if(ce(a)<=n){a.man.ck=n+s.ck*3600;CA=n;CI=i}else if(n-CA<.6&&CI==i){a.man.ck=0;CA=0;msg('↩ Torre del reloj devuelta a disponible')}else{msg('⏳ Toca 2 veces seguidas para cancelar el contador');return}}
+else if(k=='ckt'){a.man=a.man||{};const db=n-CA<.7&&CI==i;CA=n;CI=i;if(ce(a)<=n){a.man.ck=n+s.ck*3600}else if(db){a.man.ck=0;CA=0;msg('↩ Torre del reloj devuelta a disponible')}else{msg('⏳ Toca 2 veces seguidas para cancelar el contador');return}}
 else if(k=='ctm'){a.ctm=1;msg('✔ Torre del reloj marcada como construida')}
 else if(k=='bk'){const t=JSON.stringify({ts:Date.now(),v:APPV,acc:S.acc.map(a=>{const c={...a};delete c.tok;return c}),del:S.set.del||{}}),u=URL.createObjectURL(new Blob([t],{type:'application/json'})),l=document.createElement('a');l.href=u;l.download='constructores-respaldo-'+new Date().toISOString().slice(0,10)+'.json';document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);msg('⬇ Respaldo descargado');return}
 else if(k=='rs'){$('#rsf').click();return}
 else if(k=='ev'){if(evS(a,n).st=='ready'){a.evd=n}else{openM('ev',i);return}}
-else if(k=='evk'){const e=evS(a,n),db=n-EA<.6&&EI==i;if(e.st=='ready'){a.evd=n;EA=n;EI=i;msg('✔ Evento de hoy marcado como hecho')}else if(e.st=='wait'){if(db){a.evd=0;EA=0;msg('↩ Evento devuelto a disponible')}else{msg('⏳ El evento se reinicia en '+fs(e.next-n)+' · toca 2 veces seguidas para deshacer');return}}else{openM('ev',i);return}}
+else if(k=='evk'){const e=evS(a,n),db=n-EA<.7&&EI==i;EA=n;EI=i;if(e.st=='ready'){a.evd=n;msg('✔ Evento de hoy marcado como hecho')}else if(e.st=='wait'){if(db){a.evd=0;EA=0;msg('↩ Evento devuelto a disponible')}else{msg('⏳ El evento se reinicia en '+fs(e.next-n)+' · toca 2 veces seguidas para deshacer');return}}else{openM('ev',i);return}}
 else if(k=='hp'){a.man=a.man||{};a.man.h=a.man.h||{};a.man.h[v]=he(a,+v)>n?0:n+s.hp*3600}
 else if(k=='lg'){if(LP){LP=0;return}const d=dd(a),db=n-LA<.35&&LI==i;LA=n;LI=i;d.lg=Math.max(0,Math.min(LM(a),d.lg+(db?-2:1)))}
 else if(k=='m+'){a.lm=Math.min(99,LM(a)+1);a.la=0}else if(k=='m-'){a.lm=Math.max(1,LM(a)-1);a.la=0}
