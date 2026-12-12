@@ -24,7 +24,7 @@ header h1{margin:0;font-size:1.25em;color:var(--ac);line-height:1.15}header butt
 small,.sm{color:var(--mu);font-size:.82em}.mu{color:var(--mu)}.ok{color:var(--ok)}
 .card{background:var(--cd);border:1px solid var(--ln);border-radius:16px;padding:12px 14px;margin:10px 0}
 summary{cursor:pointer;display:flex;flex-wrap:wrap;gap:4px 14px;list-style:none}.y{color:var(--ac)}.gr{color:var(--ok)}.or{color:#ff9d55}
-.th,.tr{display:grid;grid-template-columns:6.8em minmax(2.3em,3.4fr) minmax(1.35em,2.3fr) minmax(1.35em,2.3fr) minmax(1.45em,1.4fr) minmax(1.75em,2.9fr) minmax(1.75em,2.9fr) minmax(2.2em,3.2fr);gap:3px;align-items:center;text-align:right;white-space:nowrap}.old{color:#ef7d6e}.th{color:var(--mu);margin-top:10px;padding:0 4px}.th>span{text-align:center}.tr>span{font-size:.85em;text-align:center}
+.th,.tr{display:grid;grid-template-columns:6.8em minmax(2.3em,3.4fr) minmax(1.35em,2.3fr) minmax(1.35em,2.3fr) minmax(1.45em,1.4fr) minmax(1.75em,2.9fr) minmax(1.75em,2.9fr) minmax(2.2em,3.2fr);gap:3px;align-items:center;text-align:right;white-space:nowrap}.old{color:#ef7d6e}.th{color:var(--mu);margin-top:6px;padding:6px 4px;position:sticky;top:calc(var(--hh,64px) + env(safe-area-inset-top,0px));z-index:6;background:var(--cd);border-bottom:1px solid var(--ln)}.th>span{text-align:center}.tr>span{font-size:.85em;text-align:center}
 .tr{padding:10px 4px;margin-top:0;border-bottom:1px solid var(--ln)}.tr:last-child{border-bottom:0}.tr b,.th span:first-child{text-align:left}.lil{color:#b7a3e3}:root[data-theme=light] .lil{color:#7a5fb5}
 .nx{border-color:#6b5a22}.big{font-size:2.3em;font-weight:700;color:var(--ac);font-variant-numeric:tabular-nums}.pt{height:8px;background:var(--ln);border-radius:9px;margin-top:10px}#pb{height:100%;background:var(--ac);border-radius:9px}
 .fr{display:flex;gap:10px;align-items:flex-start;padding:6px 0}.fr>small{width:64px;flex:none;letter-spacing:.08em;padding-top:10px}.chs{display:flex;flex-wrap:wrap;gap:8px}
@@ -54,6 +54,8 @@ nav button{flex:1;border:0;background:none;color:var(--mu);font-size:.8em;displa
 #main .btns,.rt{justify-content:flex-end}#main .btns.sp{justify-content:space-between}.st{justify-content:flex-start}
 .pg .pill.ev{grid-column:2}
 button.pill.nt{border-color:#d12f24;cursor:pointer}
+.pill.evr{border-color:#ff9d55;background:color-mix(in srgb,#ff9d55 14%,var(--cd))}.pill.evr b{color:#ff9d55}
+.fr .chb{padding:4px 9px;font-size:.72em;gap:4px}.fr .chb i{width:8px;height:8px}
 @media(max-width:400px){.th,.tr{font-size:.9em}}@media(max-width:340px){.th,.tr{font-size:.74em}}
 .red{color:#ff6b5e}:root[data-theme=light] .red{color:#d12f24}.tr .red,.tr .or,.tr .lil,.tr .ok{font-weight:700}
 .cm,.cp>summary{letter-spacing:.12em;color:var(--mu);font-weight:700;font-size:.9em;margin:18px 2px 8px}.cp>summary{cursor:pointer;display:block;list-style:none}.cp>summary::before{content:"▸ "}.cp[open]>summary::before{content:"▾ "}
@@ -88,6 +90,7 @@ IC.ag='<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>';IC.tr='<path d="M
 const TY={c:['Constructores','#f5b73b'],l:['Laboratorio','#e05fb8'],h:['Héroes','#9b8bd6'],g:['Guardianes','#4fa3e8'],b:['Base del constructor','#d9825b']};
 const KT={buildings:'c',units:'l',spells:'l',siege_machines:'l',heroes:'h',pets:'g',buildings2:'b',units2:'b',heroes2:'b'};
 const PAL=['#f5b73b','#4fa3e8','#e0705f','#6fcf7f','#b98be0','#e0b97a','#6ccdc4'];
+Object.assign(N,{1000028:'Barredora de aire',1000029:'Fábrica de hechizos oscuros',1000032:'Torre de bombardeo',1000033:'Muro (BC)',1000035:'Recolector de elixir (BC)',1000036:'Almacén de elixir (BC)',1000037:'Mina de oro (BC)',1000038:'Almacén de oro (BC)',1000039:'Torre del reloj',1000040:'Cuartel del constructor',1000041:'Cañón doble (BC)',1000042:'Campamento (BC)',1000043:'Tesla oculta (BC)',1000044:'Cañón (BC)',1000045:'Mortero múltiple',1000046:'Laboratorio estelar',1000048:'Torre de arqueras (BC)',1000049:'Campamento de refuerzo',1000050:'Pirotecnia',1000051:'Puesto de guardia',1000052:'Mega Tesla',1000053:'Altar de la máquina de batalla',1000054:'Bombas aéreas (BC)',1000055:'Machacador',1000056:'Carbonizador',1000057:'Cañón gigante',1000058:'Mina de gemas',1000063:'Lanzalava',1000071:'Sala de héroes',1000077:'Monolito',1000093:'Cabaña de ayudantes',1000097:'Estación de fabricación'});
 const nm=d=>N[d]||(d>=28e6?'Héroe especial':d>=26e6?'Hechizo especial':d>=4e6?'Tropa especial':'Edificio especial'),now=()=>Date.now()/1000,p2=n=>String(n).padStart(2,'0');
 let S={acc:[],set:{sz:1,wake:0,lt:null,al:[30],ck:22,hp:23},tab:'t',ft:{c:1,l:1,h:1,g:1,b:1},fa:null},MD={},W=null,NX=0;
 try{const r=JSON.parse(localStorage.getItem('cot'));if(r){S.acc=r.acc||[];Object.assign(S.set,r.set)}}catch(e){}
@@ -106,16 +109,15 @@ function evS(a,n){if(!a.ev)return{st:'none'};const k=n>=a.ev?Math.floor((n-a.ev)
 function evIn(t){t=String(t).trim().toLowerCase();if(/^(0|x|quitar|borrar)$/.test(t))return-1;const p=t.replace(',','.').split(':'),h=parseFloat(p[0]),m=p[1]!=null?parseFloat(p[1]):0,c=p[2]!=null?parseFloat(p[2]):0;if([h,m,c].some(isNaN)||m>=60||c>=60)return null;const q=h*3600+m*60+c;return q>0&&q<=EVD?q:null}
 function evP(a,i,n){const e=evS(a,n),I=`<span style="color:#c084fc">${ic(IC.ev,18)}</span>`,at=` data-a="ev" data-i="${i}"`;
 if(e.st=='none')return`<button class="pill ev" title="Evento diario: toca para definir cuándo se reinicia"${at}>${I}<span class="pn">Evento</span><b style="color:var(--mu)">Definir</b></button>`;
-if(e.st=='ready')return`<button class="pill rd ev" title="El evento ya se reinició para esta aldea. Toca para marcarlo como hecho"${at}>${I}<span class="pn">Evento</span><b class="ok">✔ Reinició</b></button>`;
+if(e.st=='ready')return`<button class="pill ev evr" title="El evento está disponible. Toca para marcarlo como hecho"${at}>${I}<span class="pn">Evento</span><b>¡Disponible!</b></button>`;
 EVX=EVX?Math.min(EVX,e.next):e.next;
-return`<button class="pill cd ev" title="Tiempo para el próximo reinicio del evento. Toca para corregir la hora"${at}>${I}<span class="pn">Evento</span><b data-e="${e.next}" data-f="c"></b></button>`}
-function evC(a,n){const e=evS(a,n);if(e.st=='none')return'<span class="mu">–</span>';if(e.st=='ready')return'<span class="ok" title="El evento ya se reinició">✔</span>';EVX=EVX?Math.min(EVX,e.next):e.next;return`<span data-e="${e.next}" data-f="e"></span>`}
+return`<button class="pill ev" title="Tiempo para el próximo reinicio del evento. Toca para corregir la hora"${at}>${I}<span class="pn">Evento</span><b data-e="${e.next}" data-f="c"></b></button>`}
+function evC(a,n){const e=evS(a,n);if(e.st=='none')return'<span class="mu">–</span>';if(e.st=='ready')return'<span class="or" title="El evento está disponible">●</span>';EVX=EVX?Math.min(EVX,e.next):e.next;return`<span data-e="${e.next}" data-f="e"></span>`}
 const rmn=n=>{let r='';[[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']].forEach(([v,z])=>{while(n>=v){r+=z;n-=v}});return r};
 function lgRm(a){if(!a.lgn)return'';const g=String(a.lgn),d=+((g.match(/\d+/)||[])[0]);return d?rmn(d):((g.match(/\b([IVX]+)\s*$/)||[])[1]||'')}
 function nfz(a){const nl=[...a.name].length,av=6.8-(a.lgn?1.25:0)-lgRm(a).length*.4,nd=nl*.52;return(Math.max(.6,Math.min(1,av/nd))*.95).toFixed(2)}
 function lgR(a,ix){const e=evS(a,now()),rd=e.st=='ready';if(!a.lgn&&!rd)return'';const g=String(a.lgn||''),rm=lgRm(a),tt=(g?lgEs(g):'Liga')+(e.st=='none'?' · Toca para definir el evento diario':rd?' · El evento ya se reinició: toca para marcarlo como hecho':' · Evento diario: toca para ver cuánto falta');
 return`<span class="lgm" data-a="evk" data-i="${ix}" title="${esc(tt)}">${a.lgi?`<img src="${esc(a.lgi)}" alt="" onerror="this.remove()">`:'🏆'}${rm||rd?`<i${rd?' class="evo"':''}>${rm||'●'}</i>`:''}</span>`}
-function evAsk(a,n){const r=prompt('¿En cuánto se reinicia el evento diario de esta aldea?\nEscribe horas:minutos (ej. 5:30).\nEscribe 0 para quitar el evento.','');if(r==null)return 0;const q=evIn(r);if(q==null){msg('⚠ No entendí la hora. Usa horas:minutos, ej. 5:30');return 0}if(q<0){delete a.ev;delete a.evd}else{a.ev=Math.floor(n+q);a.evd=n}return 1}
 const ho=h=>/laborat/i.test(h.n)?0:/constructor/i.test(h.n)?1:2,hn=h=>/mineral|alquim/i.test(h.n)?'Alquimista':h.n;
 const HK=[[/laborat/i,'Asistente de laboratorio'],[/constructor/i,'Aprendiz de constructor'],[/mineral|alquim/i,'Alquimista']],fixHp=hp=>{HK.forEach(([re,n])=>{if(!hp.some(h=>re.test(h.n)))hp.push({n,lv:0,end:0,ph:1})});return hp};
 const he=(a,i)=>a.man&&a.man.h&&a.man.h[i]!=null?a.man.h[i]:(a.hp[i]?a.hp[i].end:0);
@@ -194,7 +196,7 @@ if(j.name&&!a.cn)a.name=j.name;if(L&&L.name&&!/unranked/i.test(L.name)){a.lgn=L.
 function msg(t,ms){const d=document.createElement('div');d.textContent=t;$('#ts').append(d);setTimeout(()=>d.remove(),ms||4000)}
 function parse(j){const ts=j.timestamp,t=[];
 for(const k in KT)(j[k]||[]).forEach(e=>{if(e.timer!=null)t.push({ty:KT[k],n:nm(e.data),lv:e.lvl,end:ts+e.timer})});
-const c=j.boosts&&j.boosts.clocktower_cooldown,ctB=[].concat(j.buildings2||[],j.buildings||[]).some(e=>e.data==1000053),ct=(Array.isArray(j.buildings2)&&j.buildings2.length)?(ctB||c!=null||Object.keys(j.boosts||{}).some(k=>/clock/i.test(k))?1:0):undefined,th=(j.buildings||[]).find(e=>e.data==1000001);
+const c=j.boosts&&j.boosts.clocktower_cooldown,ctB=[].concat(j.buildings2||[],j.buildings||[]).some(e=>e.data==1000039),ct=(Array.isArray(j.buildings2)&&j.buildings2.length)?(ctB||c!=null||Object.keys(j.boosts||{}).some(k=>/clock/i.test(k))?1:0):undefined,th=(j.buildings||[]).find(e=>e.data==1000001);
 return{ts,t,ct,ck:c!=null?ts+c:0,hp:(j.helpers||[]).map(e=>({n:HN[e.data]||'Ayudante especial',lv:e.lvl,end:e.helper_cooldown!=null?ts+e.helper_cooldown:0})),
 b:Math.min(7,(j.buildings||[]).filter(e=>e.data==1000015).reduce((s,e)=>s+(e.cnt||1),0)||5),th:th?th.lvl:0,hr:(j.heroes||[]).map(e=>nm(e.data)+' '+e.lvl)}}
 function load(txt,name,tok){let j;try{j=JSON.parse(txt.slice(txt.indexOf('{'),txt.lastIndexOf('}')+1))}catch(e){msg('❌ No es un JSON válido o está incompleto');return 0}
@@ -204,9 +206,9 @@ const p=parse(j),o=S.acc.find(a=>a.tag==j.tag);
 if(o){const{b,...q}=p;Object.assign(o,q,{man:{},hb:{}});delete o.pb;delete o.pl;if(name)o.name=name}
 else S.acc.push({...p,tag:j.tag,name:name||j.tag,col:PAL[S.acc.length%PAL.length],l:1,man:{},d:{}});
 const A1=o||S.acc[S.acc.length-1];if(tok)A1.tok=tok;if(name)A1.cn=1;sv();closeM();R();api(A1);msg('✅ '+(o?'Actualizada: ':'Añadida: ')+(name||(o?o.name:j.tag)));return 1}
-function openM(k,i){MD={k,i};$('#md').classList.remove('hide');$('#mt').textContent={add:'Añadir / actualizar cuenta',ren:'Renombrar',tok:'Token de API de esta cuenta',exp:'Exportar (copia este texto)',imp:'Importar copia de seguridad'}[k];
-$('#nm').classList.toggle('hide',k!='add'&&k!='ren');$('#tk').classList.add('hide');$('#tk').value=k=='tok'?(S.acc[i].tok||''):'';$('#ta').classList.toggle('hide',k=='ren'||k=='tok');$('#ta').value=k=='exp'?JSON.stringify({acc:S.acc,set:S.set}):'';$('#nm').value=k=='ren'?S.acc[i].name:'';
-if(k=='exp'){try{navigator.clipboard.writeText($('#ta').value).then(()=>msg('📋 Copiado'))}catch(e){}}}
+function openM(k,i){MD={k,i};$('#md').classList.remove('hide');$('#mt').textContent={add:'Añadir / actualizar cuenta',ren:'Renombrar',tok:'Token de API de esta cuenta',exp:'Exportar (copia este texto)',imp:'Importar copia de seguridad',ev:'Evento diario · ¿en cuánto se reinicia?'}[k];$('#nm').placeholder=k=='ev'?'Horas:minutos (ej. 5:30) · 0 = quitar':'Nombre de la cuenta';
+$('#nm').classList.toggle('hide',k!='add'&&k!='ren'&&k!='ev');$('#tk').classList.add('hide');$('#tk').value=k=='tok'?(S.acc[i].tok||''):'';$('#ta').classList.toggle('hide',k=='ren'||k=='tok'||k=='ev');$('#ta').value=k=='exp'?JSON.stringify({acc:S.acc,set:S.set}):'';$('#nm').value=k=='ren'?S.acc[i].name:'';
+if(k=='exp'){try{navigator.clipboard.writeText($('#ta').value).then(()=>msg('📋 Copiado'))}catch(e){}}if(k=='ev')setTimeout(()=>$('#nm').focus(),60)}
 const closeM=()=>$('#md').classList.add('hide');
 $('#ta').addEventListener('paste',e=>{if(MD.k=='exp')return;const t=(e.clipboardData||window.clipboardData).getData('text');if(t){e.preventDefault();load(t,$('#nm').value.trim(),$('#tk').value.trim())}});
 async function quick(){let t;try{t=await navigator.clipboard.readText()}catch(e){return msg('⚠ El navegador no deja leer el portapapeles. Abre la app desde el enlace en tu navegador y acepta el permiso, o usa Añadir cuenta.')}load(t,'')}
@@ -219,7 +221,7 @@ A.forEach(a=>ET(a).forEach(t=>{if(S.ft[t.ty])it.push({a,...t})}));it.sort((x,y)=
 let T=0,Wk=0,D=0,I=0;
 const rows=A.map(a=>{const B=Math.min(7,a.b),L=Math.min(2,a.l),c=ET(a).filter(t=>t.ty=='c'||t.ty=='h'),wk=c.filter(t=>t.end>n).length,dn=c.length-wk,lb=ET(a).filter(t=>t.ty=='l'&&t.end>n).length,id=Math.max(0,B-wk),
 ck=ce(a),la=a.hp.some((h,j)=>!h.ph&&/laborat/i.test(h.n)&&he(a,j)<=n)?1:0,ba=a.hp.some((h,j)=>!h.ph&&/constructor/i.test(h.n)&&he(a,j)<=n)?1:0,ht=a.hp.filter(h=>!h.ph&&/laborat|constructor/i.test(h.n)).length,hc=la&&ba?'red':ba?'or':la?'lil':'mu';T+=B;Wk+=wk;D+=dn;I+=id;
-const d=dd(a),ix=S.acc.indexOf(a),cap=LM(a);return`<div class="tr"><b class="nb" data-a="po" data-v="${esc(a.tag)}" style="color:${a.col};cursor:pointer">${lgR(a,ix)}<span class="nmx" style="font-size:${nfz(a)}em">${esc(a.name)}</span>${potB(a,'c')}${potB(a,'l')}</b><span class="${n-a.ts>=86400?'old':'mu'}" data-e="${a.ts}" data-f="a"></span><span class="${wk<B?'or':''}">${wk}/${B}</span><span class="${lb<L?'or':''}">${lb}/${L}</span>${a.ct===0&&!a.ctm?'<span class="red" title="Torre del reloj sin construir">✖</span>':`<span ${ck>n?`data-e="${ck}" data-f="s" data-c="or"`:'class="or"'}>${ck>n?'':'✔'}</span>`}${evC(a,n)}<span class="${hc}">${ht?la+ba+'/'+ht:'–'}</span><span class="${d.lg>=cap?'ok':'or'}" data-a="lg" data-i="${ix}" style="cursor:pointer">${d.lg}/${cap}</span></div>${S.po==a.tag?potRow(a,ix):''}`}).join('');
+const d=dd(a),ix=S.acc.indexOf(a),cap=LM(a);return`<div class="tr"><b class="nb" data-a="po" data-v="${esc(a.tag)}" style="color:${a.col};cursor:pointer"><span class="nmx" style="font-size:${nfz(a)}em">${esc(a.name)}</span>${lgR(a,ix)}${potB(a,'c')}${potB(a,'l')}</b><span class="${n-a.ts>=86400?'old':'mu'}" data-e="${a.ts}" data-f="a"></span><span class="${wk<B?'or':''}">${wk}/${B}</span><span class="${lb<L?'or':''}">${lb}/${L}</span>${a.ct===0&&!a.ctm?'<span class="red" title="Torre del reloj sin construir">✖</span>':`<span ${ck>n?`data-e="${ck}" data-f="s" data-c="or"`:'class="or"'}>${ck>n?'':'✔'}</span>`}${evC(a,n)}<span class="${hc}">${ht?la+ba+'/'+ht:'–'}</span><span class="${d.lg>=cap?'ok':'or'}" data-a="lg" data-i="${ix}" style="cursor:pointer">${d.lg}/${cap}</span></div>${S.po==a.tag?potRow(a,ix):''}`}).join('');
 const nx=it.find(x=>x.end>n);NX=nx?nx.end:0;
 return`<p class="sm">Los temporizadores de todas tus cuentas en una pantalla, ordenados por finalización.</p>
 <details id="sm" ${S.sc?'':'open'} class="card"><summary><b class="y">Constructores ${T}</b><b class="gr">Trabajando ${Wk}</b><b>Completado ${D}</b><b class="or">Vagueando ${I}</b></summary>
@@ -243,7 +245,9 @@ return`<h3>CONSULTAR JUGADOR</h3><div class="card"><input id="sq" placeholder="E
 <h3>ALERTAS DE FINALIZACIÓN</h3><div class="sm" style="margin-bottom:8px">Avisos mientras la página esté abierta (selección múltiple).</div><div class="chs rt">${[[0,'Ahora'],[30,'30s'],[60,'1m'],[300,'5m'],[600,'10m']].map(([v,l])=>`<button class="chb ${s.al.includes(v)?'on':''}" data-a="al" data-v="${v}">${l}</button>`).join('')}</div>
 <h3>SINCRONIZACIÓN Y LIGA</h3><div class="card"><input data-s="px" placeholder="URL de tu Apps Script (termina en /exec)" value="${esc(s.px||'')}" style="width:100%"><div class="sm" style="margin-top:6px">Con la URL, tus cuentas se guardan en tu Google Drive y se sincronizan solas entre dispositivos; la liga se consulta por la API. ${s.px?(s.dirty?'Cambios pendientes de subir.':s.sts?'Última sincronización: '+fdd(s.sts/1000)+'.':''):''}</div><div class="btns" style="margin-top:8px"><button data-a="sy">☁ Sincronizar</button><button data-a="rs">⬆ Restaurar</button><button data-a="bk">⬇ Respaldo</button><input type="file" id="rsf" accept=".json,application/json" class="hide" onchange="rsF(this)"></div><div class="sm" style="margin-top:8px">Versión de la app: ${APPV} · La sincronización une las cuentas de todos tus dispositivos; ya no sobrescribe.</div></div>`}
 function ap(){document.documentElement.style.fontSize=S.set.sz*16+'px';document.documentElement.dataset.theme=S.set.lt?'light':'dark'}
-function R(){S.acc.forEach(a=>{a.hp=fixHp(a.hp||[])});ap();$('#main').innerHTML=S.tab=='t'?vT():S.tab=='c'?vC():vS();document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v==S.tab));tick()}
+function hh(){const h=document.querySelector('header');if(h)document.documentElement.style.setProperty('--hh',h.offsetHeight+'px')}
+addEventListener('resize',hh);
+function R(){hh();S.acc.forEach(a=>{a.hp=fixHp(a.hp||[])});ap();$('#main').innerHTML=S.tab=='t'?vT():S.tab=='c'?vC():vS();document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v==S.tab));tick()}
 function tick(){const n=now();document.querySelectorAll('[data-e][data-f]').forEach(e=>{const r=e.dataset.e-n,f=e.dataset.f;e.textContent=f=='e'?(r<=0?'✔':r>=3600?(r/3600|0)+'h':r>=60?(r/60|0)+'m':(r|0)+'s'):f=='c'?fc(r):f=='a'?fs(Math.max(1,-r)):f=='s'?fs(r):fl(r);if(f!='c'&&f!='a')e.classList.toggle(e.dataset.c||'ok',r<=0)});
 const pb=$('#pb');if(pb){const s=+pb.dataset.s,x=+pb.dataset.e;pb.style.width=Math.min(100,Math.max(0,(n-s)/(x-s)*100))+'%'}
 document.querySelectorAll('.tc[data-ps]').forEach(e=>{const s=+e.dataset.ps,x=+e.dataset.pe;e.style.setProperty('--p',(x>s?Math.min(100,Math.max(0,(n-s)/(x-s)*100)):0).toFixed(2)+'%')})}
@@ -254,7 +258,7 @@ let arm=null,LP=0,LT=0,LI=-1,LA=0;
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const k=b.dataset.a,v=b.dataset.v,i=+b.dataset.i,a=S.acc[i],n=now(),s=S.set;
 if(k=='tab')S.tab=v;else if(k=='ft')S.ft[v]=S.ft[v]?0:1;else if(k=='fa')S.fa=v||null;
 else if(k=='quick')return quick();else if(k=='add'||k=='exp'||k=='imp')return openM(k);else if(k=='x')return closeM();else if(k=='sy')return pull();else if(k=='sc')return scan();else if(k=='qt')return quickTag();
-else if(k=='ok'){if(MD.k=='ren'){S.acc[MD.i].name=$('#nm').value.trim()||S.acc[MD.i].name;S.acc[MD.i].cn=1;sv();closeM()}else if(MD.k=='tok'){const a=S.acc[MD.i];a.tok=$('#tk').value.trim();if(!a.tok)delete a.tok;closeM();api(a)}else if(MD.k=='exp')closeM();else if(!load($('#ta').value,$('#nm').value.trim(),$('#tk').value.trim()))return}
+else if(k=='ok'){if(MD.k=='ren'){S.acc[MD.i].name=$('#nm').value.trim()||S.acc[MD.i].name;S.acc[MD.i].cn=1;sv();closeM()}else if(MD.k=='tok'){const a=S.acc[MD.i];a.tok=$('#tk').value.trim();if(!a.tok)delete a.tok;closeM();api(a)}else if(MD.k=='ev'){const a=S.acc[MD.i],q=evIn($('#nm').value);if(q==null){msg('⚠ No entendí la hora. Usa horas:minutos, ej. 5:30');return}const n=now();if(q<0){delete a.ev;delete a.evd}else{a.ev=Math.floor(n+q);a.evd=n}closeM()}else if(MD.k=='exp')closeM();else if(!load($('#ta').value,$('#nm').value.trim(),$('#tk').value.trim()))return}
 else if(k=='ren')return openM('ren',i);else if(k=='tok')return api(S.acc[i]);
 else if(k=='del'){if(arm!=i){arm=i;b.textContent='¿Seguro? Toca otra vez';return}arm=null;(S.set.del=S.set.del||{})[a.tag]=Date.now();S.acc.splice(i,1)}
 else if(k=='b+')a.b=Math.min(7,a.b+1);else if(k=='b-')a.b=Math.max(0,a.b-1);else if(k=='l+')a.l=Math.min(2,a.l+1);else if(k=='l-')a.l=Math.max(0,a.l-1);
@@ -263,8 +267,8 @@ else if(k=='ck'){a.man=a.man||{};a.man.ck=ce(a)>n?0:n+s.ck*3600}
 else if(k=='ctm'){a.ctm=1;msg('✔ Torre del reloj marcada como construida')}
 else if(k=='bk'){const t=JSON.stringify({ts:Date.now(),v:APPV,acc:S.acc.map(a=>{const c={...a};delete c.tok;return c}),del:S.set.del||{}}),u=URL.createObjectURL(new Blob([t],{type:'application/json'})),l=document.createElement('a');l.href=u;l.download='constructores-respaldo-'+new Date().toISOString().slice(0,10)+'.json';document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);msg('⬇ Respaldo descargado');return}
 else if(k=='rs'){$('#rsf').click();return}
-else if(k=='ev'){if(evS(a,n).st=='ready'){a.evd=n}else if(!evAsk(a,n))return}
-else if(k=='evk'){const e=evS(a,n);if(e.st=='ready'){a.evd=n;msg('✔ Evento de hoy marcado como hecho')}else if(e.st=='wait'){msg('⏳ El evento se reinicia en '+fs(e.next-n));return}else if(!evAsk(a,n))return}
+else if(k=='ev'){if(evS(a,n).st=='ready'){a.evd=n}else{openM('ev',i);return}}
+else if(k=='evk'){const e=evS(a,n);if(e.st=='ready'){a.evd=n;msg('✔ Evento de hoy marcado como hecho')}else if(e.st=='wait'){msg('⏳ El evento se reinicia en '+fs(e.next-n));return}else{openM('ev',i);return}}
 else if(k=='hp'){a.man=a.man||{};a.man.h=a.man.h||{};a.man.h[v]=he(a,+v)>n?0:n+s.hp*3600}
 else if(k=='lg'){if(LP){LP=0;return}const d=dd(a),db=n-LA<.35&&LI==i;LA=n;LI=i;d.lg=Math.max(0,Math.min(LM(a),d.lg+(db?-2:1)))}
 else if(k=='m+'){a.lm=Math.min(99,LM(a)+1);a.la=0}else if(k=='m-'){a.lm=Math.max(1,LM(a)-1);a.la=0}
