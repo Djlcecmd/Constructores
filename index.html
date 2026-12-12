@@ -52,6 +52,7 @@ nav button{flex:1;border:0;background:none;color:var(--mu);font-size:.8em;displa
 .cm,.cp>summary{letter-spacing:.12em;color:var(--mu);font-weight:700;font-size:.9em;margin:18px 2px 8px}.cp>summary{cursor:pointer;display:block;list-style:none}.cp>summary::before{content:"▸ "}.cp[open]>summary::before{content:"▾ "}
 .pot{background:var(--bg);border-radius:10px;padding:8px;margin:2px 0 6px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.pr{display:flex;align-items:center;gap:6px}.pr button{width:34px;height:30px;padding:0}.pt2{display:inline-flex;align-items:center;gap:2px;margin-left:4px;color:var(--mu);font-weight:600;font-size:.8em}
 .hb{display:inline-flex;align-items:center;gap:4px;margin-top:4px;padding:2px 8px;font-size:.75em;border-radius:99px}.hb.on{background:var(--ac);color:#111}.sm2{font-size:.8em;padding:4px 10px}input{max-width:100%}
+.lgb{display:inline-flex;align-items:center;gap:4px;margin-left:8px;font-size:.85em;font-weight:600;color:var(--ac);vertical-align:middle}.lgb img{height:24px;width:auto}
 </style>
 </head>
 <body>
@@ -105,6 +106,9 @@ const ET=a=>a.t.map(t=>({...t,be:t.end,end:ee(a,t)}));
 const potB=(a,ty)=>{const P=ty=='l'?a.pl:(ty=='c'||ty=='h')?a.pb:null;return P&&P.n?`<small class="pt2" style="color:${ty=='l'?'#e05fb8':'#f5b73b'}">${ic(ty=='l'?IC.lab:IC.bld,11)}x${P.n}</small>`:''};
 const hbtn=t=>{const a=t.a,lv=hl(a,t.ty=='l'?/laborat/i:/constructor/i);if(t.end<=now()||!lv||!'chl'.includes(t.ty))return'';const k=t.ty+t.n+t.be;return`<button class="hb ${a.hb&&a.hb[k]?'on':''}" data-a="hb" data-i="${S.acc.indexOf(a)}" data-v="${esc(k)}">${ic(IC.hp,12)} +${lv}h</button>`};
 const potRow=(a,i)=>`<div class="pot">${[['pb','Construcción',IC.bld,'#f5b73b'],['pl','Investigación',IC.lab,'#e05fb8']].map(([k,t,c,col])=>`<div class="pr"><span style="color:${col}">${ic(c,18)}</span><span>${t} <b>x${a[k]?a[k].n:0}</b></span><button data-a="p-" data-v="${k}" data-i="${i}">−</button><button data-a="p+" data-v="${k}" data-i="${i}">+</button></div>`).join('')}<button class="sm2" data-a="p0" data-i="${i}">Limpiar</button></div>`;
+const LGE=[['Baby Dragon','Bebé dragón'],['Hog Rider','Montapuercos'],['Lava Hound','Sabueso de lava'],['Unranked','Sin liga'],['Skeleton','Esqueleto'],['Barbarian','Bárbaro'],['Archer','Arquera'],['Wizard','Mago'],['Valkyrie','Valquiria'],['Witch','Bruja'],['Dragon','Dragón'],['Titan','Titán'],['Legend','Leyenda'],['Miner','Minero'],['Balloon','Globo'],['Goblin','Duende'],['Giant','Gigante'],['Healer','Curandera'],['Bowler','Lanzarrocas']];
+function lgEs(n){let t=String(n).replace(/\bleague\b/ig,'').replace(/\s+/g,' ').trim();LGE.forEach(([e,x])=>{t=t.replace(new RegExp('\\b'+e+'\\b','i'),x)});return t||String(n)}
+function lgB(a){if(!a.lgn)return'';return`<span class="lgb" title="${esc(a.lgn)}">${a.lgi?`<img src="${esc(a.lgi)}" alt="" onerror="this.remove()">`:'🏆'}${esc(lgEs(a.lgn))}</span>`}
 function apiErr(e,a){if(e&&e.st){const s=e.st,rs=e.rs?' ['+e.rs+']':'';
 if(s==403)return 'Clave rechazada'+rs+'. Revisa que la clave tenga la IP 45.79.218.79 y que esté copiada completa.';
 if(s==401)return 'Clave inválida'+rs+'. Pégala de nuevo, completa.';
@@ -116,7 +120,7 @@ if(e instanceof TypeError)return 'Sin conexión o el navegador bloqueó la petic
 return 'Respuesta inesperada de la API.'}
 async function api(a){const T=a.tok||S.set.tok;if(!T)return;const b=(S.set.px||'https://cocproxy.royaleapi.dev/v1').replace(/\/$/,'');
 try{const r=await fetch(b+'/players/%23'+a.tag.replace('#',''),{headers:{Authorization:'Bearer '+T}});if(!r.ok){let rs='';try{const e=await r.json();rs=e.reason||e.message||''}catch(_){}throw{st:r.status,rs}}const j=await r.json(),L=j.leagueTier||j.league;
-if(j.name&&!a.cn)a.name=j.name;if(L&&L.name){a.lgn=L.name;const c=lcap(L.name);if(c){a.lm=c;a.la=1}else a.la=0}else a.la=0;sv();R();msg('✅ API: '+(j.name||a.tag)+(a.la?' · '+a.lgn+' · '+a.lm+' ataques/sem':' · liga no reconocida: '+((L&&L.name)||'sin liga')))}catch(e){msg('⚠ '+apiErr(e,a),10000)}}
+if(j.name&&!a.cn)a.name=j.name;if(L&&L.name){a.lgn=L.name;a.lgi=(L.iconUrls&&(L.iconUrls.small||L.iconUrls.medium||L.iconUrls.tiny||L.iconUrls.large))||'';const c=lcap(L.name);if(c){a.lm=c;a.la=1}else a.la=0}else a.la=0;sv();R();msg('✅ API: '+(j.name||a.tag)+(a.la?' · '+a.lgn+' · '+a.lm+' ataques/sem':' · liga no reconocida: '+((L&&L.name)||'sin liga')))}catch(e){msg('⚠ '+apiErr(e,a),10000)}}
 function msg(t,ms){const d=document.createElement('div');d.textContent=t;$('#ts').append(d);setTimeout(()=>d.remove(),ms||4000)}
 function parse(j){const ts=j.timestamp,t=[];
 for(const k in KT)(j[k]||[]).forEach(e=>{if(e.timer!=null)t.push({ty:KT[k],n:nm(e.data),lv:e.lvl,end:ts+e.timer})});
@@ -153,7 +157,7 @@ ${(()=>{const C=t=>`<div class="tc" style="--c:${TY[t.ty][1]}"><div><div class="
 function vC(){const n=now();return S.acc.map((a,i)=>{const d=dd(a),ck=ce(a),sh=t=>t.replace(/^Rey Bárbaro/,'Rey').replace(/^Reina Arquera/,'Reina').replace(/^Gran Centinela/,'Centinela').replace(/^Campeón Real/,'Campeón').replace(/^Príncipe Esbirro/,'Príncipe');
 const pl=(k,t,ico,col,e,at)=>`<button class="pill ${e>n?'cd':'rd'}" title="${esc(t)}" data-a="${k}" data-i="${i}"${at||''}><span style="color:${col}">${ic(ico,18)}</span><span class="pn">${esc(t.split(' ')[0])}</span><b data-e="${e}" data-f="s"></b></button>`;
 const hs=a.hp.map((h,j)=>j).sort((x,y)=>ho(a.hp[x])-ho(a.hp[y])).map(j=>{const h=a.hp[j],lb=/laborat/i.test(h.n),bl=/constructor/i.test(h.n);return pl('hp',hn(h)+(h.ph?' (sin datos en el JSON)':' Lv.'+h.lv),lb?IC.lab:bl?IC.bld:IC.alq,lb?'#e05fb8':bl?'#f5b73b':'#6fcf7f',he(a,j),` data-v="${j}"`)}).join('');
-return`<div class="card"><div class="ah"><div><b style="color:${a.col}">${esc(a.name)}</b> <small>${esc(a.tag)}</small><div class="sm">activas ${a.t.filter(t=>t.end>n).length} · Datos de ${fdd(a.ts)}${a.lgn?' · '+esc(a.lgn)+(a.la?' · auto':''):''}</div></div><div class="ud"><button data-a="up" data-i="${i}" ${i?'':'disabled'}>↑</button><button data-a="dn" data-i="${i}" ${i<S.acc.length-1?'':'disabled'}>↓</button></div></div>
+return`<div class="card"><div class="ah"><div><b style="color:${a.col}">${esc(a.name)}</b> <small>${esc(a.tag)}</small>${lgB(a)}<div class="sm">activas ${a.t.filter(t=>t.end>n).length} · Datos de ${fdd(a.ts)}${a.lgn?' · '+esc(a.lgn)+(a.la?' · auto':''):''}</div></div><div class="ud"><button data-a="up" data-i="${i}" ${i?'':'disabled'}>↑</button><button data-a="dn" data-i="${i}" ${i<S.acc.length-1?'':'disabled'}>↓</button></div></div>
 <div class="st"><span class="g">${ic(IC.bld,16)} ${a.b}</span><button data-a="b-" data-i="${i}">−</button><button data-a="b+" data-i="${i}">+</button><span class="lb">${ic(IC.lab,16)} ${a.l}</span><button data-a="l-" data-i="${i}">−</button><button data-a="l+" data-i="${i}">+</button></div>
 <div class="sm">TH${a.th||'?'}${a.hr&&a.hr.length?' · '+esc(a.hr.map(sh).join(' · ')):''}</div>
 <div class="pg">${pl('ck','Torre del reloj',IC.ck,'#5ec8e5',ck)}${hs}</div>
