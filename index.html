@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Constructores de JaMeS</title>
+<meta name="claude:search" content="Temporizador multicuenta para Clash of Clans, parecido a CC Timer. Pega el JSON de la aldea para ver mejoras en curso, constructores libres, laboratorio, torre del reloj, cooldown de ayudantes y un checklist diario de liga y bono.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#111a15">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Constructores">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#111a15;--cd:#1a2620;--ln:#2c3a32;--tx:#f1ede2;--mu:#98a69b;--ac:#f5b73b;--ok:#6fcf7f;--hl:#3a331c;--chip:#f1ede2;--chipt:#111;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme=light]{--bg:#f4f1e8;--cd:#fff;--ln:#dcd6c6;--tx:#1d241f;--mu:#667269;--ac:#b97f00;--ok:#238a3c;--hl:#fbefcf;--chip:#1d241f;--chipt:#fff;color-scheme:light}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:1rem/1.35 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:640px;margin:auto;padding:0 14px 110px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+button,input,textarea{font:inherit;color:var(--tx);background:var(--cd);border:1px solid var(--ln);border-radius:12px;padding:8px 12px}
+button{cursor:pointer}button:disabled{opacity:.35}button.p{background:var(--ac);color:#111;border:0;font-weight:700}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);display:flex;gap:8px;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--ln)}
+header h1{margin:0;font-size:1.25em;color:var(--ac);line-height:1.15}header button{font-weight:700;font-size:.85em;line-height:1.15}
+small,.sm{color:var(--mu);font-size:.82em}.mu{color:var(--mu)}.ok{color:var(--ok)}
+.card{background:var(--cd);border:1px solid var(--ln);border-radius:16px;padding:12px 14px;margin:10px 0}
+summary{cursor:pointer;display:flex;flex-wrap:wrap;gap:4px 14px;list-style:none}.y{color:var(--ac)}.gr{color:var(--ok)}.or{color:#ff9d55}
+.th,.tr{display:grid;grid-template-columns:1.2fr .8fr .55fr .55fr .75fr .55fr .6fr;gap:6px;align-items:center;text-align:right;white-space:nowrap}.old{color:#ef7d6e}.th{font-size:.75em;color:var(--mu);margin-top:10px;padding:0 10px}
+.tr{padding:10px;margin-top:0;border-bottom:1px solid var(--ln)}.tr:last-child{border-bottom:0}.tr b,.th span:first-child{text-align:left}.lil{color:#b7a3e3}:root[data-theme=light] .lil{color:#7a5fb5}
+.nx{border-color:#6b5a22}.big{font-size:2.3em;font-weight:700;color:var(--ac);font-variant-numeric:tabular-nums}.pt{height:8px;background:var(--ln);border-radius:9px;margin-top:10px}#pb{height:100%;background:var(--ac);border-radius:9px}
+.fr{display:flex;gap:10px;align-items:flex-start;padding:6px 0}.fr>small{width:64px;flex:none;letter-spacing:.08em;padding-top:10px}.chs{display:flex;flex-wrap:wrap;gap:8px}
+.chb{border-radius:99px;display:inline-flex;align-items:center;gap:6px}.chb.on{background:var(--chip);color:var(--chipt)}.chb i,.chip i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--bg);border-radius:99px;padding:2px 10px;font-size:.85em;margin-top:4px}
+.tip{border-left:4px solid var(--ac);font-size:.9em}
+.tc{display:flex;justify-content:space-between;gap:10px;background:var(--cd);border:1px solid var(--ln);border-radius:16px;padding:12px 14px 12px 20px;margin:10px 0;position:relative}
+.tc::before{content:"";position:absolute;left:10px;top:12px;bottom:12px;width:5px;border-radius:5px;background:var(--c)}
+.tn{font-weight:700}.r{text-align:right;flex:none}.r b{display:block;color:var(--ac);font-size:1.15em;font-variant-numeric:tabular-nums}
+.ah{display:flex;justify-content:space-between;gap:8px}.ah b{font-size:1.2em}.ud{display:flex;gap:6px}.ud button{width:44px;height:40px}
+.st{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}.st .g{color:var(--ac);font-weight:700}.st .lb{color:#e05fb8;font-weight:700;margin-left:8px}.st button{width:44px}
+.pill{display:block;width:100%;text-align:left;margin-top:8px;border-radius:12px}.pill.rd{border-color:var(--ok)}.pill.cd{border-color:#e08b3a}
+.dg{color:#f08a80;background:#3a2420}.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+h3{color:var(--ac);letter-spacing:.06em;font-size:.95em;margin:22px 0 6px}
+.r2{display:flex;justify-content:space-between;align-items:center;gap:10px}.sw{width:52px;height:30px;border-radius:99px;padding:3px;flex:none}.sw i{display:block;width:22px;height:22px;border-radius:50%;background:#fff}.sw.on{background:var(--ac)}.sw.on i{margin-left:22px}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--ln);display:flex;gap:6px;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));z-index:9;max-width:640px;margin:auto}
+nav button{flex:1;border:0;background:none;color:var(--mu);font-size:.8em;display:flex;flex-direction:column;align-items:center;gap:2px;border-radius:14px}nav button.on{background:var(--hl);color:var(--ac)}nav span{font-size:1.4em}
+#ts{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:12;display:flex;flex-direction:column;gap:6px;max-width:616px;margin:auto}#ts div{background:var(--ac);color:#111;border-radius:12px;padding:10px 14px;font-weight:600}
+.md{position:fixed;inset:0;background:#000a;z-index:20;display:flex;align-items:center;justify-content:center;padding:16px}.mb{background:var(--cd);border-radius:16px;padding:16px;width:100%;max-width:520px;display:flex;flex-direction:column;gap:10px}
+.mb h3{margin:0}.mb textarea{height:150px;width:100%}.hide{display:none!important}
+.ud button{width:34px;height:32px;padding:0}.st{gap:6px;margin:6px 0;flex-wrap:nowrap}.st button{width:34px;height:32px;padding:0}.st .g,.st .lb{display:inline-flex;align-items:center;gap:5px}.st .lb{margin-left:10px}
+.pg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}.pill{display:flex;align-items:center;gap:6px;margin-top:0;padding:6px 9px;font-size:.85em;width:auto}.pill .pn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.btns{gap:6px;margin-top:8px}.btns button{padding:6px 10px;font-size:.85em}.ic{display:block;flex:none}.hi{display:inline-flex;justify-content:flex-end}
+.red{color:#ff6b5e}:root[data-theme=light] .red{color:#d12f24}.tr .red,.tr .or,.tr .lil,.tr .ok{font-weight:700}
+.cm,.cp>summary{letter-spacing:.12em;color:var(--mu);font-weight:700;font-size:.9em;margin:18px 2px 8px}.cp>summary{cursor:pointer;display:block;list-style:none}.cp>summary::before{content:"▸ "}.cp[open]>summary::before{content:"▾ "}
+.pot{background:var(--bg);border-radius:10px;padding:8px;margin:2px 0 6px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.pr{display:flex;align-items:center;gap:6px}.pr button{width:34px;height:30px;padding:0}.pt2{display:inline-flex;align-items:center;gap:2px;margin-left:4px;color:var(--mu);font-weight:600;font-size:.8em}
+.hb{display:inline-flex;align-items:center;gap:4px;margin-top:4px;padding:2px 8px;font-size:.75em;border-radius:99px}.hb.on{background:var(--ac);color:#111}.sm2{font-size:.8em;padding:4px 10px}input{max-width:100%}
+</style>
+</head>
+<body>
+<header><h1>⚒ Constructores<br>de JaMeS</h1><button data-a="add">+ Añadir<br>cuenta</button><button class="p" data-a="quick">🔄<br>Actualización rápida</button></header>
+<main id="main"></main>
+<div id="ts"></div>
+<nav><button data-a="tab" data-v="t"><span>⏱</span>Temporizadores</button><button data-a="tab" data-v="c"><span>👥</span>Cuentas</button><button data-a="tab" data-v="s"><span>⚙️</span>Ajustes</button></nav>
+<div id="md" class="md hide"><div class="mb"><h3 id="mt"></h3><input id="nm" placeholder="Nombre de la cuenta"><input id="tk" placeholder="Token API de Clash of Clans (opcional)"><textarea id="ta" placeholder="Pega aquí el JSON de tu aldea (se carga solo al pegar)"></textarea><div class="btns"><button data-a="x">Cerrar</button><button class="p" data-a="ok">Aceptar</button></div></div></div>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const N={28000000:'Rey Bárbaro',28000001:'Reina Arquera',28000002:'Gran Centinela',28000004:'Campeón Real',28000006:'Príncipe Esbirro',
+4000000:'Bárbaro',4000001:'Arquera',4000002:'Duende',4000003:'Gigante',4000004:'Rompemuros',4000005:'Globo',4000006:'Mago',4000007:'Curandera',4000008:'Dragón',4000009:'P.E.K.K.A',4000010:'Esbirro',4000011:'Montapuercos',4000012:'Valquiria',4000013:'Golem',4000015:'Bruja',4000017:'Sabueso de lava',4000022:'Lanzarrocas',4000023:'Dragón bebé',4000024:'Minero',4000058:'Yeti',4000059:'Golem de hielo',4000082:'Dragón eléctrico',4000051:'Destructor de muros',4000052:'Dirigible',4000062:'Lanzapiedras',
+26000000:'Hechizo de rayo',26000001:'Hechizo de curación',26000002:'Hechizo de furia',26000003:'Hechizo de salto',26000005:'Hechizo de congelación',26000009:'Hechizo de veneno',26000010:'Hechizo de terremoto',26000011:'Hechizo de celeridad',
+1000000:'Campamento',1000001:'Ayuntamiento',1000002:'Recolector de elixir',1000003:'Almacén de elixir',1000004:'Mina de oro',1000005:'Almacén de oro',1000006:'Cuartel',1000007:'Laboratorio',1000008:'Cañón',1000009:'Torre de arqueras',1000010:'Muro',1000011:'Torre de magos',1000012:'Cohetes de defensa',1000013:'Mortero',1000014:'Castillo del clan',1000015:'Cabaña de constructor',1000020:'Fábrica de hechizos',1000021:'Ballesta',1000106:'Cuartel de escuadrones'};
+Object.assign(N,Object.assign({1000019:'Tesla oculta',1000027:'Torre infernal',1000028:'Torre de bombardeo',1000029:'Cuartel oscuro',1000031:'Águila de artillería',1000059:'Taller de asedio',1000070:'Herrería',1000071:'Fábrica de hechizos oscuros',1000093:'Choza de constructor',1000097:'Monolito',
+1000034:'Taller del constructor',1000035:'Mina de oro (BC)',1000036:'Recolector de elixir (BC)',1000037:'Almacén de oro (BC)',1000038:'Almacén de elixir (BC)',1000039:'Cuartel del constructor',1000040:'Laboratorio estelar',1000041:'Campamento (BC)',1000042:'Cañón (BC)',1000043:'Cañón doble (BC)',1000044:'Puesto de guardia',1000046:'Machacador',1000048:'Torre de arqueras (BC)',1000050:'Pirotecnia',1000051:'Mega Tesla',1000052:'Mina de gemas',1000053:'Torre del reloj',1000054:'Mortero múltiple',1000055:'Carbonizador',1000058:'Cañón gigante',1000062:'Lanzalava',
+4000031:'Bárbaro furioso',4000032:'Arquera sigilosa',4000033:'Gigante boxeador',4000034:'Bombardero',4000035:'Esbirro beta'},N,{1000023:'Extractor de elixir oscuro',1000024:'Almacén de elixir oscuro',1000026:'Cuartel oscuro',1000032:'Barredora de aire',4000063:'Dragón eléctrico',4000082:'Cazacabezas'}));
+const HN={93000000:'Aprendiz de constructor',93000001:'Asistente de laboratorio',93000002:'Alquimista'};
+const ic=(p,z)=>`<svg class="ic" viewBox="0 0 24 24" width="${z}" height="${z}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const IC={ck:'<path d="M8 21V9l4-6 4 6v12"/><path d="M6 21h12"/><circle cx="12" cy="12.5" r="2.6"/><path d="M12 11.2v1.4l1 .6"/>',
+lab:'<path d="M9 3h6"/><path d="M10 3v5.5L5 18a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9.5V3"/><path d="M7.5 14h9"/>',
+bld:'<g transform="rotate(45 12 12)"><rect x="5.5" y="3" width="13" height="5.5" rx="1.2"/><path d="M12 8.5V21"/></g>',
+alq:'<path d="M6 4h12l3 5-9 12L3 9z"/><path d="M3 9h18"/><path d="M9 4 7.5 9 12 21M15 4l1.5 5L12 21"/>',
+hp:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.3"/><path d="M16 14.2c2.8.3 5 2.7 5 5.8"/>'};
+IC.ag='<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>';IC.tr='<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5v2a3 3 0 0 0 3 3M16 6h3v2a3 3 0 0 1-3 3"/><path d="M12 13v4M8.5 20h7"/>';
+const TY={c:['Constructores','#f5b73b'],l:['Laboratorio','#e05fb8'],h:['Héroes','#9b8bd6'],g:['Guardianes','#4fa3e8'],b:['Base del constructor','#d9825b']};
+const KT={buildings:'c',units:'l',spells:'l',siege_machines:'l',heroes:'h',pets:'g',buildings2:'b',units2:'b',heroes2:'b'};
+const PAL=['#f5b73b','#4fa3e8','#e0705f','#6fcf7f','#b98be0','#e0b97a','#6ccdc4'];
+const nm=d=>N[d]||(d>=28e6?'Héroe especial':d>=26e6?'Hechizo especial':d>=4e6?'Tropa especial':'Edificio especial'),now=()=>Date.now()/1000,p2=n=>String(n).padStart(2,'0');
+let S={acc:[],set:{sz:1,wake:0,lt:null,al:[30],ck:22,hp:23},tab:'t',ft:{c:1,l:1,h:1,g:1,b:1},fa:null},MD={},W=null,NX=0;
+try{const r=JSON.parse(localStorage.getItem('cot'));if(r){S.acc=r.acc||[];Object.assign(S.set,r.set)}}catch(e){}
+S.acc.forEach(a=>{a.b=Math.min(7,a.b);a.l=Math.min(2,a.l)});
+if(S.set.lt==null)S.set.lt=matchMedia('(prefers-color-scheme: light)').matches?1:0;
+const sv=()=>{try{localStorage.setItem('cot',JSON.stringify({acc:S.acc,set:S.set}))}catch(e){}};
+function fl(s){if(s<=0)return'¡Listo!';const d=s/86400|0,h=s%86400/3600|0,m=s%3600/60|0;return d?`${d}d ${h}h ${m}min`:h?`${h}h ${m}min`:m?`${m}min`:`${s|0}s`}
+function fs(s){if(s<=0)return'Listo';const d=s/86400|0,h=s%86400/3600|0,m=s%3600/60|0;return d?`${d}d ${h}h`:h?`${h}h`:m?`${m}min`:`${s|0}s`}
+const fc=s=>{s=Math.max(0,s|0);return`${p2(s/3600|0)}:${p2(s%3600/60|0)}:${p2(s%60)}`};
+const fd=e=>{const d=new Date(e*1000);return`${p2(d.getDate())}/${p2(d.getMonth()+1)}(${d.toLocaleDateString('es',{weekday:'short'}).replace('.','')}) ${p2(d.getHours())}:${p2(d.getMinutes())}`};
+const fdd=e=>{const d=new Date(e*1000);return`${p2(d.getDate())}/${p2(d.getMonth()+1)}, ${p2(d.getHours())}:${p2(d.getMinutes())}`};
+const ce=a=>a.man&&a.man.ck!=null?a.man.ck:a.ck||0;
+const ho=h=>/laborat/i.test(h.n)?0:/constructor/i.test(h.n)?1:2,hn=h=>/mineral|alquim/i.test(h.n)?'Alquimista':h.n;
+const HK=[[/laborat/i,'Asistente de laboratorio'],[/constructor/i,'Aprendiz de constructor'],[/mineral|alquim/i,'Alquimista']],fixHp=hp=>{HK.forEach(([re,n])=>{if(!hp.some(h=>re.test(h.n)))hp.push({n,lv:0,end:0,ph:1})});return hp};
+const he=(a,i)=>a.man&&a.man.h&&a.man.h[i]!=null?a.man.h[i]:(a.hp[i]?a.hp[i].end:0);
+const wkn=()=>Math.floor((now()-61200-4*86400)/604800);
+const dd=a=>{if(!a.d||a.d.w!=wkn())a.d={w:wkn(),lg:0};return a.d};const LM=a=>a.lm||8;
+const lcap=n=>{if(/legend/i.test(n)){const s=n.replace(/.*legend/i,'');return /iii|3/i.test(s)?24:/ii|2/i.test(s)?30:56}const k=+((n.match(/\d+/)||[])[0]);return k?(k<=6?6:k<=12?8:k<=18?10:k<=27?12:k<=30?14:18):0};
+const bo=(e,P,m)=>{if(!P||!P.n||e<=P.t)return e;const W=P.n*3600,T=e-P.t;return T<=W*m?P.t+T/m:e-W*(m-1)};
+const hl=(a,re)=>{const h=a.hp.find(h=>re.test(h.n));return h?h.lv:0};
+const ee=(a,t)=>{const k=t.ty+t.n+t.end,l=t.ty=='l',hb=a.hb&&a.hb[k]?hl(a,l?/laborat/i:/constructor/i)*3600:0;return bo(t.end-hb,l?a.pl:(t.ty=='c'||t.ty=='h')?a.pb:null,l?24:10)};
+const ET=a=>a.t.map(t=>({...t,be:t.end,end:ee(a,t)}));
+const potB=(a,ty)=>{const P=ty=='l'?a.pl:(ty=='c'||ty=='h')?a.pb:null;return P&&P.n?`<small class="pt2" style="color:${ty=='l'?'#e05fb8':'#f5b73b'}">${ic(ty=='l'?IC.lab:IC.bld,11)}x${P.n}</small>`:''};
+const hbtn=t=>{const a=t.a,lv=hl(a,t.ty=='l'?/laborat/i:/constructor/i);if(t.end<=now()||!lv||!'chl'.includes(t.ty))return'';const k=t.ty+t.n+t.be;return`<button class="hb ${a.hb&&a.hb[k]?'on':''}" data-a="hb" data-i="${S.acc.indexOf(a)}" data-v="${esc(k)}">${ic(IC.hp,12)} +${lv}h</button>`};
+const potRow=(a,i)=>`<div class="pot">${[['pb','Construcción',IC.bld,'#f5b73b'],['pl','Investigación',IC.lab,'#e05fb8']].map(([k,t,c,col])=>`<div class="pr"><span style="color:${col}">${ic(c,18)}</span><span>${t} <b>x${a[k]?a[k].n:0}</b></span><button data-a="p-" data-v="${k}" data-i="${i}">−</button><button data-a="p+" data-v="${k}" data-i="${i}">+</button></div>`).join('')}<button class="sm2" data-a="p0" data-i="${i}">Limpiar</button></div>`;
+async function api(a){const T=a.tok||S.set.tok;if(!T)return;const b=(S.set.px||'https://cocproxy.royaleapi.dev/v1').replace(/\/$/,'');
+try{const r=await fetch(b+'/players/%23'+a.tag.replace('#',''),{headers:{Authorization:'Bearer '+T}});if(!r.ok)throw 0;const j=await r.json(),L=j.leagueTier||j.league;
+if(j.name&&!a.cn)a.name=j.name;if(L&&L.name){a.lgn=L.name;const c=lcap(L.name);if(c){a.lm=c;a.la=1}else a.la=0}else a.la=0;sv();R();msg('✅ API: '+(j.name||a.tag)+(a.la?' · '+a.lgn+' · '+a.lm+' ataques/sem':''))}catch(e){msg('⚠ API no disponible: la cuenta quedó solo con el JSON')}}
+function msg(t){const d=document.createElement('div');d.textContent=t;$('#ts').append(d);setTimeout(()=>d.remove(),4000)}
+function parse(j){const ts=j.timestamp,t=[];
+for(const k in KT)(j[k]||[]).forEach(e=>{if(e.timer!=null)t.push({ty:KT[k],n:nm(e.data),lv:e.lvl,end:ts+e.timer})});
+const c=j.boosts&&j.boosts.clocktower_cooldown,th=(j.buildings||[]).find(e=>e.data==1000001);
+return{ts,t,ck:c!=null?ts+c:0,hp:(j.helpers||[]).map(e=>({n:HN[e.data]||'Ayudante especial',lv:e.lvl,end:e.helper_cooldown!=null?ts+e.helper_cooldown:0})),
+b:Math.min(7,(j.buildings||[]).filter(e=>e.data==1000015).reduce((s,e)=>s+(e.cnt||1),0)||5),th:th?th.lvl:0,hr:(j.heroes||[]).map(e=>nm(e.data)+' '+e.lvl)}}
+function load(txt,name,tok){let j;try{j=JSON.parse(txt.slice(txt.indexOf('{'),txt.lastIndexOf('}')+1))}catch(e){msg('❌ No es un JSON válido o está incompleto');return 0}
+if(j.acc){S.acc=j.acc.map(a=>({...a,b:Math.min(7,a.b),l:Math.min(2,a.l)}));Object.assign(S.set,j.set||{});sv();R();msg('✅ Importado');return 1}
+if(!j.tag||!j.timestamp){msg('❌ Ese JSON no es de una aldea');return 0}
+const p=parse(j),o=S.acc.find(a=>a.tag==j.tag);
+if(o){const{b,...q}=p;Object.assign(o,q,{man:{},hb:{}});delete o.pb;delete o.pl;if(name)o.name=name}
+else S.acc.push({...p,tag:j.tag,name:name||j.tag,col:PAL[S.acc.length%PAL.length],l:1,man:{},d:{}});
+const A1=o||S.acc[S.acc.length-1];if(tok)A1.tok=tok;if(name)A1.cn=1;sv();closeM();R();api(A1);msg('✅ '+(o?'Actualizada: ':'Añadida: ')+(name||(o?o.name:j.tag)));return 1}
+function openM(k,i){MD={k,i};$('#md').classList.remove('hide');$('#mt').textContent={add:'Añadir / actualizar cuenta',ren:'Renombrar',tok:'Token de API de esta cuenta',exp:'Exportar (copia este texto)',imp:'Importar copia de seguridad'}[k];
+$('#nm').classList.toggle('hide',k!='add'&&k!='ren');$('#tk').classList.toggle('hide',k!='add'&&k!='tok');$('#tk').value=k=='tok'?(S.acc[i].tok||''):'';$('#ta').classList.toggle('hide',k=='ren'||k=='tok');$('#ta').value=k=='exp'?JSON.stringify({acc:S.acc,set:S.set}):'';$('#nm').value=k=='ren'?S.acc[i].name:'';
+if(k=='exp'){try{navigator.clipboard.writeText($('#ta').value).then(()=>msg('📋 Copiado'))}catch(e){}}}
+const closeM=()=>$('#md').classList.add('hide');
+$('#ta').addEventListener('paste',e=>{if(MD.k=='exp')return;const t=(e.clipboardData||window.clipboardData).getData('text');if(t){e.preventDefault();load(t,$('#nm').value.trim(),$('#tk').value.trim())}});
+async function quick(){let t;try{t=await navigator.clipboard.readText()}catch(e){return msg('⚠ El navegador no deja leer el portapapeles. Abre la app desde el enlace en tu navegador y acepta el permiso, o usa Añadir cuenta.')}load(t,'')}
+function vT(){const n=now(),A=S.acc.filter(a=>!S.fa||a.tag==S.fa),it=[];
+A.forEach(a=>ET(a).forEach(t=>{if(S.ft[t.ty])it.push({a,...t})}));it.sort((x,y)=>x.end-y.end);
+let T=0,Wk=0,D=0,I=0;
+const rows=A.map(a=>{const B=Math.min(7,a.b),L=Math.min(2,a.l),c=ET(a).filter(t=>t.ty=='c'||t.ty=='h'),wk=c.filter(t=>t.end>n).length,dn=c.length-wk,lb=ET(a).filter(t=>t.ty=='l'&&t.end>n).length,id=Math.max(0,B-wk),
+ck=ce(a),la=a.hp.some((h,j)=>!h.ph&&/laborat/i.test(h.n)&&he(a,j)<=n)?1:0,ba=a.hp.some((h,j)=>!h.ph&&/constructor/i.test(h.n)&&he(a,j)<=n)?1:0,ht=a.hp.filter(h=>!h.ph&&/laborat|constructor/i.test(h.n)).length,hc=la&&ba?'red':ba?'or':la?'lil':'mu';T+=B;Wk+=wk;D+=dn;I+=id;
+const d=dd(a),ix=S.acc.indexOf(a),cap=LM(a);return`<div class="tr"><b data-a="po" data-v="${esc(a.tag)}" style="color:${a.col};cursor:pointer">${esc(a.name)}${potB(a,'c')}${potB(a,'l')}</b><span class="${n-a.ts>=86400?'old':'mu'}" data-e="${a.ts}" data-f="a"></span><span class="${wk<B?'or':''}">${wk}/${B}</span><span class="${lb<L?'or':''}">${lb}/${L}</span><span ${ck>n?`data-e="${ck}" data-f="s" data-c="or"`:'class="or"'}>${ck>n?'':'✔'}</span><span class="${hc}">${ht?la+ba+'/'+ht:'–'}</span><span class="${d.lg>=cap?'ok':'or'}" data-a="lg" data-i="${ix}" style="cursor:pointer">${d.lg}/${cap}</span></div>${S.po==a.tag?potRow(a,ix):''}`}).join('');
+const nx=it.find(x=>x.end>n);NX=nx?nx.end:0;
+return`<p class="sm">Los temporizadores de todas tus cuentas en una pantalla, ordenados por finalización.</p>
+<details id="sm" ${S.sc?'':'open'} class="card"><summary><b class="y">Constructores ${T}</b><b class="gr">Trabajando ${Wk}</b><b>Completado ${D}</b><b class="or">Vagueando ${I}</b></summary>
+<div class="th"><span></span>${[[IC.ag,'#8fa8ff'],[IC.bld,'#f5b73b'],[IC.lab,'#e05fb8'],[IC.ck,'#5ec8e5'],[IC.hp,'#6fcf7f'],[IC.tr,'#f0916b']].map(([q,c])=>`<span class="hi" style="color:${c}">${ic(q,17)}</span>`).join('')}</div>${rows||'<p class="sm">Añade una cuenta para empezar.</p>'}</details>
+${nx?`<div class="card nx"><small>PRÓXIMA FINALIZACIÓN EN</small><div class="big" data-e="${nx.end}" data-f="c"></div><div><b>${esc(nx.n)}</b> <small>${nx.lv?`Lv.${nx.lv}→${nx.lv+1} · `:''}${esc(nx.a.name)} · ${fd(nx.end)}</small></div><div class="pt"><div id="pb" data-s="${nx.a.ts}" data-e="${nx.end}"></div></div></div>`:''}
+<div class="card"><div class="fr"><small>TIPO</small><div class="chs">${Object.keys(TY).map(k=>`<button class="chb ${S.ft[k]?'on':''}" data-a="ft" data-v="${k}"><i style="background:${TY[k][1]}"></i>${TY[k][0]}</button>`).join('')}</div></div>
+<div class="fr"><small>CUENTA</small><div class="chs"><button class="chb ${S.fa?'':'on'}" data-a="fa" data-v="">Todo</button>${S.acc.map(a=>`<button class="chb ${S.fa==a.tag?'on':''}" data-a="fa" data-v="${esc(a.tag)}"><i style="background:${a.col}"></i>${esc(a.name)}</button>`).join('')}</div></div></div>
+${(()=>{const C=t=>`<div class="tc" style="--c:${TY[t.ty][1]}"><div><div class="tn">${esc(t.n)} <small>${t.lv?`Lv.${t.lv}→${t.lv+1}`:''}</small></div><span class="chip"><i style="background:${t.a.col}"></i>${esc(t.a.name)}</span>${potB(t.a,t.ty)}</div><div class="r"><b data-e="${t.end}" data-f="l"></b><small>${fd(t.end)}</small>${hbtn(t)}</div></div>`,ac=it.filter(t=>t.end>n),dn=it.filter(t=>t.end<=n);return(dn.length?`<details id="cmp" class="cp" ${S.co?'open':''}><summary>✓ COMPLETADO · ${dn.length}</summary>${dn.map(C).join('')}</details>`:'')+`<div class="cm">EN CURSO · ${ac.length}</div>`+ac.map(C).join('')})()}`}
+function vC(){const n=now();return S.acc.map((a,i)=>{const d=dd(a),ck=ce(a),sh=t=>t.replace(/^Rey Bárbaro/,'Rey').replace(/^Reina Arquera/,'Reina').replace(/^Gran Centinela/,'Centinela').replace(/^Campeón Real/,'Campeón').replace(/^Príncipe Esbirro/,'Príncipe');
+const pl=(k,t,ico,col,e,at)=>`<button class="pill ${e>n?'cd':'rd'}" title="${esc(t)}" data-a="${k}" data-i="${i}"${at||''}><span style="color:${col}">${ic(ico,18)}</span><span class="pn">${esc(t.split(' ')[0])}</span><b data-e="${e}" data-f="s"></b></button>`;
+const hs=a.hp.map((h,j)=>j).sort((x,y)=>ho(a.hp[x])-ho(a.hp[y])).map(j=>{const h=a.hp[j],lb=/laborat/i.test(h.n),bl=/constructor/i.test(h.n);return pl('hp',hn(h)+(h.ph?' (sin datos en el JSON)':' Lv.'+h.lv),lb?IC.lab:bl?IC.bld:IC.alq,lb?'#e05fb8':bl?'#f5b73b':'#6fcf7f',he(a,j),` data-v="${j}"`)}).join('');
+return`<div class="card"><div class="ah"><div><b style="color:${a.col}">${esc(a.name)}</b> <small>${esc(a.tag)}</small><div class="sm">activas ${a.t.filter(t=>t.end>n).length} · Datos de ${fdd(a.ts)}${a.lgn?' · '+esc(a.lgn)+(a.la?' · auto':''):''}</div></div><div class="ud"><button data-a="up" data-i="${i}" ${i?'':'disabled'}>↑</button><button data-a="dn" data-i="${i}" ${i<S.acc.length-1?'':'disabled'}>↓</button></div></div>
+<div class="st"><span class="g">${ic(IC.bld,16)} ${a.b}</span><button data-a="b-" data-i="${i}">−</button><button data-a="b+" data-i="${i}">+</button><span class="lb">${ic(IC.lab,16)} ${a.l}</span><button data-a="l-" data-i="${i}">−</button><button data-a="l+" data-i="${i}">+</button></div>
+<div class="sm">TH${a.th||'?'}${a.hr&&a.hr.length?' · '+esc(a.hr.map(sh).join(' · ')):''}</div>
+<div class="pg">${pl('ck','Torre del reloj',IC.ck,'#5ec8e5',ck)}${hs}</div>
+<div class="btns"><button data-a="lg" data-i="${i}">🏆 Liga ${d.lg}/${LM(a)} sem.</button><button data-a="m-" data-i="${i}">−</button><button data-a="m+" data-i="${i}">+</button><button class="chip" data-a="tok" data-i="${i}" style="color:${(a.tok||S.set.tok)?'var(--ok)':'var(--mu)'}">${(a.tok||S.set.tok)?'API':'Sin API'}</button><button data-a="ren" data-i="${i}">Renombrar</button><button class="dg" data-a="del" data-i="${i}">Eliminar</button></div></div>`}).join('')||'<div class="card">Aún no hay cuentas. Copia el JSON en el juego y toca Añadir cuenta.</div>'}
+function vS(){const s=S.set,sw=(k,v)=>`<button class="sw ${v?'on':''}" data-a="${k}"><i></i></button>`,st=(k,v)=>`<div class="cnt chs"><button data-a="${k}-">−</button><b>${v} h</b><button data-a="${k}+">+</button></div>`;
+return`<div class="card"><b>Tamaño del texto</b><div class="chs" style="margin-top:8px">${[['Pequeño',.9],['Normal',1],['Grande',1.15]].map(([l,v])=>`<button class="chb ${s.sz==v?'on':''}" data-a="sz" data-v="${v}">${l}</button>`).join('')}</div></div>
+<div class="card r2"><div><b>Mantener pantalla encendida</b><div class="sm">Mientras la página esté abierta.</div></div>${sw('wake',s.wake)}</div>
+<div class="card r2"><b>Tema claro</b>${sw('lt',s.lt)}</div>
+<h3>ALERTAS DE FINALIZACIÓN</h3><div class="sm" style="margin-bottom:8px">Avisos mientras la página esté abierta (selección múltiple).</div><div class="chs">${[[0,'Ahora'],[30,'30s'],[60,'1m'],[300,'5m'],[600,'10m'],[1800,'30m']].map(([v,l])=>`<button class="chb ${s.al.includes(v)?'on':''}" data-a="al" data-v="${v}">${l}</button>`).join('')}</div>
+<h3>COOLDOWNS MANUALES</h3><div class="card r2"><div><b>Torre del reloj</b><div class="sm">Horas al marcarla usada a mano.</div></div>${st('k',s.ck)}</div><div class="card r2"><div><b>Ayudantes</b><div class="sm">Horas al marcarlos usados a mano.</div></div>${st('h',s.hp)}</div>
+<h3>API DE CLASH OF CLANS</h3><div class="card"><input data-s="tok" placeholder="Token global (opcional)" value="${esc(s.tok||'')}" style="width:100%"><input data-s="px" placeholder="Proxy (por defecto https://cocproxy.royaleapi.dev/v1)" value="${esc(s.px||'')}" style="width:100%;margin-top:8px"><div class="sm" style="margin-top:6px">Con token, la liga y el límite semanal se sincronizan solos al importar. Crea tu clave en developer.clashofclans.com con la IP 45.79.218.79 (proxy de RoyaleAPI). Si falla, el límite queda manual.</div></div><h3>EXPORTAR / IMPORTAR</h3><div class="sm" style="margin-bottom:8px">Copia todas las cuentas para moverlas a otro dispositivo.</div><div class="btns"><button data-a="exp">⬆ Exportar (copiar)</button><button data-a="imp">⬇ Importar</button></div>`}
+function ap(){document.documentElement.style.fontSize=S.set.sz*16+'px';document.documentElement.dataset.theme=S.set.lt?'light':'dark'}
+function R(){S.acc.forEach(a=>{a.hp=fixHp(a.hp||[])});ap();$('#main').innerHTML=S.tab=='t'?vT():S.tab=='c'?vC():vS();document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v==S.tab));tick()}
+function tick(){const n=now();document.querySelectorAll('[data-e][data-f]').forEach(e=>{const r=e.dataset.e-n,f=e.dataset.f;e.textContent=f=='c'?fc(r):f=='a'?fs(Math.max(1,-r)):f=='s'?fs(r):fl(r);if(f!='c'&&f!='a')e.classList.toggle(e.dataset.c||'ok',r<=0)});
+const pb=$('#pb');if(pb){const s=+pb.dataset.s,x=+pb.dataset.e;pb.style.width=Math.min(100,Math.max(0,(n-s)/(x-s)*100))+'%'}}
+const FI=new Set;
+function chk(){const n=now();S.acc.forEach(a=>ET(a).forEach(t=>{const r=t.end-n;S.set.al.forEach(l=>{const k=a.tag+t.n+t.end+l;if(r<=l&&r>(l?0:-120)&&!FI.has(k)){FI.add(k);const m=`${a.name}: ${t.n} ${l?'termina en '+fs(l):'terminó'}`;msg('🔔 '+m);try{if(Notification.permission=='granted')new Notification(m)}catch(e){}}})}))}
+async function wl(){try{if(S.set.wake&&navigator.wakeLock)W=await navigator.wakeLock.request('screen');else if(W){W.release();W=null}}catch(e){}}
+let arm=null,LP=0,LT=0,LI=-1,LA=0;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const k=b.dataset.a,v=b.dataset.v,i=+b.dataset.i,a=S.acc[i],n=now(),s=S.set;
+if(k=='tab')S.tab=v;else if(k=='ft')S.ft[v]=S.ft[v]?0:1;else if(k=='fa')S.fa=v||null;
+else if(k=='quick')return quick();else if(k=='add'||k=='exp'||k=='imp')return openM(k);else if(k=='x')return closeM();
+else if(k=='ok'){if(MD.k=='ren'){S.acc[MD.i].name=$('#nm').value.trim()||S.acc[MD.i].name;S.acc[MD.i].cn=1;sv();closeM()}else if(MD.k=='tok'){const a=S.acc[MD.i];a.tok=$('#tk').value.trim();if(!a.tok)delete a.tok;closeM();api(a)}else if(MD.k=='exp')closeM();else if(!load($('#ta').value,$('#nm').value.trim(),$('#tk').value.trim()))return}
+else if(k=='ren')return openM('ren',i);else if(k=='tok')return openM('tok',i);
+else if(k=='del'){if(arm!=i){arm=i;b.textContent='¿Seguro? Toca otra vez';return}arm=null;S.acc.splice(i,1)}
+else if(k=='b+')a.b=Math.min(7,a.b+1);else if(k=='b-')a.b=Math.max(0,a.b-1);else if(k=='l+')a.l=Math.min(2,a.l+1);else if(k=='l-')a.l=Math.max(0,a.l-1);
+else if(k=='up'||k=='dn'){const j=k=='up'?i-1:i+1;[S.acc[i],S.acc[j]]=[S.acc[j],S.acc[i]]}
+else if(k=='ck'){a.man=a.man||{};a.man.ck=ce(a)>n?0:n+s.ck*3600}
+else if(k=='hp'){a.man=a.man||{};a.man.h=a.man.h||{};a.man.h[v]=he(a,+v)>n?0:n+s.hp*3600}
+else if(k=='lg'){if(LP){LP=0;return}const d=dd(a),db=n-LA<.35&&LI==i;LA=n;LI=i;d.lg=Math.max(0,Math.min(LM(a),d.lg+(db?-2:1)))}
+else if(k=='m+'){a.lm=Math.min(99,LM(a)+1);a.la=0}else if(k=='m-'){a.lm=Math.max(1,LM(a)-1);a.la=0}
+else if(k=='po')S.po=S.po==v?null:v;
+else if(k=='p+'){const P=a[v]=a[v]||{n:0,t:n};if(!P.n)P.t=n;P.n++}else if(k=='p-'){if(a[v]&&a[v].n&&!--a[v].n)delete a[v]}else if(k=='p0'){delete a.pb;delete a.pl}
+else if(k=='hb'){a.hb=a.hb||{};a.hb[v]=a.hb[v]?0:1}
+else if(k=='sz')s.sz=+v;else if(k=='lt')s.lt^=1;else if(k=='wake'){s.wake^=1;wl()}
+else if(k=='al'){const x=+v,j=s.al.indexOf(x);j<0?s.al.push(x):s.al.splice(j,1);try{Notification.requestPermission()}catch(e){}}
+else if(k=='k-')s.ck=Math.max(1,s.ck-1);else if(k=='k+')s.ck++;else if(k=='h-')s.hp=Math.max(1,s.hp-1);else if(k=='h+')s.hp++;
+sv();R()});
+document.addEventListener('toggle',e=>{if(e.target.id=='cmp')S.co=e.target.open;if(e.target.id=='sm')S.sc=!e.target.open},true);
+document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.s;if(k){S.set[k]=e.target.value.trim();sv()}});
+document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('[data-a=lg]');if(!b)return;LP=0;clearTimeout(LT);LT=setTimeout(()=>{LP=1;const a=S.acc[+b.dataset.i];if(a){const d=dd(a);d.lg=Math.max(0,d.lg-1);sv();R()}},550)});
+['pointerup','pointercancel'].forEach(t=>document.addEventListener(t,()=>clearTimeout(LT)));
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+R();setInterval(()=>{tick();chk();if(S.tab=='t'&&NX&&now()>=NX)R()},1000);
+</script>
+</body>
+</html>
