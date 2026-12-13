@@ -56,7 +56,7 @@ nav button{flex:1;border:0;background:none;color:var(--mu);font-size:.8em;displa
 button.pill.nt{border-color:#d12f24;cursor:pointer}
 .pill.evr{border-color:#ff9d55;background:color-mix(in srgb,#ff9d55 14%,var(--cd))}.pill.evr b{color:#ff9d55}
 .fr .chb{padding:4px 9px;font-size:.72em;gap:4px}.fr .chb i{width:8px;height:8px}
-.th,.tr{font-size:1em}.th>*,.tr>*{min-width:0}#sm{container-type:inline-size}@supports (width:1cqw){.th,.tr{font-size:min(6.1cqw,1.3rem)}}.tr .nmx,.tr b.nb{font-weight:700}.tr>:last-child{padding-left:4px}.th>:nth-child(-n+6),.tr>:nth-child(-n+6){text-align:left!important;justify-content:flex-start!important}
+.th,.tr{font-size:1em}.hi svg{width:1.15em;height:1.15em;max-width:100%}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}.th>*,.tr>*{min-width:0}#sm{container-type:inline-size}@supports (width:1cqw){.th,.tr{font-size:max(10px,min(4.6cqw,1.3rem))}}.tr .nmx,.tr b.nb{font-weight:700}.tr>:last-child{padding-left:4px}.th>:nth-child(-n+6),.tr>:nth-child(-n+6){text-align:left!important;justify-content:flex-start!important}
 .red{color:#ff6b5e}:root[data-theme=light] .red{color:#d12f24}.tr .red,.tr .or,.tr .lil,.tr .ok{font-weight:700}
 .cm,.cp>summary{letter-spacing:.12em;color:var(--mu);font-weight:700;font-size:.9em;margin:18px 2px 8px}.cp>summary{cursor:pointer;display:block;list-style:none}.cp>summary::before{content:"▸ "}.cp[open]>summary::before{content:"▾ "}
 .pot{background:var(--bg);border-radius:10px;padding:8px;margin:2px 0 6px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.pr{display:flex;align-items:center;gap:6px}.pr button{width:34px;height:30px;padding:0}.pt2{display:inline-flex;align-items:center;gap:2px;margin-left:4px;color:var(--mu);font-weight:600;font-size:.8em}
@@ -99,6 +99,7 @@ S.acc.forEach(a=>{a.b=Math.min(7,a.b);a.l=Math.min(2,a.l)});S.set.ck=22;S.set.hp
 if(S.set.lt==null)S.set.lt=matchMedia('(prefers-color-scheme: light)').matches?1:0;
 const sv=np=>{try{localStorage.setItem('cot',JSON.stringify({acc:S.acc,set:S.set}))}catch(e){}if(!np)push()};
 function fl(s){if(s<=0)return'¡Listo!';const d=s/86400|0,h=s%86400/3600|0,m=s%3600/60|0;return d?`${d}d ${h}h ${m}min`:h?`${h}h ${m}min`:m?`${m}min`:`${s|0}s`}
+function fa(s){if(s<=0)return'Listo';return s>=3600?(s/3600|0)+'h':s>=60?(s/60|0)+'min':(s|0)+'s'}
 function fs(s){if(s<=0)return'Listo';const d=s/86400|0,h=s%86400/3600|0,m=s%3600/60|0;return d?`${d}d ${h}h`:h?`${h}h`:m?`${m}min`:`${s|0}s`}
 const fc=s=>{s=Math.max(0,s|0);return`${p2(s/3600|0)}:${p2(s%3600/60|0)}:${p2(s%60)}`};
 const fd=e=>{const d=new Date(e*1000);return`${p2(d.getDate())}/${p2(d.getMonth()+1)}(${d.toLocaleDateString('es',{weekday:'short'}).replace('.','')}) ${p2(d.getHours())}:${p2(d.getMinutes())}`};
@@ -261,7 +262,7 @@ function ap(){document.documentElement.style.fontSize=S.set.sz*16+'px';document.
 function hh(){const h=document.querySelector('header');if(h)document.documentElement.style.setProperty('--hh',h.offsetHeight+'px')}
 addEventListener('resize',hh);
 function R(){hh();S.acc.forEach(a=>{a.hp=fixHp(a.hp||[])});ap();$('#main').innerHTML=S.tab=='t'?vT():S.tab=='c'?vC():vS();document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v==S.tab));tick()}
-function tick(){const n=now();document.querySelectorAll('[data-e][data-f]').forEach(e=>{const r=e.dataset.e-n,f=e.dataset.f;e.textContent=f=='e'?(r<=0?'✔':r>=3600?(r/3600|0)+'h':r>=60?(r/60|0)+'m':(r|0)+'s'):f=='c'?fc(r):f=='a'?fs(Math.max(1,-r)):f=='s'?fs(r):fl(r);if(f!='c'&&f!='a')e.classList.toggle(e.dataset.c||'ok',r<=0)});
+function tick(){const n=now();document.querySelectorAll('[data-e][data-f]').forEach(e=>{const r=e.dataset.e-n,f=e.dataset.f;e.textContent=f=='e'?(r<=0?'✔':r>=3600?(r/3600|0)+'h':r>=60?(r/60|0)+'m':(r|0)+'s'):f=='c'?fc(r):f=='a'?fa(Math.max(1,-r)):f=='s'?fs(r):fl(r);if(f!='c'&&f!='a')e.classList.toggle(e.dataset.c||'ok',r<=0)});
 const pb=$('#pb');if(pb){const s=+pb.dataset.s,x=+pb.dataset.e;pb.style.width=Math.min(100,Math.max(0,(n-s)/(x-s)*100))+'%'}
 document.querySelectorAll('.tc[data-ps]').forEach(e=>{const s=+e.dataset.ps,x=+e.dataset.pe;e.style.setProperty('--p',(x>s?Math.min(100,Math.max(0,(n-s)/(x-s)*100)):0).toFixed(2)+'%')})}
 const FI=new Set;
