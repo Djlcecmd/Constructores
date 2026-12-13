@@ -24,7 +24,7 @@ header h1{margin:0;font-size:1.25em;color:var(--ac);line-height:1.15}header butt
 small,.sm{color:var(--mu);font-size:.82em}.mu{color:var(--mu)}.ok{color:var(--ok)}
 .card{background:var(--cd);border:1px solid var(--ln);border-radius:16px;padding:12px 14px;margin:10px 0}
 summary{cursor:pointer;display:flex;flex-wrap:wrap;gap:4px 14px;list-style:none}.y{color:var(--ac)}.gr{color:var(--ok)}.or{color:#ff9d55}
-.th,.tr{display:grid;grid-template-columns:2.6em 2em 1.9em 1.9em 1.8em 1.6em minmax(0,1fr) 2em;gap:2px;align-items:center;text-align:left;white-space:nowrap}.old{color:#ef7d6e}.th{color:var(--mu);margin-top:6px;padding:6px 4px;position:sticky;top:calc(var(--hh,64px) + env(safe-area-inset-top,0px));z-index:6;background:var(--cd);border-bottom:1px solid var(--ln);box-shadow:0 -10px 0 var(--cd)}.th>span{text-align:center}.tr>span{font-size:.85em;text-align:center}
+.th,.tr{display:grid;grid-template-columns:2.3em 1.9em 1.6em 1.9em 1.8em 1.6em minmax(0,1fr) 2em;gap:2px;align-items:center;text-align:left;white-space:nowrap}.old{color:#ef7d6e}.th{color:var(--mu);margin-top:6px;padding:6px 4px;position:sticky;top:calc(var(--hh,64px) + env(safe-area-inset-top,0px));z-index:6;background:var(--cd);border-bottom:1px solid var(--ln);box-shadow:0 -10px 0 var(--cd)}.th>span{text-align:center}.tr>span{font-size:.85em;text-align:center}
 .tr{padding:13px 4px;margin-top:0;border-bottom:1px solid var(--ln)}.tr:last-child{border-bottom:0}.tr b{text-align:right}.lil{color:#b7a3e3}:root[data-theme=light] .lil{color:#7a5fb5}
 .nx{border-color:#6b5a22}.big{font-size:2.3em;font-weight:700;color:var(--ac);font-variant-numeric:tabular-nums}.pt{height:8px;background:var(--ln);border-radius:9px;margin-top:10px}#pb{height:100%;background:var(--ac);border-radius:9px}
 .fr{display:flex;gap:10px;align-items:flex-start;padding:6px 0}.fr>small{width:64px;flex:none;letter-spacing:.08em;padding-top:10px}.chs{display:flex;flex-wrap:wrap;gap:8px}
@@ -99,7 +99,7 @@ S.acc.forEach(a=>{a.b=Math.min(7,a.b);a.l=Math.min(2,a.l)});S.set.ck=22;S.set.hp
 if(S.set.lt==null)S.set.lt=matchMedia('(prefers-color-scheme: light)').matches?1:0;
 const sv=np=>{try{localStorage.setItem('cot',JSON.stringify({acc:S.acc,set:S.set}))}catch(e){}if(!np)push()};
 function fl(s){if(s<=0)return'¡Listo!';const d=s/86400|0,h=s%86400/3600|0,m=s%3600/60|0;return d?`${d}d ${h}h ${m}min`:h?`${h}h ${m}min`:m?`${m}min`:`${s|0}s`}
-function fa(s){if(s<=0)return'Listo';return s>=3600?(s/3600|0)+'h':s>=60?(s/60|0)+'min':(s|0)+'s'}
+function fa(s){if(s<=0)return'Listo';return s>=86400?(s/86400|0)+'d':s>=3600?(s/3600|0)+'h':s>=60?(s/60|0)+'m':(s|0)+'s'}
 function fs(s){if(s<=0)return'Listo';const d=s/86400|0,h=s%86400/3600|0,m=s%3600/60|0;return d?`${d}d ${h}h`:h?`${h}h`:m?`${m}min`:`${s|0}s`}
 const fc=s=>{s=Math.max(0,s|0);return`${p2(s/3600|0)}:${p2(s%3600/60|0)}:${p2(s%60)}`};
 const fd=e=>{const d=new Date(e*1000);return`${p2(d.getDate())}/${p2(d.getMonth()+1)}(${d.toLocaleDateString('es',{weekday:'short'}).replace('.','')}) ${p2(d.getHours())}:${p2(d.getMinutes())}`};
