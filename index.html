@@ -165,6 +165,7 @@ header #syi.ok{color:var(--ac)}header #syi.bad{color:#e5484d}header #syi.spin{co
 /* todas las columnas centradas, igual en encabezado y filas */
 #sm .th,#sm .tr{padding-left:2px;padding-right:2px}
 #sm .th>span,#sm .tr>span{display:flex!important;justify-content:center!important;align-items:center;letter-spacing:0;padding-left:0!important;padding-right:0!important}
+#sm .th,#sm .tr,#sm.hcw .th,#sm.hcw .tr{column-gap:.32em}
 </style>
 </head>
 <body>
@@ -405,7 +406,8 @@ async function quickTag(){let t;try{t=await navigator.clipboard.readText()}catch
 t=String(t||'').trim();const m=/^#?[0289PYLQGRJCUV]{3,}$/i.test(t)?t:(t.match(/#[0289PYLQGRJCUV]{3,}/i)||[])[0];
 if(!m){S.sq=t.slice(0,20);return scan()}
 S.sq=(m[0]=='#'?m:'#'+m).toUpperCase();scan()}
-function gtc(){const x=S.set.ev?(EM()=='cg'?'2.15em':'1.85em'):'',c=S.set.cwl;return(c?['1.85em','1.15em','1.75em',x&&'1.9em','repeat(3,1.55em)','1.7em','minmax(0,1fr)','2.55em']:['2.05em','1.2em','2.05em',x,'repeat(3,1.6em)','minmax(0,1fr)','2.65em']).filter(Boolean).join(' ')}
+/* cada columna mide según su contenido, para que la separación visible sea pareja */
+function gtc(){return['1.65em','1.2em','1.2em',...(S.set.ev?['1.35em']:[]),'2em','2em','2em',...(S.set.cwl?['1.35em']:[]),'minmax(0,1fr)','2.1em'].join(' ')}
 function vT(){fixCols();EVX=0;const n=now(),A=S.acc.slice(),it=[];
 A.forEach(a=>ET(a).forEach(t=>{if(S.ft[t.ty])it.push({a,...t})}));S.ft.f&&A.forEach(a=>{fgA(a);fgJ(a).forEach(u=>{const e=u/1000;it.push({a,ty:'f',n:'Forja',lv:0,end:e,be:e,ps:e-72*3600,fe:u})})});it.sort((x,y)=>x.end-y.end);
 let T=0,Wk=0,D=0,I=0;
