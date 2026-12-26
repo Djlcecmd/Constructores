@@ -174,7 +174,7 @@ header #syi.ok{color:var(--ac)}header #syi.bad{color:#e5484d}header #syi.spin{co
 <header><div class="hti"><h1>Constructores<br>de JaMeS ⚒</h1><small id="syt"></small></div><button data-a="add" class="hadd" aria-label="Añadir cuenta">+</button><button data-a="sy" id="syi" aria-label="Sincronizar"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14-4L4 9M4 4v5h5M4 13a8 8 0 0 0 14 4l2-2M20 20v-5h-5"/></svg></button><button class="p" data-a="quick">🔄<br>Actualización rápida</button></header>
 <main id="main"></main>
 <div id="ts"></div>
-<nav><button data-a="tab" data-v="t"><span>⏱</span>Temporizadores</button><button data-a="tab" data-v="c"><span>👥</span>Cuentas</button><button data-a="tab" data-v="q"><span>⚔️</span>Guerra</button><button data-a="tab" data-v="s"><span>⚙️</span>Ajustes</button></nav>
+<nav><button data-a="tab" data-v="t"><span>⏱</span>Temporizadores</button><button data-a="tab" data-v="c"><span>👥</span>Cuentas</button><button data-a="tab" data-v="g"><span>🎁</span>Regalos</button><button data-a="tab" data-v="q"><span>⚔️</span>Guerra</button><button data-a="tab" data-v="s"><span>⚙️</span>Ajustes</button></nav>
 <div id="md" class="md hide"><div class="mb"><h3 id="mt"></h3><input id="nm" placeholder="Nombre de la cuenta"><input id="tk" placeholder="Token API de Clash of Clans (opcional)"><textarea id="ta" placeholder="Pega aquí el JSON de tu aldea (se carga solo al pegar)"></textarea><div class="btns"><button data-a="x">Cerrar</button><button class="p" data-a="ok">Aceptar</button></div></div></div>
 <script>
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -478,7 +478,7 @@ return`
 function ap(){document.documentElement.style.fontSize=S.set.sz*16+'px';const th=S.set.th??2;document.documentElement.dataset.theme=th==0?'light':'dark';document.documentElement.dataset.pal='lvcd'[th];S.set.al=[];const y=document.querySelector('#syi');syTxt(y&&y.className)}
 function hh(){const h=document.querySelector('header');if(h)document.documentElement.style.setProperty('--hh',h.offsetHeight+'px')}
 addEventListener('resize',hh);
-function R(){hh();S.acc.forEach(a=>{a.hp=fixHp(a.hp||[])});ap();$('#main').innerHTML=S.tab=='t'?vT():S.tab=='c'?vC():S.tab=='q'?vQ():vS();document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v==S.tab));tick();fitN()}
+function R(){hh();S.acc.forEach(a=>{a.hp=fixHp(a.hp||[])});ap();$('#main').innerHTML=S.tab=='t'?vT():S.tab=='c'?vC():S.tab=='g'?vG():S.tab=='q'?vQ():vS();document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v==S.tab));tick();fitN()}
 /* achica el texto de una celda cuando no cabe en su columna */
 function fitC(){const r=document.createRange();document.querySelectorAll('#sm .tr>span:not(.zp)').forEach(e=>{e.style.fontSize='';const w=e.clientWidth;if(!w)return;r.selectNodeContents(e);const t=r.getBoundingClientRect().width;if(t>w)e.style.fontSize=(parseFloat(getComputedStyle(e).fontSize)*w/t).toFixed(1)+'px'})}
 function fitN(){fitC();document.querySelectorAll('.tr .nmx').forEach(e=>{if(!e.clientWidth)return;e.style.fontSize='1em';let z=1;const r=document.createRange();r.selectNodeContents(e);while(z>.6&&(e.scrollWidth>e.clientWidth||r.getBoundingClientRect().width>e.getBoundingClientRect().width)){z-=.04;e.style.fontSize=z.toFixed(2)+'em'}})}
@@ -528,6 +528,46 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(
 addEventListener('resize',hh);const lc=()=>S.acc.filter(a=>a.it&&Date.now()-a.it<=9e5).length;let LC=lc(),LW=wkn();R();setInterval(()=>{tick();chk();if(lc()!=LC){LC=lc();R()}if(wkn()!=LW){LW=wkn();R()}if(S.tab=='t'&&NX&&now()>=NX)R();if((S.tab=='c'||S.tab=='t')&&EVX&&now()>=EVX)R()},1000);pull();document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull()});
 function setHH(){const h=document.querySelector('header');if(h)document.documentElement.style.setProperty('--hh',h.offsetHeight+'px')}
 setHH();cgAuto();setInterval(cgAuto,60000);document.addEventListener('visibilitychange',cgAuto);addEventListener('resize',setHH);addEventListener('load',setHH);if(window.ResizeObserver){const h=document.querySelector('header');h&&new ResizeObserver(setHH).observe(h)}
+</script>
+<style>
+.gt{display:grid;gap:6px;align-items:center;padding:8px 0;border-bottom:1px solid var(--ln)}.gt:last-child{border:0}
+.gt>b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gt button{padding:8px 0;min-height:42px}.gt button.si{border-color:var(--ok);color:var(--ok);font-weight:700}
+.gh{text-align:center;color:var(--mu);font-size:.82em}.gf{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.gf input{flex:1;min-width:0;width:100%}
+</style>
+<script>
+/* Regalos: se guarda en este dispositivo */
+let G={ev:[{n:'Regalo de Clashvidad',i:'',f:'2027-01-07T08:00'}],ln:[],ok:{}};
+try{Object.assign(G,JSON.parse(localStorage.getItem('creg'))||{})}catch(e){}
+const gSave=()=>{try{localStorage.setItem('creg',JSON.stringify(G))}catch(e){alert('No se pudo guardar')}};
+/* el día del regalo cambia a las 8:00 */
+const gDay=()=>new Date(Date.now()-288e5).toDateString();
+const gLeft=t=>{const m=Math.floor((t-Date.now())/6e4),d=Math.floor(m/1440);return(d?d+'d ':'')+Math.floor(m%1440/60)+'h '+m%60+'m'};
+function gRow(label,keys){return`<div class="gt" style="grid-template-columns:minmax(0,1fr) repeat(${keys.length},4.6em)"><b style="color:${label.col||'inherit'}">${esc(label.name)}</b>${keys.map(([k,v])=>{const y=G.ok[k]===v;return`<button class="${y?'si':''}" data-g="ok" data-k="${esc(k)}" data-val="${esc(v)}" aria-pressed="${y}">${y?'✓':'—'}</button>`}).join('')}</div>`}
+function vG(){const t=Date.now(),ev=G.ev.map((e,i)=>({...e,x:i,a:e.i?+new Date(e.i):0,b:+new Date(e.f)})).filter(e=>e.b>t).sort((p,q)=>p.a-q.a);
+const evs=ev.map(e=>`<div class="tc" style="--c:var(--${e.a>t?'mu':'ok'})"><div><div class="tn">${esc(e.n)}</div><small>${e.a>t?'Próximo':'En curso'}</small></div><div class="r"><b>${gLeft(e.a>t?e.a:e.b)}</b><small>${e.a>t?'para empezar':'para terminar'}</small> <button class="chip" data-g="de" data-x="${e.x}" aria-label="Borrar evento">✕</button></div></div>`).join('')||'<p class="mu">No hay eventos anotados.</p>';
+const act=ev.filter(e=>e.a<=t);
+const head=cols=>`<div class="gt gh" style="grid-template-columns:minmax(0,1fr) repeat(${cols.length},4.6em)"><span></span>${cols.map(c=>`<span>${c}</span>`).join('')}</div>`;
+G.open=G.open||{};const ex=act.slice(0,1);
+const rows=S.acc.map(a=>{const key=l=>'l|'+a.tag+'|'+l.u,falta=G.ln.filter(l=>G.ok[key(l)]!=='1').length,op=G.open[a.tag];
+const cell=(k,v)=>{const y=G.ok[k]===v;return`<button class="${y?'si':''}" data-g="ok" data-k="${esc(k)}" data-val="${esc(v)}" aria-pressed="${y}">${y?'✓':'—'}</button>`};
+const prem=op?G.ln.map(l=>G.ok[key(l)]==='1'?`<div style="display:flex;gap:6px;margin-top:6px"><span style="flex:1;min-width:0;padding:10px;border:1px solid var(--ok);border-radius:12px;color:var(--ok)">✓ ${esc(l.p)}</span><button data-g="un" data-k="${esc(key(l))}" aria-label="Deshacer ${esc(l.p)}" style="width:48px">↺</button></div>`:`<a href="${esc(l.u)}" target="_blank" rel="noopener" data-g="go" data-k="${esc(key(l))}" style="display:block;margin-top:6px;padding:12px;border-radius:12px;background:var(--ac);color:#111;font-weight:700;text-decoration:none">🎁 ${esc(l.p)}</a>`).join('')||'<p class="mu">No hay premios guardados.</p>':'';
+return`<div style="border-bottom:1px solid var(--ln)"><div class="gt" style="border:0;grid-template-columns:minmax(0,1fr) repeat(${3+ex.length},3.6em)"><button data-g="op" data-k="${esc(a.tag)}" aria-expanded="${!!op}" style="border:0;background:none;padding:0;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700;color:${a.col}">${op?'▾':'▸'} ${esc(a.name)}</button>${cell('d|'+a.tag,gDay())}${cell('o|'+a.tag,gDay())}${ex.map(e=>cell('e|'+a.tag+'|'+e.n,e.f)).join('')}<button class="${falta||!G.ln.length?'':'si'}" data-g="op" data-k="${esc(a.tag)}" style="${falta?'color:var(--ac);border-color:var(--ac);font-weight:700':''}">${!G.ln.length?'—':falta||'✓'}</button></div>${prem?`<div style="padding-bottom:10px">${prem}</div>`:''}</div>`}).join('');
+const tabla=S.acc.length?`<div class="card"><div class="gt gh" style="grid-template-columns:minmax(0,1fr) repeat(${3+ex.length},3.6em)"><span></span><span>Diario</span><span>Oferta</span>${ex.map(()=>'<span>Evento</span>').join('')}<span>Premios</span></div>${rows}</div>`:'<p class="mu">Agrega cuentas para marcar sus regalos.</p>';
+const links=G.ln.length?`<details class="card"><summary>Editar premios guardados (${G.ln.length})</summary>${G.ln.map((l,i)=>`<div style="display:flex;gap:6px;align-items:center;margin-top:8px"><span style="flex:1;min-width:0">${esc(l.p)}</span><button class="chip" data-g="ed" data-x="${i}">Cambiar nombre</button><button class="chip" data-g="dl" data-x="${i}">Borrar</button></div>`).join('')}</details>`:'';
+return`<h3>Eventos</h3>${evs}<details class="card"><summary>Anotar evento</summary><div class="gf"><input id="gn" placeholder="Nombre del evento"><label class="sm">Empieza<input id="gi" type="datetime-local"></label><label class="sm">Termina<input id="gf" type="datetime-local"></label><button class="p" data-g="ae">Guardar evento</button></div></details><h3>Regalos por cuenta</h3>${tabla}<h3>Agregar premio</h3><div class="card"><div class="gf"><textarea id="gu" rows="3" style="width:100%" placeholder="Pega uno o varios links"></textarea><input id="gp" placeholder="¿Qué premio es?"><button class="p" data-g="al">Guardar links</button></div></div>${links}`}
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-g]');if(!b)return;const d=b.dataset,v=id=>document.getElementById(id).value.trim();
+if(d.g=='ok'){if(G.ok[d.k]===d.val)delete G.ok[d.k];else G.ok[d.k]=d.val}
+else if(d.g=='ed'){const n=prompt('¿Qué premio es?',G.ln[+d.x].p);if(n)G.ln[+d.x].p=n}
+else if(d.g=='go'){G.ok[d.k]='1';gSave();setTimeout(R,300);return}
+else if(d.g=='se')G.sel=d.k;
+else if(d.g=='op'){G.open=G.open||{};G.open[d.k]=!G.open[d.k]}
+else if(d.g=='un')delete G.ok[d.k];
+else if(d.g=='de')G.ev.splice(+d.x,1);
+else if(d.g=='dl')G.ln.splice(+d.x,1);
+else if(d.g=='ae'){if(!v('gn')||!v('gf'))return alert('Escribe el nombre y cuándo termina');G.ev.push({n:v('gn'),i:v('gi'),f:v('gf')})}
+else if(d.g=='al'){const f=v('gu').match(/https:\/\/(link\.clashofclans\.com|store\.supercell\.com)\/[^\s"'<>]*/g)||[],nu=[...new Set(f)].filter(u=>!G.ln.some(l=>l.u===u));if(!nu.length)return alert(f.length?'Esos links ya están guardados':'No encontré links oficiales de Supercell');G.ln.unshift(...nu.map(u=>{const ln=v('gu').split('\n').find(x=>x.includes(u))||'',n=ln.split('https://')[0].replace(/@[^\s:]+:?/g,'').replace(/[:\-\s]+$/,'').trim();return{u,p:n||v('gp')||'Premio sin nombre',t:Date.now()}}));alert('Links nuevos: '+nu.length)}
+gSave();R()});
+if(S.tab=='g')R();
 </script>
 </body>
 </html>
