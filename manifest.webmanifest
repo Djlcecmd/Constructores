@@ -4,7 +4,7 @@
   "description": "Temporizadores de mejoras para varias cuentas de Clash of Clans",
   "start_url": "./",
   "scope": "./",
-  "display": "standalone",
+  "display": "fullscreen",
   "orientation": "portrait",
   "background_color": "#111a15",
   "theme_color": "#111a15",
@@ -28,5 +28,9 @@
       "type": "image/png",
       "purpose": "maskable"
     }
+  ],
+  "display_override": [
+    "fullscreen",
+    "standalone"
   ]
 }
