@@ -2,7 +2,7 @@
   "name": "Constructores de JaMeS",
   "short_name": "Constructores",
   "description": "Temporizadores de mejoras para varias cuentas de Clash of Clans",
-  "start_url": "./",
+  "start_url": "./constructores-JMS.html",
   "scope": "./",
   "display": "fullscreen",
   "orientation": "portrait",
