@@ -409,7 +409,7 @@ t=String(t||'').trim();const m=/^#?[0289PYLQGRJCUV]{3,}$/i.test(t)?t:(t.match(/#
 if(!m){S.sq=t.slice(0,20);return scan()}
 S.sq=(m[0]=='#'?m:'#'+m).toUpperCase();scan()}
 /* cada columna mide según su contenido, para que la separación visible sea pareja */
-function gtc(){return['3em',...(S.set.bbc?['1.9em']:[]),'1.65em','1.2em','1.45em','2em','2em','2em','minmax(0,1fr)','2.1em'].join(' ')}
+function gtc(){return['2em',...(S.set.bbc?['1.9em']:[]),'1.65em','1.2em','1.45em','2em','2em','2em','minmax(0,1fr)','2.1em'].join(' ')}
 function vT(){fixCols();EVX=0;const n=now(),A=S.acc.slice(),it=[];
 A.forEach(a=>ET(a).forEach(t=>{if(S.ft[t.ty])it.push({a,...t})}));S.ft.f&&A.forEach(a=>{fgA(a);fgJ(a).forEach(u=>{const e=u/1000;it.push({a,ty:'f',n:'Forja',lv:0,end:e,be:e,ps:e-72*3600,fe:u})})});it.sort((x,y)=>x.end-y.end);
 let T=0,Wk=0,D=0,I=0;
@@ -544,13 +544,14 @@ setHH();cgAuto();setInterval(cgAuto,60000);document.addEventListener('visibility
 .gbell{border:0;background:none;padding:0;margin:0;min-height:0;white-space:nowrap}.gbell small{display:inline;font-weight:700;color:var(--ac);margin:0}.gbell.todo{animation:gt 3s ease-in-out infinite}@keyframes gt{50%{opacity:.35}}
 .tr.gg>.gn{font-size:.95em}.th.gg>* img{max-width:1.4em}.tr.gg,.th.gg{column-gap:2px!important}
 .gd{display:flex;flex-wrap:wrap;gap:6px;width:100%}.gd input{flex:1;width:0;min-width:0}.gf>small{width:100%;margin:0}
-.gbell{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:1px;line-height:1}.gbell svg{width:13px;height:13px}.gbell img{width:13px}.tr>.gbell{white-space:normal}.gsoon{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left}
+.gbell{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:1px;line-height:1}.gbell svg{width:20px;height:20px}.gbell>[hidden]{display:none}.tr>.gbell{white-space:normal}.gsoon{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left}
 .gd>button{width:48px;margin:0}.gcal{width:100%}.gch{display:flex;justify-content:space-between;align-items:center;text-transform:capitalize}.gch button{width:40px;padding:4px}.gcg{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}.gcg button{padding:4px 0;margin:0;min-width:0;width:100%;border:0}.gcg button.on{background:var(--ac);color:#111}
-.bbt{margin:0 0 0 8px;padding:0 7px;height:1.35em;min-height:0;vertical-align:top;color:#d9825b;border-radius:10px;line-height:1}.bbt.on{background:#d9825b;color:#111}.bbc{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1px;line-height:1}#sm:has(.bbt.on) .th,#sm:has(.bbt.on) .tr{font-size:.85rem!important;column-gap:2px!important;padding-left:3px!important;padding-right:3px!important}#sm:has(.bbt.on) .tr>.gbell svg{width:11px;height:11px}.bbc i{display:inline-flex}
+.bbt{margin:0 0 0 8px;padding:0 7px;height:1.35em;min-height:0;vertical-align:top;color:#d9825b;border-radius:10px;line-height:1}.bbt.on{background:#d9825b;color:#111}.bbc{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1px;line-height:1}#sm:has(.bbt.on) .th,#sm:has(.bbt.on) .tr{font-size:.85rem!important;column-gap:2px!important;padding-left:3px!important;padding-right:3px!important}#sm:has(.bbt.on) .tr>.gbell svg{width:18px;height:18px}.bbc i{display:inline-flex}
 #sm>summary{position:relative;padding-right:40px!important}#sm>summary .bbt{position:absolute;right:2px;top:50%;transform:translateY(-50%);margin:0;height:30px;width:34px;padding:0;display:flex;align-items:center;justify-content:center}
 .bbc i{align-items:center}.bbc small{margin:0;color:#f5b73b;font-weight:700;font-size:.8em}.bbc.mu{color:var(--mu);font-size:.95em;font-weight:700}
 #sm .tr>:nth-last-child(2){min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media(max-width:340px){#sm:has(.bbt.on) .th,#sm:has(.bbt.on) .tr{font-size:.76rem!important}}
+.evsep{margin:10px 2px 4px;color:var(--mu);font-size:.85em;font-weight:700}
 .gh{text-align:center;color:var(--mu);font-size:.82em}.gf{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.gf input{flex:1;min-width:0;width:100%}
 </style>
 <script>
@@ -599,7 +600,9 @@ const c=cgS(a);if(c.on&&!c.no){tot++;add(!c.done,JUE,c.e*1000)}
 for(const[v,i]of[[undefined,STAR],['cw',CWLI]]){const x=evS(a,n,v);if(x.st!=='none'&&(v?gCw():gEv())){tot++;add(x.st==='ready',i,x.next*1000)}}
 add(G.ln.some(l=>G.ok['l|'+a.tag+'|'+l.u]!=='1'),PRE,9e15);
 return{p:p.sort((x,y)=>x.t-y.t),todo:p.length===tot}}
-function gBell(a){gLoad();const{p,todo}=gPend(a);return`<button class="gbell ${todo?'todo':''}" data-g="bell" data-k="${esc(a.tag)}" aria-label="Pendientes: ${p.length}">${p.length?p.map(x=>x.i).join(''):'<span class="mu">✔</span>'}</button>`}
+const gTurn=n=>Math.floor(Date.now()/1500)%n;
+setInterval(()=>document.querySelectorAll('.gbell').forEach(b=>{const k=b.querySelectorAll(':scope>span[hidden],:scope>span:not(.mu)');k.forEach((x,i)=>x.hidden=i!==gTurn(k.length))}),500);
+function gBell(a){gLoad();const{p,todo}=gPend(a);return`<button class="gbell ${todo?'todo':''}" data-g="bell" data-k="${esc(a.tag)}" aria-label="Pendientes: ${p.length}">${p.length?p.map((x,i)=>`<span${i===gTurn(p.length)?'':' hidden'}>${x.i}</span>`).join(''):'<span class="mu">✔</span>'}</button>`}
 /* eventos que se repiten cada mes (horas 08:00 UTC) */
 const gRec=()=>{const d=new Date(),y=d.getUTCFullYear(),m=d.getUTCMonth(),z=t=>new Date(t).toISOString();
 return[['Juegos del Clan',22,28],['Inscripción de Liga de Clanes',1,3],['Liga de Guerra (CWL)',1,11]].map(([n,a,b])=>{const k=Date.now()<Date.UTC(y,m,b,8)?m:m+1;return{n,auto:1,i:z(Date.UTC(y,k,a,8)),f:z(Date.UTC(y,k,b,8))}})};
@@ -632,8 +635,8 @@ if(!w.length)return'<span class="mu">–</span>';const q=Math.max(...w.map(t=>t.
 /* al volver, la cuenta queda tercera: dos arriba */
 function gThird(tag){const r=[...document.querySelectorAll('#sm .tr')],i=r.findIndex(x=>x.querySelector('.gbell')?.dataset.k===tag);if(i<0)return;const t=r[Math.max(0,i-2)],h=(document.querySelector('header')?.offsetHeight||0)+(document.querySelector('#sm .th')?.offsetHeight||0);window.scrollTo(0,Math.max(0,t.getBoundingClientRect().top+window.scrollY-h-6))}
 document.addEventListener('click',ev=>{if(!ev.target.closest('[data-bb]'))return;ev.preventDefault();S.set.bbc=S.set.bbc?0:1;sv();R()});
-function vG(){gLoad();const t=Date.now(),ev=gList().map(e=>({...e,a:e.i?+new Date(e.i):0,b:+new Date(e.f)})).filter(e=>e.b>t).sort((p,q)=>(p.a>t?p.a:p.b)-(q.a>t?q.a:q.b));
-const evs=ev.map(e=>{const p=e.a>t;return`<div class="tc ev${p?'':' acc lento'}" style="--c:var(--${p?'mu':'ev'})"><div class="tn">${esc(e.n)}</div><div class="evr">${p?'<small>Próximo</small>':''}<b>${gLeft(p?e.a:e.b)}</b>${/^(Juegos del Clan|Inscripción de Liga de Clanes)$/.test(e.n)?'':`<button data-g="ee" data-k="${esc(e.n)}" aria-label="Editar evento"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path transform="matrix(-1 0 0 1 24 0)" d="M3 7l4-4 11 11 3 7-7-3zM14 18l4-4M5 9l4-4"/></svg></button>`}</div></div>${G.edit===e.n?`<div class="card"><div class="gf">${p?`<small>Empieza en</small>${gDur('ei',+new Date(e.i))}`:''}<small>Termina en</small>${gDur('ef',+new Date(e.f))}<button class="p" data-g="es" data-k="${esc(e.n)}" data-val="${e.f}">Guardar</button><button data-g="ex2" data-k="${esc(e.n)}" data-val="${e.f}">${e.auto?'Fecha normal':'Borrar evento'}</button></div></div>`:''}`}).join('')||'<p class="mu">No hay eventos anotados.</p>';
+function vG(){gLoad();const t=Date.now(),ev=gList().map(e=>({...e,a:e.i?+new Date(e.i):0,b:+new Date(e.f)})).filter(e=>e.b>t).sort((p,q)=>(p.a>t)-(q.a>t)||(p.a>t?p.a-q.a:p.b-q.b));
+const evs=ev.map((e,k)=>{const p=e.a>t;return`${p&&!(k&&ev[k-1].a>t)?'<div class="evsep">Próximos</div>':''}<div class="tc ev${p?'':' acc lento'}" style="--c:var(--${p?'mu':'ev'})"><div class="tn">${esc(e.n)}</div><div class="evr">${p?'<small>Próximo</small>':''}<b>${gLeft(p?e.a:e.b)}</b>${/^(Juegos del Clan|Inscripción de Liga de Clanes)$/.test(e.n)?'':`<button data-g="ee" data-k="${esc(e.n)}" aria-label="Editar evento"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path transform="matrix(-1 0 0 1 24 0)" d="M3 7l4-4 11 11 3 7-7-3zM14 18l4-4M5 9l4-4"/></svg></button>`}</div></div>${G.edit===e.n?`<div class="card"><div class="gf">${p?`<small>Empieza en</small>${gDur('ei',+new Date(e.i))}`:''}<small>Termina en</small>${gDur('ef',+new Date(e.f))}<button class="p" data-g="es" data-k="${esc(e.n)}" data-val="${e.f}">Guardar</button><button data-g="ex2" data-k="${esc(e.n)}" data-val="${e.f}">${e.auto?'Fecha normal':'Borrar evento'}</button></div></div>`:''}`}).join('')||'<p class="mu">No hay eventos anotados.</p>';
 const act=ev.filter(e=>e.a<=t);
 const head=cols=>`<div class="gt gh" style="grid-template-columns:minmax(0,1fr) repeat(${cols.length},4.6em)"><span></span>${cols.map(c=>`<span>${c}</span>`).join('')}</div>`;
 G.open=G.open||{};const ex=act.filter(e=>/regalo/i.test(e.n)).slice(0,1);
