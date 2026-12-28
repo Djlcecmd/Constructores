@@ -344,7 +344,7 @@ let SYN=0,SYB=0;
 function push(now){stamp();const u=GSU();if(!u)return;S.set.dirty=1;try{localStorage.setItem('cot',JSON.stringify({acc:S.acc,set:S.set}))}catch(e){}clearTimeout(SYN);SYN=setTimeout(sync,now?0:1500)}
 const up=()=>sync(),pull=()=>sync();
 let SYE=0;const syInd=c=>{const e=document.querySelector('#syi');if(e)e.className=c;syTxt(c)};
-const syTxt=c=>{const e=document.querySelector('#syt');if(!e)return;const t=S.set.sok,d=t&&new Date(t),z=n=>String(n).padStart(2,'0');e.className=c||'';e.textContent=(c=='spin'?'Sincronizando…':c=='bad'?'No se sincronizó':d?'Sincronizado '+(d.toDateString()==new Date().toDateString()?'':d.getDate()+'/'+(d.getMonth()+1)+' ')+d.getHours()+':'+z(d.getMinutes())+':'+z(d.getSeconds()):'Sin sincronizar')};
+const syTxt=c=>{const e=document.querySelector('#syt');if(!e)return;const t=S.set.sok,d=t&&new Date(t),z=n=>String(n).padStart(2,'0');e.className=c||'';e.textContent=(c=='spin'?'Sincronizando…':c=='bad'?'No se sincronizó':d?'Sincronizado '+(d.toDateString()==new Date().toDateString()?'':d.getDate()+'/'+(d.getMonth()+1)+' ')+d.getHours()+':'+z(d.getMinutes()):'Sin sincronizar')};
 async function sync(){if(!GSU())return;SYE=0;syInd('spin');try{await sync0()}finally{if(!SYB){if(!SYE){S.set.sok=Date.now();sv(1)}syInd(SYE?'bad':'ok')}}}
 async function sync0(){const u=GSU();if(!u)return;if(SYB){SYB=2;return}SYB=1;
 try{stamp();const r=await fetch(u+'?a=get'),j=JSON.parse(await r.text());if(j.error)throw{rs:j.reason};
@@ -857,9 +857,17 @@ header .hti h1{font-size:clamp(1rem,5.2vw,1.7rem)}
 header .hti h1 span{display:inline-block;white-space:nowrap}
 header #syt{font-size:clamp(.62rem,2.9vw,.9rem)}
 header .hrow{flex-wrap:wrap;justify-content:center;column-gap:4px}
-header #lclk,header #lbat{font-size:clamp(.85rem,3.9vw,1.4rem)}
+header #lclk,header #lbat{font-size:clamp(1.05rem,5vw,1.5rem)}
 header .hmid button{box-sizing:border-box;flex:none;width:34px;height:34px;min-height:0;padding:0;display:inline-flex;align-items:center;justify-content:center;font-size:1.15rem;line-height:1}
 header button.p{flex:0 1 auto;min-width:0;max-width:27vw;font-size:clamp(.65rem,3.1vw,.85rem);padding-left:4px;padding-right:4px}
+header{gap:4px}
+header>.hmid{flex:0 0 auto;margin-left:auto}
+header #syt{font-size:clamp(.82rem,3.8vw,1.1rem);font-weight:800;color:var(--tx)}
+header button.p{max-width:25vw;padding-left:2px;padding-right:2px}
+@media (max-width:340px){header button.p{font-size:.55rem;max-width:none}header .hmid button{width:30px;height:30px}}
+header .hti #syt{display:inline-block;white-space:nowrap}
+@media (max-width:599px){header>.hmid{align-items:flex-start}}
+@media (max-width:440px){header button.p{font-size:2.65vw;max-width:none}}
 </style>
 <script>
 const wtx=t=>{const m=Math.max(0,Math.floor((t-now())/60));return m>=60?Math.floor(m/60)+'h '+m%60+'m':m+'m'},wsp=t=>`<span data-wt="${t}">${wtx(t)}</span>`;
@@ -928,9 +936,17 @@ function wauto(){wsave();if(document.hidden||now()-wat<600||!GSU()||!CLN.some(ct
 setInterval(wauto,20000);addEventListener('pagehide',wsave);R();wauto();
 </script>
 <script>if(S.tab=='g')R();
-/* "Constructores" mide lo mismo que la segunda línea en cualquier pantalla */
-const h1fit=()=>{const a=document.getElementById('h1a'),b=document.getElementById('h1b');if(!a||!b)return;a.style.fontSize='1em';if(a.offsetWidth&&b.offsetWidth)a.style.fontSize=(b.offsetWidth/a.offsetWidth)+'em'};
-h1fit();addEventListener('resize',h1fit);document.fonts&&document.fonts.ready.then(h1fit);
+/* En celular o pantalla dividida, "Sincronizado" llega hasta el + y el título mide lo mismo */
+const h1fit=()=>{const $=i=>document.getElementById(i),a=$('h1a'),b=$('h1b'),y=$('syt'),h=document.querySelector('header'),m=h&&h.querySelector('.hmid'),q=h&&h.querySelector('button.p');if(!a||!b||!y||!m||!q)return;
+a.style.fontSize=b.style.fontSize='1em';y.style.fontSize='';
+if(innerWidth>=600){if(a.offsetWidth)a.style.fontSize=b.offsetWidth/a.offsetWidth+'em';return}
+const c=getComputedStyle(h),W=h.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight)-m.offsetWidth-q.offsetWidth-2*(parseFloat(c.columnGap)||0)-3;
+const real=y.textContent;if(real.length<18)y.textContent='Sincronizado 00:00';
+for(let i=0;i<2;i++)y.style.fontSize=Math.min(22,parseFloat(getComputedStyle(y).fontSize)*W/y.offsetWidth)+'px';
+const w=y.offsetWidth;y.textContent=real;mo.takeRecords();
+for(const e of[a,b])e.style.fontSize=Math.min(1.7,w/e.offsetWidth)+'em'};
+const mo=new MutationObserver(()=>h1fit());{const y=document.getElementById('syt');if(y)mo.observe(y,{childList:true})}
+h1fit();addEventListener('resize',h1fit);addEventListener('load',h1fit);document.fonts&&document.fonts.ready.then(h1fit);
 if(navigator.getBattery)navigator.getBattery().then(b=>{const u=()=>{const e=document.getElementById('lbat');if(e)e.textContent=Math.round(b.level*100)+'%'};u();b.addEventListener('levelchange',u)}).catch(()=>{});
 (()=>{const t=()=>{const e=document.getElementById('lclk');if(e)e.textContent=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',hourCycle:'h23'})};t();setInterval(t,1000)})()</script>
 </body>
