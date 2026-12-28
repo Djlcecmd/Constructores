@@ -377,7 +377,7 @@ const t=(S.cq||'').replace('#','').trim().toUpperCase();if(!t){S.cc={err:'Escrib
 S.cc=null;S.ccl=1;R();
 try{const j=JSON.parse(await(await fetch(u+'?claninfo='+encodeURIComponent(t))).text());if(j.error)throw{st:j.status,rs:j.reason};S.cc=j}catch(e){S.cc={err:apiErr(e,{tag:'#'+t})}}
 S.ccl=0;R()}
-async function quickClan(){let t;try{t=await navigator.clipboard.readText()}catch(e){return msg('⚠ El navegador no deja leer el portapapeles. Acepta el permiso o pega la etiqueta a mano.')}
+async function quickClan(txt){let t=txt;if(t===undefined){try{t=await navigator.clipboard.readText()}catch(e){}if(!t||!t.trim())return pegar('Pega la etiqueta del clan',quickClan)}
 t=String(t||'').trim();const m=/^#?[0289PYLQGRJCUV]{3,}$/i.test(t)?t:(t.match(/#[0289PYLQGRJCUV]{3,}/i)||[])[0];
 if(!m){S.cq=t.slice(0,20);return clanScan()}
 S.cq=(m[0]=='#'?m:'#'+m).toUpperCase();clanScan()}
@@ -449,8 +449,11 @@ $('#nm').classList.toggle('hide',k!='add'&&k!='ren'&&k!='ev');$('#tk').classList
 if(k=='exp'){try{navigator.clipboard.writeText($('#ta').value).then(()=>msg('📋 Copiado'))}catch(e){}}if(k=='ev')setTimeout(()=>$('#nm').focus(),60)}
 const closeM=()=>$('#md').classList.add('hide');
 $('#ta').addEventListener('paste',e=>{if(MD.k=='exp')return;const t=(e.clipboardData||window.clipboardData).getData('text');if(t){e.preventDefault();load(t,$('#nm').value.trim(),$('#tk').value.trim())}});
-async function quick(){let t;try{t=await navigator.clipboard.readText()}catch(e){return msg('⚠ El navegador no deja leer el portapapeles. Abre la app desde el enlace en tu navegador y acepta el permiso, o usa Añadir cuenta.')}load(t,'')}
-async function quickTag(){let t;try{t=await navigator.clipboard.readText()}catch(e){return msg('⚠ El navegador no deja leer el portapapeles. Acepta el permiso o pega la etiqueta a mano.')}
+function pegar(titulo,usar){const v=document.createElement('div');v.className='md';v.innerHTML='<div class="mb"><h3></h3><textarea placeholder="Mantén pulsado aquí y toca Pegar"></textarea><div class="bx"><button type="button" style="flex:1;min-height:44px">Cancelar</button><button type="button" class="p" style="flex:1;min-height:44px">Usar texto</button></div></div>';
+v.querySelector('h3').textContent=titulo;const a=v.querySelector('textarea'),[no,si]=v.querySelectorAll('button'),ok=t=>{if(!t||!t.trim())return msg('⚠ Primero pega el texto');v.remove();usar(t)};
+a.addEventListener('paste',e=>{const t=e.clipboardData&&e.clipboardData.getData('text');if(t){e.preventDefault();ok(t)}});no.onclick=()=>v.remove();si.onclick=()=>ok(a.value);document.body.append(v);a.focus()}
+async function quick(txt){let t=txt;if(t===undefined){try{t=await navigator.clipboard.readText()}catch(e){}if(!t||!t.trim())return pegar('Pega los datos de la aldea',quick)}load(t,'')}
+async function quickTag(txt){let t=txt;if(t===undefined){try{t=await navigator.clipboard.readText()}catch(e){}if(!t||!t.trim())return pegar('Pega la etiqueta del jugador',quickTag)}
 t=String(t||'').trim();const m=/^#?[0289PYLQGRJCUV]{3,}$/i.test(t)?t:(t.match(/#[0289PYLQGRJCUV]{3,}/i)||[])[0];
 if(!m){S.sq=t.slice(0,20);return scan()}
 S.sq=(m[0]=='#'?m:'#'+m).toUpperCase();scan()}
