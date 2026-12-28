@@ -171,7 +171,7 @@ header #syi.ok{color:var(--ac)}header #syi.bad{color:#e5484d}header #syi.spin{co
 </style>
 </head>
 <body>
-<header><div class="hti"><h1>Constructores<br>de JaMeS ⚒</h1><small id="syt"></small></div><button data-a="add" class="hadd" aria-label="Añadir cuenta">+</button><button data-a="sy" id="syi" aria-label="Sincronizar"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14-4L4 9M4 4v5h5M4 13a8 8 0 0 0 14 4l2-2M20 20v-5h-5"/></svg></button><button class="p" data-a="quick">🔄<br>Actualización rápida</button></header>
+<header><div class="hti"><h1>Constructores<br>de JaMeS ⚒</h1><small id="syt"></small></div><div class="hmid"><span class="hrow"><time id="lclk" title="Tu hora local"></time><span id="lbat" title="Batería"></span></span><div><button data-a="add" class="hadd" aria-label="Añadir cuenta">+</button><button data-a="sy" id="syi" aria-label="Sincronizar"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14-4L4 9M4 4v5h5M4 13a8 8 0 0 0 14 4l2-2M20 20v-5h-5"/></svg></button></div></div><button class="p" data-a="quick">🔄<br>Actualización rápida</button></header>
 <main id="main"></main>
 <div id="ts"></div>
 <nav><button data-a="tab" data-v="t"><span>⏱</span>Temporizadores</button><button data-a="tab" data-v="c"><span>👥</span>Cuentas</button><button data-a="tab" data-v="g"><span>🚩</span>Eventos</button><button data-a="tab" data-v="q"><span>⚔️</span>Guerra</button><button data-a="tab" data-v="s"><span>⚙️</span>Ajustes</button></nav>
@@ -483,7 +483,7 @@ return`${typeof gSoon=='function'?gSoon():''}<details id="sm" ${S.smc?'':'open'}
 ${nx?`<div class="card nx"><small>PRÓXIMA FINALIZACIÓN EN</small><div class="big" style="color:${TY[nx.ty][1]}" data-e="${nx.end}" data-f="c"></div><div class="nxl"><b style="color:${TY[nx.ty][1]}">${esc(nx.n)}</b> ${cuH(nx)}</div><div class="nxl"><small>${nx.lv?`Lv.${nx.lv}→${nx.lv+1} · `:''}<b style="color:${nx.a.col}">${esc(nx.a.name)}</b> · ${fd(nx.end)}</small></div><div class="pt"><div id="pb" data-ty="${nx.ty}" style="background:${TY[nx.ty][1]}" data-s="${nx.ps||nx.a.ts}" data-e="${nx.end}"></div></div></div>`:`<div class="card nx"><small>PRÓXIMA FINALIZACIÓN EN</small><div class="big" style="color:var(--mu)">--:--:--</div><div class="nxl"><b>Sin trabajos en curso</b></div><div class="nxl"><small>&nbsp;</small></div><div class="pt"></div></div>`}
 <div class="card" style="padding:4px 6px;margin:6px 0"><div class="fr" style="padding:0"><div class="chs tyr">${['c','l','h','b','g','f'].map(k=>`<button class="chb ty ${S.ft[k]?'on':''}" data-a="ft" data-v="${k}" title="${TY[k][0]}" style="color:${TY[k][1]}">${ic(IC[k],26)}</button>`).join('')}</div></div>
 </div>
-${(()=>{const ac=it.filter(t=>t.end>n),dn=it.filter(t=>t.end<=n);return'<div style="min-height:75vh">'+(dn.length?`<details id="cmp" class="cp" ${S.co?'open':''}><summary><span class="gl">✓ COMPLETADO ·</span> ${dn.length}</summary>${dn.map(C).join('')}</details>`:'')+`<div class="cm"><span class="gl">EN CURSO ·</span> ${ac.length}</div>`+ac.map(C).join('')+'</div>'})()}`}
+${(()=>{const ac=it.filter(t=>t.end>n),dn=it.filter(t=>t.end<=n);const fd2=FLT=='done'?A.flatMap(a=>ET(a).filter(t=>t.end<=n&&(t.ty=='c'||t.ty=='h'||(t.ty=='l'&&!t.l))).map(t=>({a,...t}))).sort((x,y)=>x.end-y.end):null;return'<div style="min-height:75vh">'+(fd2?`<details id="cmpf" class="cp" open><summary><span class="gl">✓ COMPLETADO ·</span> ${fd2.length}</summary>${fd2.map(C).join('')||'<p class="sm">Nada terminado por ahora.</p>'}</details>`:dn.length?`<details id="cmp" class="cp" ${S.co?'open':''}><summary><span class="gl">✓ COMPLETADO ·</span> ${dn.length}</summary>${dn.map(C).join('')}</details>`:'')+`<div class="cm"><span class="gl">EN CURSO ·</span> ${ac.length}</div>`+ac.map(C).join('')+'</div>'})()}`}
 function vC(){fixCols();const n=now();EVX=0;return(S.acc.length>1?'<div class="btns" style="justify-content:flex-end;margin-bottom:6px"><button class="chip" data-a="cla">Expandir / contraer todo</button></div>':'')+S.acc.map((a,i)=>{if(CL[a.tag]!==1){const fg=fgA(a);return`<div class="card cmpc" data-a="cl" data-i="${i}" style="cursor:pointer;display:flex;align-items:center;gap:8px;padding:10px 14px 10px 6px">${lgB(a)}${fg?`<span class="fgl" style="display:inline-flex;align-items:center;gap:2px">${ic(IC.fg,16)} ${fg}</span>`:''}<b style="color:${a.col};flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:right">${esc(a.name)}</b></div>`}const d=dd(a),ck=ce(a),sh=t=>t.replace(/^Rey bárbaro/i,'Rey').replace(/^Reina arquera/i,'Reina').replace(/^Gran centinela/i,'Centinela').replace(/^(Luchadora|Campeón) real/i,'Luchadora').replace(/^Príncipe esbirro/i,'Príncipe');
 const pl=(k,t,ico,col,e,at)=>`<button class="pill ${e>n?'cd':'rd'}" title="${esc(t)}" data-a="${k}" data-i="${i}"${at||''}><span style="color:${col}">${ic(ico,18)}</span><span class="pn">${esc(t.split(' ')[0])}</span><b data-e="${e}" data-f="s"></b></button>`;
 const hs=a.hp.map((h,j)=>j).sort((x,y)=>ho(a.hp[x])-ho(a.hp[y])).map(j=>{const h=a.hp[j],lb=/laborat/i.test(h.n),bl=/constructor/i.test(h.n);if(h.ph||!h.lv){const nn=lb?'Asistente':bl?'Aprendiz':hn(h).split(' ')[0];return`<button class="pill" title="${esc(hn(h))} sin tener" disabled style="opacity:.4;cursor:not-allowed"><span style="color:${lb?'#e05fb8':bl?'#f5b73b':'#6fcf7f'}">${ic(lb?IC.lab:bl?IC.bld:IC.alq,18)}</span><span class="pn">${esc(nn)}</span><b>✖</b></button>`;}return pl('hp',hn(h)+(h.ph?' (sin datos en el JSON)':' Lv.'+h.lv),lb?IC.lab:bl?IC.bld:IC.alq,lb?'#e05fb8':bl?'#f5b73b':'#6fcf7f',he(a,j),` data-v="${j}"`)}).join('');
@@ -728,9 +728,11 @@ if(!w.length)return bf&&lf?'<span class="mu" title="BH al máximo">✔</span>':'
 function gThird(tag){const r=[...document.querySelectorAll('#sm .tr')],i=r.findIndex(x=>x.querySelector('.gbell')?.dataset.k===tag);if(i<0)return;const t=r[Math.max(0,i-2)],h=(document.querySelector('header')?.offsetHeight||0)+(document.querySelector('#sm .th')?.offsetHeight||0);window.scrollTo(0,Math.max(0,t.getBoundingClientRect().top+window.scrollY-h-6))}
 document.addEventListener('click',ev=>{if(!ev.target.closest('[data-bb]'))return;ev.preventDefault();S.set.bbc=S.set.bbc?0:1;sv();R()});
 document.addEventListener('click',ev=>{const b=ev.target.closest('nav [data-a=tab]');if(!b)return;if(b.dataset.v==='c'){S.acc.forEach(x=>CL[x.tag]=0);clS();R()}window.scrollTo({top:0,behavior:'smooth'})});
-var GF=null;
+var GF=null,GSH={};
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-gsh]');if(!b)return;const k=b.dataset.gsh;GSH[k]=!GSH[k];R()});
 function gfOk(k,a,falta,ex){const g=G.ok,t=a.tag;
 if(k=='d')return g['d|'+t]!==gDay();
+if(k=='pase')return (S.set.pase||{})[t]!==pfin();
 if(k=='jue'){const c=cgS(a);return !!(c.on&&!c.no&&!c.done)}
 if(k=='mer')return g['t|'+t]!==gTr();
 if(k=='ev')return evS(a,now()).st==='ready';
@@ -745,16 +747,33 @@ const evs=ev.map((e,k)=>{const p=e.a>t;return`${p&&!(k&&ev[k-1].a>t)?'<div class
 const act=ev.filter(e=>e.a<=t);
 const head=cols=>`<div class="gt gh" style="grid-template-columns:minmax(0,1fr) repeat(${cols.length},4.6em)"><span></span>${cols.map(c=>`<span>${c}</span>`).join('')}</div>`;
 G.open=G.open||{};const ex=act.filter(e=>/regalo/i.test(e.n)).slice(0,1);
-const conCg=CGW().on,conEv=gEv(),conCw=gCw();if((GF=='jue'&&!conCg)||(GF=='ev'&&!conEv)||(GF=='cwl'&&!conCw)||(GF&&GF[0]=='e'&&GF[1]=='|'&&!ex.some(e=>'e|'+e.n==GF)))GF=null;
-const gh=(k,t,i)=>`<span class="gfh${GF==k?' fon':''}" data-gf="${esc(k)}" role="button" tabindex="0" aria-pressed="${GF==k}" title="${t}">${i}</span>`,extra=[conCg&&[JUE,a=>cgCell(a,S.acc.indexOf(a))],[MER,a=>trCell(a)],conEv&&[STAR,a=>{const o=S.set.em;S.set.em='ev';const h=evC(a,now(),S.acc.indexOf(a));S.set.em=o;return h}],conCw&&[CWLI,a=>cwC(a,now(),S.acc.indexOf(a))]].filter(Boolean);
-const cols=`grid-template-columns:repeat(${2+ex.length+extra.length},1.75em) minmax(0,1fr) 1.5em`;let tot=0;
-const rows=S.acc.map(a=>{const key=l=>'l|'+a.tag+'|'+l.u,falta=G.ln.filter(l=>G.ok[key(l)]!=='1').length,op=G.open[a.tag];tot+=falta;if(GF&&!gfOk(GF,a,falta,ex))return'';
-const hecho=!gPend(a).p.length,col=hecho?'var(--mu)':a.col;
-const corto=m=>m>=864e5?Math.floor(m/864e5)+'d':m>=36e5?Math.floor(m/36e5)+'h':Math.max(1,Math.floor(m/6e4))+'m';
+const conCg=CGW().on,conEv=gEv(),conCw=gCw(),pasOn=typeof pfin=='function'&&pfin()-now()<=7*86400;
+const PAS=gLI('<path d="M3 6h18v4a2 2 0 0 0 0 4v4H3v-4a2 2 0 0 0 0-4z"/><path d="M12 8.5l1 2.3 2.5.2-1.9 1.7.6 2.5-2.2-1.3-2.2 1.3.6-2.5-1.9-1.7 2.5-.2z"/>','#ffc94a');
+const gh=(k,t,i)=>`<span class="gfh${GF==k?' fon':''}" data-gf="${esc(k)}" role="button" tabindex="0" aria-pressed="${GF==k}" title="${t}">${i}</span>`;
 const cell=(k,v)=>{const y=G.ok[k]===v;return`<button class="gc ${y?'mu':k.startsWith('d|')?'or':'ct5'}" data-g="ok" data-k="${esc(k)}" data-val="${esc(v)}" aria-pressed="${y}">${y?corto(k.startsWith('d|')?864e5-(Date.now()-288e5)%864e5:new Date(v)-Date.now()):'✔'}</button>`};
+const corto=m=>m>=864e5?Math.floor(m/864e5)+'d':m>=36e5?Math.floor(m/36e5)+'h':Math.max(1,Math.floor(m/6e4))+'m';
+const paseC=a=>{const f=pfin(),y=(S.set.pase||{})[a.tag]===f,oro=(S.set.oro||{})[a.tag];return`<button class="gc ${y?'mu':'ct5'}" data-pase="${esc(a.tag)}" aria-pressed="${y}" title="Pase ${oro?'de oro':'gratis'}" style="${!y&&oro?'color:#ffc94a':''}">${y?corto((f-now())*1000):'✔'}</button>`};
+const evSt=v=>S.acc.every(a=>evS(a,now(),v).st==='wait');
+const todos=k=>S.acc.every(a=>!gfOk(k,a,0,ex));
+const ALL=[['d','Diario',DIA,a=>cell('d|'+a.tag,gDay())],
+['mer','Mercader',MER,a=>trCell(a)],
+pasOn&&['pase','Pase de temporada',PAS,paseC],
+conCg&&['jue','Juegos del Clan',JUE,a=>cgCell(a,S.acc.indexOf(a))],
+...ex.map(e=>['e|'+e.n,'Regalo',ARB,a=>cell('e|'+a.tag+'|'+e.n,e.f)]),
+conEv&&['ev','Evento',STAR,a=>{const o=S.set.em;S.set.em='ev';const h=evC(a,now(),S.acc.indexOf(a));S.set.em=o;return h}],
+conCw&&['cwl','CWL',CWLI,a=>cwC(a,now(),S.acc.indexOf(a))]].filter(Boolean);
+const full=ALL.filter(([k])=>k=='ev'?evSt():k=='cwl'?evSt('cw'):todos(k));
+ALL.forEach(x=>{if(!full.includes(x))delete GSH[x[0]]});
+const vis=ALL.filter(x=>!full.includes(x)||GSH[x[0]]);
+if(GF&&GF!='pre'&&!vis.some(x=>x[0]==GF))GF=null;
+const hechos=full.length&&S.acc.length?`<div class="gdone"><small>Completados (toca para ver la columna)</small>${full.map(([k,t,i])=>`<button class="chip${GSH[k]?' on':''}" data-gsh="${esc(k)}" aria-pressed="${!!GSH[k]}">${i} ${t}</button>`).join('')}</div>`:'';
+const leyenda=`<p class="mu">${vis.map(x=>x[2]+' '+x[1]).join(' · ')}${vis.length?' · ':''}${PRE} Premios</p>`;
+const cols=`grid-template-columns:repeat(${1+vis.length},1.75em) minmax(0,1fr) 1.5em`;let tot=0;
+const rows=S.acc.map(a=>{const key=l=>'l|'+a.tag+'|'+l.u,falta=G.ln.filter(l=>G.ok[key(l)]!=='1').length,op=G.open[a.tag];tot+=falta;if(GF&&!gfOk(GF,a,falta,ex))return'';
+const hecho=!gPend(a).p.length&&!(pasOn&&gfOk('pase',a)),col=hecho?'var(--mu)':a.col;
 const prem=op?[...G.ln].sort((x,y)=>(G.ok[key(x)]==='1')-(G.ok[key(y)]==='1')).map(l=>G.ok[key(l)]==='1'?`<div class="gp"><span class="gb ok">✔ ${gIco(l.p)} ${esc(l.p)}</span><button data-g="un" data-k="${esc(key(l))}" aria-label="Deshacer ${esc(l.p)}">↺</button></div>`:`<div class="gp"><a class="gb go" href="${esc(l.u)}" target="_blank" rel="noopener" data-g="go" data-k="${esc(key(l))}">${gIco(l.p)} ${esc(l.p)}</a></div>`).join('')||'<p class="mu">No hay premios guardados.</p>':'';
-return`<div class="tr gg${hecho?' hecho':''}${HL.k===a.tag&&Date.now()<HL.t?' ghl':''}" style="--rc:${col};${cols}"><button class="gc mu" data-g="back" data-k="${esc(a.tag)}" aria-label="Volver a Temporizadores"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#8fa8ff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="14" r="7.5"/><path d="M12 14v-4M9 2.5h6M12 2.5v4M18 7l1.5-1.5"/></svg></button>${cell('d|'+a.tag,gDay())}${ex.map(e=>cell('e|'+a.tag+'|'+e.n,e.f)).join('')}${extra.map(x=>x[1](a)).join('')}<button class="gc gn" data-n="1" data-g="op" data-k="${esc(a.tag)}" aria-expanded="${!!op}" style="color:${col}">${esc(a.name)}</button><button class="gc ${falta?'or':'mu'}" data-g="op" data-k="${esc(a.tag)}">${G.ln.length?falta||'✔':'—'}</button></div>${prem?`<div class="gx">${prem}</div>`:''}`}).join('');
-const tabla=S.acc.length?`<div class="card"><b class="or">Premios por cobrar ${tot}</b><div class="th gg" style="${cols}"><span></span>${gh('d','Diario',DIA)}${ex.map(e=>gh('e|'+e.n,'Regalo',ARB)).join('')}${extra.map(x=>x[0]===JUE?gh('jue','Juegos del Clan',JUE):x[0]===MER?gh('mer','Mercader',MER):x[0]===STAR?gh('ev','Evento',STAR):gh('cwl','CWL',CWLI)).join('')}<span></span>${gh('pre','Premios',PRE)}</div>${rows||'<p class="mu">No falta ninguna cuenta. Toca el mismo icono para ver todas.</p>'}</div><p class="mu">${DIA} Diario${ex.length?' · '+ARB+' Regalo':''}${conCg?' · '+JUE+' Juegos':''}${' · '+MER+' Mercader'}${conEv?' · '+STAR+' Evento':''}${conCw?' · '+CWLI+' CWL':''} · ${PRE} Premios</p>`:'<p class="mu">Agrega cuentas para marcar sus regalos.</p>';
+return`<div class="tr gg${hecho?' hecho':''}${HL.k===a.tag&&Date.now()<HL.t?' ghl':''}" style="--rc:${col};${cols}"><button class="gc mu" data-g="back" data-k="${esc(a.tag)}" aria-label="Volver a Temporizadores"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#8fa8ff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="14" r="7.5"/><path d="M12 14v-4M9 2.5h6M12 2.5v4M18 7l1.5-1.5"/></svg></button>${vis.map(x=>x[3](a)).join('')}<button class="gc gn" data-n="1" data-g="op" data-k="${esc(a.tag)}" aria-expanded="${!!op}" style="color:${col}">${esc(a.name)}</button><button class="gc ${falta?'or':'mu'}" data-g="op" data-k="${esc(a.tag)}">${G.ln.length?falta||'✔':'—'}</button></div>${prem?`<div class="gx">${pasOn?`<div class="gp"><button class="chip" data-oro="${esc(a.tag)}">Pase: ${(S.set.oro||{})[a.tag]?'Oro':'Gratis'} (cambiar)</button></div>`:''}${prem}</div>`:''}`}).join('');
+const tabla=S.acc.length?`${leyenda}<details class="card" data-o="prem" ${typeof OP!='undefined'&&OP.prem===false?'':'open'}><summary><b class="or">Premios por cobrar ${tot}</b></summary><div class="th gg" style="${cols}"><span></span>${vis.map(x=>gh(x[0],x[1],x[2])).join('')}<span></span>${gh('pre','Premios',PRE)}</div>${rows||'<p class="mu">No falta ninguna cuenta. Toca el mismo icono para ver todas.</p>'}</details>${hechos}`:'<p class="mu">Agrega cuentas para marcar sus regalos.</p>';
 const links=G.ln.length?`<details class="card"><summary>Editar premios guardados (${G.ln.length})<button class="chip gdall" data-g="dlall" aria-label="Borrar todos los premios" title="Borrar todos">✕</button></summary>${G.ln.map((l,i)=>`<div style="display:flex;gap:6px;align-items:center;margin-top:8px"><span style="flex:1;min-width:0">${esc(l.p)}</span><button class="chip" data-g="ed" data-x="${i}">Cambiar nombre</button><button class="chip" data-g="dl" data-x="${i}">Borrar</button></div>`).join('')}</details>`:'';
 return`<h3>Eventos</h3>${evs}<details class="card"><summary>Anotar evento</summary><div class="gf"><input id="gn" placeholder="Nombre del evento"><small>Empieza en (vacío si ya empezó)</small>${gDur('gi')}<small>Termina en</small>${gDur('gf')}<button class="p" data-g="ae">Guardar evento</button></div></details><h3>Pendientes por cuenta</h3>${tabla}<h3>Agregar premio</h3><div class="card"><div class="gf"><div class="px"><textarea id="gu" rows="1" wrap="off" placeholder="Pega tus links"></textarea>${pxB('gu')}</div><input id="gp" placeholder="¿Qué premio es?"><button class="p" data-g="al">Guardar links</button></div></div>${links}`}
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-g]');if(!b)return;gLoad();const d=b.dataset,v=id=>document.getElementById(id).value.trim();
@@ -809,11 +828,23 @@ header{box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(-100px -100vmax 0)}
 :root[data-theme=light] .tr>span.ayu.lil,:root[data-pal=l] .tr>span.ayu.lil{color:#8a10d8!important}
 .gfh{cursor:pointer}.gfh.fon{background:var(--chip);border-radius:8px;box-shadow:0 0 0 2px var(--ac)}
 .gdall{margin-left:auto;color:#ff6b5e;font-weight:900}
-.fdone{text-decoration:underline;text-underline-offset:3px}.fdone.fon{background:var(--chip);color:var(--chipt);border-radius:8px;padding:0 6px}
+.fdone{color:#5ec8e5}.fdone.fon{color:var(--mu)}
+:root[data-theme=light] .fdone:not(.fon),:root[data-pal=l] .fdone:not(.fon){color:#0b6478}
 .tc .tn{display:flex;gap:5px;white-space:nowrap;min-width:0;font-size:min(1em,4.2vw)}
 .tc .tn>span:first-child{overflow:hidden;text-overflow:ellipsis;min-width:0}.tc .tn>span+span{flex:none}
 .tc .tm{font-size:min(1em,3.8vw)}
 .exp .tc .tm>.chip{display:none}
+#syt{font-size:clamp(.75rem,3.6vw,.95rem);font-weight:700}
+header .hti h1{font-size:clamp(1.2rem,6.4vw,1.8rem);line-height:1.1}
+.hmid{align-self:stretch;display:flex;flex-direction:column;justify-content:space-between;align-items:center;gap:4px}.hmid>div{display:flex;gap:6px}
+#lclk{color:var(--ac);font-weight:800;font-size:clamp(1.3rem,6.2vw,1.7rem);line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.gdone{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}.gdone small{width:100%;color:var(--mu)}.gdone .chip.on{box-shadow:0 0 0 2px var(--ac)}
+.hrow{display:flex;align-items:baseline;gap:6px;white-space:nowrap}
+#lbat{color:var(--bat);font-weight:800;font-variant-numeric:tabular-nums}
+:root{--bat:#e8836b}:root[data-theme=light]{--bat:#a2431c}
+:root[data-pal=l]{--bat:#8a6212}:root[data-pal=v]{--bat:#f2b3a0}:root[data-pal=c]{--bat:#d9607e}
+#lclk,#lbat{font-size:clamp(1.05rem,5vw,1.5rem);line-height:1}
+
 </style>
 <script>
 const wtx=t=>{const m=Math.max(0,Math.floor((t-now())/60));return m>=60?Math.floor(m/60)+'h '+m%60+'m':m+'m'},wsp=t=>`<span data-wt="${t}">${wtx(t)}</span>`;
@@ -851,7 +882,7 @@ try{localStorage.setItem('aut',JSON.stringify(AU))}catch(e){}if(!/INPUT|TEXTAREA
 function raidH(){return CLN.map(i=>{const r=AU.r[i];if(!r||!ctag(i)||rfin(r.endTime)<=now())return'';const m=r.members||[],l=S.acc.map(a=>{const T=String(a.tag).toUpperCase(),x=m.find(y=>y.tag.toUpperCase()==T);if(!x&&(S.set.cm||{})[T]!==i)return'';const n=x?x.attacks:0,max=x?x.attackLimit+x.bonusAttackLimit:5;return`<div class="pf"><span style="color:${a.col}">${esc(a.name)}</span><b style="color:${n<max?'#e8836b':'var(--mu)'}">${n<max?n+'/'+max:'✔'}</b></div>`}).join('');return`<div class="card"><div class="pf"><b>Asaltos · ${esc(cnm(i))}</b><span>${gLeft(rfin(r.endTime)*1000)}</span></div>${l||'<p class="mu">Ninguna de tus cuentas está en este clan.</p>'}</div>`}).join('')}
 function paseH(){const f=pfin(),o=S.set.oro||{},ok=S.set.pase||{};return`<details class="card" data-o="pase" ${OP.pase?'open':''}><summary>Pase de temporada · ${gLeft(f*1000)} · faltan ${S.acc.filter(a=>ok[a.tag]!==f).length}</summary>${S.acc.map(a=>`<div class="pf"><span style="color:${a.col}">${esc(a.name)}</span><span><button class="chip" data-oro="${esc(a.tag)}" style="${o[a.tag]?'color:#f5b73b;border-color:#f5b73b':'opacity:.5'}">${o[a.tag]?'Oro':'Gratis'}</button> <button class="chip" data-pase="${esc(a.tag)}">${ok[a.tag]===f?'✔ Reclamado':'Pendiente'}</button></span></div>`).join('')}</details>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-oro],[data-pase]');if(!b)return;if(b.dataset.oro){const o=S.set.oro||(S.set.oro={});o[b.dataset.oro]=!o[b.dataset.oro]}else{const p=S.set.pase||(S.set.pase={}),k=b.dataset.pase;if(p[k]===pfin())delete p[k];else p[k]=pfin()}sv();R()});
-{const g=vG;vG=()=>g().replace('<h3>Pendientes por cuenta</h3>',()=>raidH()+paseH()+'<h3>Pendientes por cuenta</h3>')}
+{const g=vG;vG=()=>g().replace('<h3>Pendientes por cuenta</h3>',()=>raidH()+'<h3>Pendientes por cuenta</h3>')}
 setInterval(autoPull,5000);
 /* diseños */
 const TIP=['Guerra','Farm','Progreso'],OP={},bases=()=>S.set.bases||(S.set.bases=[]);
@@ -881,5 +912,8 @@ let wat=0;const wsave=()=>{try{if(S.wr)localStorage.setItem('wrc',JSON.stringify
 function wauto(){wsave();if(document.hidden||now()-wat<600||!GSU()||!CLN.some(ctag)||!(S.tab=='t'||S.tab=='q'))return;wat=now();warPull()}
 setInterval(wauto,20000);addEventListener('pagehide',wsave);R();wauto();
 </script>
+<script>if(S.tab=='g')R();
+if(navigator.getBattery)navigator.getBattery().then(b=>{const u=()=>{const e=document.getElementById('lbat');if(e)e.textContent=Math.round(b.level*100)+'%'};u();b.addEventListener('levelchange',u)}).catch(()=>{});
+(()=>{const t=()=>{const e=document.getElementById('lclk');if(e)e.textContent=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',hourCycle:'h23'})};t();setInterval(t,1000)})()</script>
 </body>
 </html>
