@@ -171,7 +171,7 @@ header #syi.ok{color:var(--ac)}header #syi.bad{color:#e5484d}header #syi.spin{co
 </style>
 </head>
 <body>
-<header><div class="hti"><h1><span id="h1a">Constructores</span><br><span id="h1b">de JaMeS ⚒</span></h1><small id="syt"></small></div><div class="hmid"><span class="hrow"><time id="lclk" title="Tu hora local"></time><span id="lbat" title="Batería"></span></span><div><button data-a="add" class="hadd" aria-label="Añadir cuenta">+</button><button data-a="sy" id="syi" aria-label="Sincronizar"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14-4L4 9M4 4v5h5M4 13a8 8 0 0 0 14 4l2-2M20 20v-5h-5"/></svg></button></div></div><button class="p" data-a="quick">🔄<br>Actualización rápida</button></header>
+<header><div class="hti"><h1><span id="h1a">Constructores</span><br><span id="h1b">de JaMeS ⚒</span></h1><small id="syt"></small></div><div class="hq"><button data-pos="s" data-a="sy" id="syi" aria-label="Sincronizar"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14-4L4 9M4 4v5h5M4 13a8 8 0 0 0 14 4l2-2M20 20v-5h-5"/></svg></button><button data-pos="a" data-a="add" class="hadd" aria-label="Añadir cuenta">+</button><span class="hrow"><time id="lclk" title="Tu hora local"></time><span id="lbat" title="Batería"></span></span><button class="p" data-a="quick">🔄<br>Actualización rápida</button></div></header>
 <main id="main"></main>
 <div id="ts"></div>
 <nav><button data-a="tab" data-v="t"><span>⏱</span>Temporizadores</button><button data-a="tab" data-v="c"><span>👥</span>Cuentas</button><button data-a="tab" data-v="g"><span>🚩</span>Eventos</button><button data-a="tab" data-v="q"><span>⚔️</span>Guerra</button><button data-a="tab" data-v="s"><span>⚙️</span>Ajustes</button></nav>
@@ -483,7 +483,7 @@ ck=ce(a),la=a.hp.some((h,j)=>!h.ph&&/laborat/i.test(h.n)&&he(a,j)<=n)?1:0,ba=a.h
 PN.push({a,id:bf?0:id,lb:lf?L:lb,L,la,ba});const libre=!((!bf&&wk+fg<B)||(!lf&&lb<L)||la||ba||(!(a.ct===0&&!a.ctm)&&!ctU(a)&&ck<=n)||(typeof gPend=='function'&&gPend(a).p.length>0)),col=libre?'var(--mu)':a.col;[ck,a.cte||0,...Object.values(a.pu||{}),...a.hp.map((h,j)=>he(a,j)),...ET(a).map(t=>t.end)].forEach(e=>{if(e>n)EVX=EVX?Math.min(EVX,e):e});const d=dd(a),ix=S.acc.indexOf(a),cap=LM(a),hup=ET(a).some(t=>t.ty=='h'&&t.end>n&&/reina|centinela|queen|warden/i.test(t.n));if(FLT&&!fltOk(FLT,a,{n,ix,ck,la,ba,lab:!lf&&lb<L,bld:!bf&&wk+fg<B,lg:d.lg<cap,done:dn+ld>0}))return'';return`<div class="tr${libre?' libre':''}${a.it&&Date.now()-a.it<=9e5?' lst':''}" style="--rc:${col}">${typeof gBell=='function'?gBell(a):'<span></span>'}${S.set.bbc&&typeof gBb=='function'?gBb(a):''}<span class="${n-a.ts>=86400?'old':'mu'}" data-e="${a.ts}" data-f="a"></span>${zpH(a)}${ctU(a)?`<span class="mu" title="Torre del reloj mejorándose" data-e="${ctU(a).end}" data-f="t"></span>`:a.ct===0&&!a.ctm?'<span class="red" title="Torre del reloj sin construir">✖</span>':`<span ${ck>n?`data-e="${ck}" data-f="t" data-c="or" class="kck"`:'class="or kck"'} title="Torre del reloj">${ck>n?'':'✔'}</span>`}<span class="ayu ${hc}">${ht?la+ba+'/'+ht:'–'}</span>${lf?'<span class="mu" title="Laboratorio al máximo">✔</span>':`<span class="${lb<L?'or':''}">${lb}/${L}</span>`}${bf?`<span class="mu" title="Edificios al máximo (Forja)">${wk?wk+fg+'/'+B:slF(a.th)?fg+'/'+slF(a.th):'✔'}</span>`:`<span class="${wk+fg<B?'or':''}" title="${fg?fg+' en la Forja':''}">${wk+fg}/${B}</span>`}<b class="nb" data-a="ex" data-v="${esc(a.tag)}" style="color:${col};cursor:pointer"><span class="nmx" style="font-size:${nfz(a)}em">${esc(a.name)}</span></b><span class="${d.lg>=cap?'':hup?'red':'ok'}" data-a="lg" data-i="${ix}" style="cursor:pointer">${d.lg}/${cap}</span></div>${S.ex&&S.ex[a.tag]?exL(a):''}`}).join('');
 const nx=it.find(x=>x.end>n);NX=nx?nx.end:0;
 const pd=x=>{const o=[];if(x.id>0)o.push(x.id+' constructor'+(x.id>1?'es':'')+' libre'+(x.id>1?'s':''));if(x.lb<x.L)o.push(x.L-x.lb>1?'2 laboratorios libres':'laboratorio libre');if(x.la)o.push('ayudante de lab. listo');if(x.ba)o.push('ayudante de constr. listo');return o},LX=PN.find(x=>x.a.tag==S.set.last),PD=PN.filter(x=>(!LX||x.a!==LX.a)&&pd(x).length).reverse();
-return`${typeof gSoon=='function'?gSoon():''}<details id="sm" ${S.smc?'':'open'} style="--gt:${gtc()}" class="card"><summary><b class="y">Constructores ${T}</b><b class="gr">Trabajando ${Wk}</b><b class="fdone" data-gocmp="1" role="button" tabindex="0">Completado ${D}</b><b class="or">Vagueando ${I}</b></summary>
+return`${typeof gSoon=='function'?gSoon():''}<details id="sm" ${S.smc?'':'open'} style="--gt:${gtc()}" class="card"><summary><b class="y">Constructores ${T}</b><b class="gr">Trabajando ${Wk}</b><b class="or fvag${FLT=='bld'?' fon':''}" data-flt="bld" role="button" tabindex="0" aria-pressed="${FLT=='bld'}">Vagueando ${I}</b><b class="fdone" data-gocmp="1" role="button" tabindex="0">Completado ${D}</b></summary>
 <div class="th">${[['<path d="M6 16V10a6 6 0 0 1 12 0v6l2 2H4z"/><path d="M10 21h4"/>','#f5b73b','bell'],...(S.set.bbc?[[IC.b,TY.b[1],'bb']]:[]),[IC.ag,'#8fa8ff'],[IC.zap,'#e2c15b','zap'],[IC.ck,'#5ec8e5','ck'],[IC.hp,'#6fcf7f','hp'],[IC.lab,'#e05fb8','lab'],[IC.bld,'#f5b73b','bld']].map(([q,c,k])=>`<span class="hi${k&&FLT==k?' fon':''}"${k?` data-flt="${k}" role="button" tabindex="0" aria-pressed="${FLT==k}"`:''} style="color:${c}">${ic(q,21)}</span>`).join('')}<span class="bbh">${typeof gBbBtn=='function'?gBbBtn():''}</span><span class="hi${FLT=='lg'?' fon':''}" data-flt="lg" role="button" tabindex="0" aria-pressed="${FLT=='lg'}" style="color:#f0916b;padding-left:4px">${ic(IC.tr,21)}</span></div>${rows||(FLT?'<p class="sm">Ninguna cuenta pendiente en este filtro. Toca el mismo icono para ver todas.</p>':'<p class="sm">Añade una cuenta para empezar.</p>')}</details>
 ${nx?`<div class="card nx"><small>PRÓXIMA FINALIZACIÓN EN</small><div class="big" style="color:${TY[nx.ty][1]}" data-e="${nx.end}" data-f="c"></div><div class="nxl"><b style="color:${TY[nx.ty][1]}">${esc(nx.n)}</b> ${cuH(nx)}</div><div class="nxl"><small>${nx.lv?`Lv.${nx.lv}→${nx.lv+1} · `:''}<b style="color:${nx.a.col}">${esc(nx.a.name)}</b> · ${fd(nx.end)}</small></div><div class="pt"><div id="pb" data-ty="${nx.ty}" style="background:${TY[nx.ty][1]}" data-s="${nx.ps||nx.a.ts}" data-e="${nx.end}"></div></div></div>`:`<div class="card nx"><small>PRÓXIMA FINALIZACIÓN EN</small><div class="big" style="color:var(--mu)">--:--:--</div><div class="nxl"><b>Sin trabajos en curso</b></div><div class="nxl"><small>&nbsp;</small></div><div class="pt"></div></div>`}
 <div class="card" style="padding:4px 6px;margin:6px 0"><div class="fr" style="padding:0"><div class="chs tyr">${['c','l','h','b','g','f'].map(k=>`<button class="chb ty ${S.ft[k]?'on':''}" data-a="ft" data-v="${k}" title="${TY[k][0]}" style="color:${TY[k][1]}">${ic(IC[k],26)}</button>`).join('')}</div></div>
@@ -868,6 +868,34 @@ header button.p{max-width:25vw;padding-left:2px;padding-right:2px}
 header .hti #syt{display:inline-block;white-space:nowrap}
 @media (max-width:599px){header>.hmid{align-items:flex-start}}
 @media (max-width:440px){header button.p{font-size:2.65vw;max-width:none}}
+header>.hq{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:3px}
+header>.hmid{justify-content:flex-end}
+header .hq .hrow{flex-wrap:nowrap}
+header .hq button.p{width:100%;max-width:none}
+header>.hq{display:grid;grid-template-columns:auto auto;gap:4px;align-items:center;justify-items:center;margin-left:auto}
+header .hq [data-pos=s]{grid-area:1/1}header .hq .hrow{grid-area:1/2}
+header .hq [data-pos=a]{grid-area:2/1}header .hq button.p{grid-area:2/2;width:100%;height:34px;margin:0;padding-top:0;padding-bottom:0;line-height:1.1}
+header .hq [data-pos]{box-sizing:border-box;width:34px;height:34px;min-height:0;padding:0;margin:0;display:inline-flex;align-items:center;justify-content:center;font-size:1.15rem;line-height:1}
+header .hti h1{margin:0;line-height:1.1}
+.rgl{display:flex;justify-content:space-between;gap:8px;width:100%;margin:0 0 8px;padding:10px 14px;border-radius:12px;border:1px solid var(--bat);background:transparent;color:var(--tx);font:inherit}
+header .hq [data-pos=a]{background:var(--bat)!important;color:var(--bg)!important;border-color:var(--bat)!important;font-weight:900}
+header .hq [data-pos=a]{background:#8fa8ff!important;border-color:#8fa8ff!important;color:#101522!important}
+header .hq [data-pos=s]{background:#5ec8e5!important;border-color:#5ec8e5!important;color:#08202a!important}
+:root[data-theme=light] .hq [data-pos=a],:root[data-pal=l] .hq [data-pos=a]{background:#3f55c0!important;border-color:#3f55c0!important;color:#fff!important}
+:root[data-theme=light] .hq [data-pos=s],:root[data-pal=l] .hq [data-pos=s]{background:#0b6478!important;border-color:#0b6478!important;color:#fff!important}
+header .hq button.p{height:42px}
+/* fila 1: sincronizar + reloj · fila 2: + y batería · Actualización rápida ocupa las dos */
+header>.hq{grid-template-columns:34px auto auto;grid-template-rows:34px 34px;column-gap:4px}
+header .hq .hrow{display:contents}
+header .hq #lclk{grid-area:1/2;line-height:1}header .hq #lbat{grid-area:2/2;line-height:1}
+header .hq [data-pos=s]{grid-area:1/1}header .hq [data-pos=a]{grid-area:2/1}
+header .hq button.p{grid-area:1/3/3/4;align-self:stretch;height:auto;width:23vw;max-width:110px;white-space:normal;font-size:clamp(.6rem,2.8vw,.85rem);padding:0 2px}
+header .hq [data-pos=a],:root[data-theme=light] .hq [data-pos=a],:root[data-pal=l] .hq [data-pos=a]{background:transparent!important;border:2px solid var(--tx)!important;color:var(--tx)!important}
+header .hq [data-pos=s],:root[data-theme=light] .hq [data-pos=s],:root[data-pal=l] .hq [data-pos=s]{background:color-mix(in srgb,var(--ac) 28%,transparent)!important;border:2px solid var(--tx)!important;color:var(--tx)!important}
+/* título aplanado: mismo largo, menos alto */
+header .hti h1{line-height:.95}header .hti h1 span{transform:scaleY(.85)}
+.fvag{cursor:pointer}#sm>summary .fvag.fon{color:var(--mu)!important}
+@media (max-width:599px){#sm>summary{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px}#sm>summary>b{white-space:nowrap;margin:0}#sm>summary::before,#sm>summary::after{display:none}}
 </style>
 <script>
 const wtx=t=>{const m=Math.max(0,Math.floor((t-now())/60));return m>=60?Math.floor(m/60)+'h '+m%60+'m':m+'m'},wsp=t=>`<span data-wt="${t}">${wtx(t)}</span>`;
@@ -937,17 +965,26 @@ setInterval(wauto,20000);addEventListener('pagehide',wsave);R();wauto();
 </script>
 <script>if(S.tab=='g')R();
 /* En celular o pantalla dividida, "Sincronizado" llega hasta el + y el título mide lo mismo */
-const h1fit=()=>{const $=i=>document.getElementById(i),a=$('h1a'),b=$('h1b'),y=$('syt'),h=document.querySelector('header'),m=h&&h.querySelector('.hmid'),q=h&&h.querySelector('button.p');if(!a||!b||!y||!m||!q)return;
+const h1fit=()=>{const $=i=>document.getElementById(i),a=$('h1a'),b=$('h1b'),y=$('syt'),h=document.querySelector('header'),q=h&&h.querySelector('.hq');if(!a||!b||!y||!q)return;
 a.style.fontSize=b.style.fontSize='1em';y.style.fontSize='';
 if(innerWidth>=600){if(a.offsetWidth)a.style.fontSize=b.offsetWidth/a.offsetWidth+'em';return}
-const c=getComputedStyle(h),W=h.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight)-m.offsetWidth-q.offsetWidth-2*(parseFloat(c.columnGap)||0)-3;
+const c=getComputedStyle(h),W=h.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight)-q.offsetWidth-1*(parseFloat(c.columnGap)||0)-3;
 const real=y.textContent;if(real.length<18)y.textContent='Sincronizado 00:00';
-for(let i=0;i<2;i++)y.style.fontSize=Math.min(22,parseFloat(getComputedStyle(y).fontSize)*W/y.offsetWidth)+'px';
+for(let i=0;i<2;i++)y.style.fontSize=Math.min(15,parseFloat(getComputedStyle(y).fontSize)*W/y.offsetWidth)+'px';
 const w=y.offsetWidth;y.textContent=real;mo.takeRecords();
-for(const e of[a,b])e.style.fontSize=Math.min(1.7,w/e.offsetWidth)+'em'};
+for(const e of[a,b])e.style.fontSize=Math.min(1.5,w/e.offsetWidth)+'em'};
 const mo=new MutationObserver(()=>h1fit());{const y=document.getElementById('syt');if(y)mo.observe(y,{childList:true})}
 h1fit();addEventListener('resize',h1fit);addEventListener('load',h1fit);document.fonts&&document.fonts.ready.then(h1fit);
 if(navigator.getBattery)navigator.getBattery().then(b=>{const u=()=>{const e=document.getElementById('lbat');if(e)e.textContent=Math.round(b.level*100)+'%'};u();b.addEventListener('levelchange',u)}).catch(()=>{});
 (()=>{const t=()=>{const e=document.getElementById('lclk');if(e)e.textContent=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',hourCycle:'h23'})};t();setInterval(t,1000)})()</script>
+<script>(()=>{const D=864e5;
+/* Los links no traen fecha de caducidad: se estima 3 días y se borran a los 7 */
+const limpia=()=>{const n=G.ln.length;G.ln=G.ln.filter(l=>!l.t||Date.now()-l.t<7*D);if(G.ln.length!=n)gSave()};
+const aviso=()=>{if(S.tab!='t'&&S.tab!='g')return;const p=G.ln.filter(l=>S.acc.some(a=>G.ok['l|'+a.tag+'|'+l.u]!=='1'));if(!p.length)return;
+const r=Math.min(...p.map(l=>(l.t||Date.now())+3*D-Date.now())),t=r<=0?'podría vencer ya':'vence en ~'+(r>=D?Math.floor(r/D)+'d '+Math.floor(r%D/36e5)+'h':Math.ceil(r/36e5)+'h');
+document.getElementById('main').insertAdjacentHTML('afterbegin',`<button class="rgl" type="button"><b>🎁 Regalos (${p.length})</b><span>${t}</span></button>`)};
+const R0=R;R=function(){R0();aviso()};
+document.addEventListener('click',e=>{if(e.target.closest('.rgl'))document.querySelector('nav button[data-v="g"]')?.click()});
+limpia();setInterval(limpia,36e5);R()})()</script>
 </body>
 </html>
