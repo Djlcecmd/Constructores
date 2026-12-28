@@ -251,11 +251,15 @@ function CGW(){const d=new Date(),y=d.getUTCFullYear(),m=d.getUTCMonth();let s=D
 const cgG=()=>4000;
 let CP={};try{CP=JSON.parse(localStorage.getItem('cgp')||'{}')}catch(e){}
 function cgS(a){const w=CGW(),d=CP[a.tag]||{},api=w.on&&d.k==w.s&&d.base!=null?Math.max(0,d.v-d.base):null,man=!w.on?0:a.cgm&&a.cgm.k==w.s?a.cgm.v:a.cg&&a.cg.k==w.s&&a.cg.man?4000:0,pts=man?Math.max(man,api||0):api,done=pts!=null&&pts>=cgG();EVX=EVX?Math.min(EVX,w.on?w.e:now()<w.s?w.s:EVX):(w.on?w.e:now()<w.s?w.s:0);return{...w,pts,done,man,api,no:!!(d.nc||(a.th&&a.th<6))}}
-function cgApi(a,j){const g=(j.achievements||[]).find(x=>x.name=='Games Champion');if(!g)return;const w=CGW(),d=CP[a.tag]=CP[a.tag]||{};d.nc=j.clan?0:1;d.at=now();if(w.on){if(d.k!=w.s){d.k=w.s;d.base=d.gb&&d.gb.t<w.s&&d.gb.t>w.s-20*86400?d.gb.v:null}d.v=g.value}else d.gb={v:g.value,t:now()};try{localStorage.setItem('cgp',JSON.stringify(CP))}catch(e){}}
+/* semana para reclamar después de los Juegos del Clan */
+function cgR(){const x=new Date();for(const k of[0,1]){const y=x.getUTCFullYear(),m=x.getUTCMonth()-k,s=Date.UTC(y,m,22,8)/1000,e=Date.UTC(y,m,28,8)/1000;if(now()>=e&&now()<e+7*86400)return{s,e}}return null}
+function cgPts(a,s){const d=CP[a.tag]||{};if(d.h&&d.h[s]!=null)return d.h[s];if(d.k==s&&d.base!=null)return Math.max(0,d.v-d.base);if(a.cgm&&a.cgm.k==s)return a.cgm.v;return a.cg&&a.cg.k==s&&a.cg.man?4000:null}
+function cgApi(a,j){const g=(j.achievements||[]).find(x=>x.name=='Games Champion');if(!g)return;const w=CGW(),d=CP[a.tag]=CP[a.tag]||{};d.nc=j.clan?0:1;d.at=now();if(w.on){if(d.k!=w.s){d.k=w.s;d.base=d.gb&&d.gb.t<w.s&&d.gb.t>w.s-20*86400?d.gb.v:null}d.v=g.value}else{const r=cgR();if(r&&d.k==r.s)d.v=g.value;d.gb={v:g.value,t:now()}}if(d.k&&d.base!=null){d.h=d.h||{};d.h[d.k]=Math.max(0,d.v-d.base)}try{localStorage.setItem('cgp',JSON.stringify(CP))}catch(e){}}
 /* consulta sola: cada 10 min durante los juegos y cada 6 h fuera de ellos */
-let CGB=0;async function cgAuto(){if(CGB||document.hidden||!(GSM()||S.set.tok||S.acc.some(a=>a.tok)))return;CGB=1;let ch=0;try{const every=CGW().on?600:21600;for(const a of S.acc.slice()){const d=CP[a.tag];if(d&&now()-d.at<every)continue;const T=a.tok||S.set.tok,GS=GSM();if(!GS&&!T)continue;const b=((S.set.px||'').trim().split('?')[0]||'https://cocproxy.royaleapi.dev/v1').replace(/\/$/,'');try{const r=GS?await fetch(b+'?tag='+encodeURIComponent(a.tag.replace('#',''))):await fetch(b+'/players/%23'+a.tag.replace('#',''),{headers:{Authorization:'Bearer '+T}}),j=await r.json();if(r.ok&&!j.error){cgApi(a,j);ch=1}}catch(e){}}}finally{CGB=0}if(ch&&S.tab=='t')R()}
+let CGB=0;async function cgAuto(){if(CGB||document.hidden||!(GSM()||S.set.tok||S.acc.some(a=>a.tok)))return;CGB=1;let ch=0;try{const every=CGW().on?600:21600;for(const a of S.acc.slice()){const d=CP[a.tag];if(d&&now()-d.at<every&&!(cgR()&&d.at<cgR().e))continue;const T=a.tok||S.set.tok,GS=GSM();if(!GS&&!T)continue;const b=((S.set.px||'').trim().split('?')[0]||'https://cocproxy.royaleapi.dev/v1').replace(/\/$/,'');try{const r=GS?await fetch(b+'?tag='+encodeURIComponent(a.tag.replace('#',''))):await fetch(b+'/players/%23'+a.tag.replace('#',''),{headers:{Authorization:'Bearer '+T}}),j=await r.json();if(r.ok&&!j.error){cgApi(a,j);ch=1}}catch(e){}}}finally{CGB=0}if(ch&&S.tab=='t')R()}
 const cgP=p=>(Math.floor(p/100)/10)+'K';
-function cgCell(a,ix){const c=cgS(a),at=` data-a="cgk" data-i="${ix}" style="cursor:pointer;display:block;padding:6px 0;margin:-6px 0"`;if(!c.on)return`<span class="mu"${at} title="Juegos del clan cerrados">–</span>`;if(c.no)return`<span class="red"${at} title="Sin juegos: falta clan o Ayuntamiento 6">✖</span>`;if(c.done)return`<span${at} title="${c.pts} puntos">${cgP(c.pts)}</span>`;return`<span class="or kcg"${at} title="Te falta: toca para marcar 4K, otra vez para 10K">✔</span>`}
+function cgCell(a,ix){const r=cgR();if(r&&!CGW().on){const pts=cgPts(a,r.s);if(pts===0||(a.th&&a.th<6))return'<span class="mu">–</span>';const k='cgr|'+a.tag,y=G.ok[k]===String(r.s);return`<button class="gc ${y?'mu':'ct5'}" data-g="ok" data-k="${esc(k)}" data-val="${r.s}" aria-pressed="${y}" title="${y?'Reclamado':'Falta reclamar'}${pts!=null?' · '+pts+' puntos':''}">${y?(pts!=null?cgP(pts):'ok'):'✔'}</button>`}
+const c=cgS(a),at=` data-a="cgk" data-i="${ix}" style="cursor:pointer;display:block;padding:6px 0;margin:-6px 0"`;if(!c.on)return`<span class="mu"${at} title="Juegos del clan cerrados">–</span>`;if(c.no)return`<span class="red"${at} title="Sin juegos: falta clan o Ayuntamiento 6">✖</span>`;if(c.done)return`<span class="mu"${at} title="${c.pts} puntos">${cgP(c.pts)}</span>`;return`<span class="or kcg"${at} title="Te falta: toca para marcar 4K, otra vez para 10K">✔</span>`}
 function cgPill(a,i){const c=cgS(a);return`<button class="pill ev${c.on&&!c.done&&!c.no?' evr':''}" data-a="cgk" data-i="${i}"><span style="color:#ff8a1f">${ic(IC.tr,18)}</span><span class="pn">Juegos</span><b>${!c.on?'Cerrados':c.no?'✖':c.done?cgP(c.pts):'✔ Falta'}</b></button>`}
 /* costo de una tanda de la Forja según el ayuntamiento */
 function fgCost(th){if(!(th>=7))return'';const [o,d]=th>=14?['7,2M','72K']:th>=13?['6M','60K']:th>=12?['4,8M']:th>=11?['4,2M']:th>=10?['3,6M']:['3M'];
@@ -738,7 +742,7 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-gsh]');i
 function gfOk(k,a,falta,ex){const g=G.ok,t=a.tag;
 if(k=='d')return g['d|'+t]!==gDay();
 if(k=='pase')return (S.set.pase||{})[t]!==pfin();
-if(k=='jue'){const c=cgS(a);return !!(c.on&&!c.no&&!c.done)}
+if(k=='jue'){const r=cgR();if(r&&!CGW().on)return cgPts(a,r.s)!==0&&!(a.th&&a.th<6)&&G.ok['cgr|'+t]!==String(r.s);const c=cgS(a);return !!(c.on&&!c.no&&!c.done)}
 if(k=='mer')return g['t|'+t]!==gTr();
 if(k=='ev')return evS(a,now()).st==='ready';
 if(k=='cwl')return evS(a,now(),'cw').st==='ready';
@@ -752,7 +756,7 @@ const evs=ev.map((e,k)=>{const p=e.a>t;return`${p&&!(k&&ev[k-1].a>t)?'<div class
 const act=ev.filter(e=>e.a<=t);
 const head=cols=>`<div class="gt gh" style="grid-template-columns:minmax(0,1fr) repeat(${cols.length},4.6em)"><span></span>${cols.map(c=>`<span>${c}</span>`).join('')}</div>`;
 G.open=G.open||{};const ex=act.filter(e=>/regalo/i.test(e.n)).slice(0,1);
-const conCg=CGW().on,conEv=gEv(),conCw=gCw(),pasOn=typeof pfin=='function'&&pfin()-now()<=7*86400;
+const conCg=CGW().on||!!cgR(),conEv=gEv(),conCw=gCw(),pasOn=typeof pfin=='function'&&pfin()-now()<=7*86400;
 const PAS=gLI('<path d="M3 6h18v4a2 2 0 0 0 0 4v4H3v-4a2 2 0 0 0 0-4z"/><path d="M12 8.5l1 2.3 2.5.2-1.9 1.7.6 2.5-2.2-1.3-2.2 1.3.6-2.5-1.9-1.7 2.5-.2z"/>','#ffc94a');
 const gh=(k,t,i)=>`<span class="gfh${GF==k?' fon':''}" data-gf="${esc(k)}" role="button" tabindex="0" aria-pressed="${GF==k}" title="${t}">${i}</span>`;
 const cell=(k,v)=>{const y=G.ok[k]===v;return`<button class="gc ${y?'mu':k.startsWith('d|')?'or':'ct5'}" data-g="ok" data-k="${esc(k)}" data-val="${esc(v)}" aria-pressed="${y}">${y?corto(k.startsWith('d|')?864e5-(Date.now()-288e5)%864e5:new Date(v)-Date.now()):'✔'}</button>`};
@@ -949,7 +953,7 @@ document.addEventListener('click',async e=>{const t=e.target.closest('[data-pg],
 if(d.bc!==undefined){try{await navigator.clipboard.writeText(bases()[+d.bc].u);msg('✔ Enlace copiado')}catch(x){msg('⚠ No se pudo copiar')}return}
 const i=document.getElementById(d.pg||d.px);if(!i)return;if(d.px){i.value='';return}
 try{const v=(await navigator.clipboard.readText()).trim();if(!v)return msg('⚠ No hay nada copiado');i.value=i.tagName=='TEXTAREA'&&i.value.trim()?i.value.trim()+'\n'+v:v}catch(x){msg('⚠ El navegador no deja leer el portapapeles')}});
-const busca=()=>`<div class="card"><b>Buscar diseños nuevos</b><div class="bx" style="flex-wrap:wrap;margin-top:8px">${[19,18,17,16,15,14,13,12,11,10,9].map(t=>`<a class="chip" href="https://cocbasedrop.com/browse?th=${t}" target="_blank" rel="noopener">TH${t}</a>`).join('')}<a class="chip" href="https://clashcodes.com/town-hall-bases" target="_blank" rel="noopener">Otra página</a></div></div>`;
+const busca=()=>`<div class="card"><b>Buscar diseños nuevos</b><div class="bx" style="flex-wrap:wrap;margin-top:8px">${[19,18,17,16,15,14,13,12,11,10,9].map(t=>`<a class="chip nt" href="https://cocbasedrop.com/browse?th=${t}" target="_blank" rel="noopener">TH${t}</a>`).join('')}<a class="chip nt" href="https://clashcodes.com/town-hall-bases" target="_blank" rel="noopener">Otra página</a></div></div>`;
 function bsA(){const ths=[...new Set(bases().map(b=>b.th))].sort((a,b)=>b-a);return'<h3>Diseños de aldea</h3>'+busca()+ths.map(t=>det('s'+t,`Diseños TH${t} (${bases().filter(b=>b.th==t).length})`,bases().filter(b=>b.th==t).map(b=>bl(b,1)).join(''))).join('')+det('add','+ Añadir diseño',`<div class="px"><input id="bu" placeholder="Pega el enlace del juego">${pxB('bu')}</div><select id="bt"><option value="">TH según el enlace</option>${Array.from({length:17},(_,i)=>`<option value="${19-i}">TH${19-i}</option>`).join('')}</select><select id="bk">${TIP.map(t=>`<option>${t}</option>`).join('')}</select><input id="bn" placeholder="Nombre (opcional)"><label class="mu" style="display:block;margin-top:8px">Foto del diseño (opcional)<input id="bf" type="file" accept="image/*"></label><button data-badd style="width:100%;margin-top:8px">Guardar</button>`)}
 document.addEventListener('click',e=>{const d=e.target.closest('[data-bd]'),a=e.target.closest('[data-badd]');if(d){if(d.dataset.ok){bases().splice(+d.dataset.bd,1);sv();R()}else{d.dataset.ok=1;d.textContent='¿Borrar?'}return}if(!a)return;
 const u=$('#bu').value.trim();if(!/^https:\/\/link\.clashofclans\.com\/.*OpenLayout/i.test(u))return msg('⚠ Ese no es un enlace de diseño');const th=+$('#bt').value||+((u.match(/id=TH(\d+)/i)||[])[1]||0);if(!th)return msg('⚠ Elige el TH');const nb={th,t:$('#bk').value,n:$('#bn').value.trim(),u},f=$('#bf').files[0];foto(f).then(img=>{bases().push(nb);if(img)conFoto(nb,img);OP['s'+th]=1;sv();R()})});
@@ -986,5 +990,7 @@ document.getElementById('main').insertAdjacentHTML('afterbegin',`<button class="
 const R0=R;R=function(){R0();aviso()};
 document.addEventListener('click',e=>{if(e.target.closest('.rgl'))document.querySelector('nav button[data-v="g"]')?.click()});
 limpia();setInterval(limpia,36e5);R()})()</script>
+<script>/* buscar diseños: en pestaña nueva, sin salir de la página */
+document.addEventListener('click',e=>{const a=e.target.closest('a.nt');if(!a)return;const w=window.open(a.href,'_blank');if(w){e.preventDefault();try{w.opener=null}catch(_){}}});</script>
 </body>
 </html>
