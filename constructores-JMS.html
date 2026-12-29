@@ -742,6 +742,7 @@ const sel=e.parentNode.dataset.sel;if(sel){const[y,mo,d]=sel.split('-').map(Numb
 return old||''};
 const gList=()=>[...G.ev.filter(e=>!/^(Juegos del Clan|Inscripción de Liga de Clanes|Liga de Guerra \(CWL\))$/.test(e.n)),...gRec().map(r=>{const o=!/^(Juegos|Inscripción)/.test(r.n)&&gOv(r.n,+new Date(r.f));return o?{...o,auto:1}:r})];
 if(!G.s2){G.s2=1;G.ev.push({n:'Investigador duende (1 gema)',i:'2026-12-24T08:00Z',f:'2027-01-07T08:00Z'});gStore()}
+if(!G.s3){G.s3=1;[['Desafío de caza controlada','2026-12-23'],['Árbol de Clashvidad','2026-12-01'],['Pase de oro de diciembre','2026-12-01']].forEach(([n,i])=>{if(!G.ev.some(e=>e.n===n))G.ev.push({n,i:i+'T08:00Z',f:'2027-01-01T08:00Z'})});gStore()}
 /* aviso en Temporizadores: lo que acaba en menos de 48 h */
 function gSoon(){gLoad();const t=Date.now();return gList().map(e=>({n:e.n,a:e.i?Date.parse(e.i):0,b:Date.parse(e.f)})).filter(e=>e.a<=t&&e.b>t&&e.b-t<=1728e5).sort((p,q)=>p.b-q.b).map(e=>`<button class="tc ev acc lento gsoon" data-g="goev" style="--c:var(--ev)"><span class="tn">${esc(e.n)}</span><b data-gl="${e.b}">${gLeft(e.b)}</b></button>`).join('')}
 setInterval(()=>document.querySelectorAll('[data-gl]').forEach(e=>e.textContent=gLeft(+e.dataset.gl)),3e4);
@@ -956,7 +957,7 @@ function warList(){const api=wars().map(w=>({...w,k:'a'+w.c+(w.prep?'p':'')}));c
 /* donación por guerra: en preparación late en rojo hasta marcar "Doné"; luego queda en plomo */
 const dnd=w=>(S.set.don||[]).some(d=>d.c===w.c&&Math.abs(d.en-w.en)<6*3600);
 function warCard(w,mini){const don=w.prep&&dnd(w),rojo=w.prep&&!don;
-let h=`<div class="tc ev${rojo||!w.prep?' acc lento':''}" ${mini?'data-a="tab" data-v="q" role="button" tabindex="0"':''} style="${mini?'cursor:pointer;':''}--c:${rojo?'#ff4d5e':`var(--${w.prep?'mu':'ev'})`}"><div class="tn">⚔️ ${esc(w.n)}</div><div class="evr"><b${mini?'':` class="edt" data-wo="${w.k}" role="button" tabindex="0"`}>${wsp(w.prep?w.st:w.en)}</b></div></div>`;if(mini)return h;if(WO!==w.k)return h;
+let h=`<div class="tc ev${rojo||!w.prep?' acc lento':''}" ${mini?'data-a="tab" data-v="q" role="button" tabindex="0"':''} style="${mini?'cursor:pointer;':''}--c:${don?'var(--mu)':'#ff4d5e'}"><div class="tn">⚔️ ${esc(w.n)}</div><div class="evr"><b${mini?'':` class="edt" data-wo="${w.k}" role="button" tabindex="0"`}>${wsp(w.prep?w.st:w.en)}</b></div></div>`;if(mini)return h;if(WO!==w.k)return h;
 const fila=`<div class="wdf"><div><small>${w.prep?'En preparación':w.m?'Guerra en curso':w.falta?'Faltan '+w.falta+' ataques':'Todos atacaron'}</small><small>Tus aldeas quedan libres en ${wsp(w.en)}</small></div>${w.prep?`<span>Doné</span><button class="sw wdon${don?' on':''}" data-don="${w.k}" role="switch" aria-checked="${don}" aria-label="Ya doné en ${esc(w.n)}"><i></i></button>`:''}</div>`;
 if(w.m)return h+`<div class="war">${fila}</div><div class="card"><div class="gf">${w.prep?`<small>Empieza en</small>${gDur('wei')}`:''}<small>Termina en</small>${gDur('wef')}<button class="p" data-ws="${w.k}">Guardar guerra</button><button data-wx="${w.k}">Borrar guerra</button></div></div>`;
 return h+`<div class="war">${fila}${w.mine.map(x=>`<div class="wr ${x.left?'':'ok'}"><span>${x.pos}.</span><span>${esc(x.a.name)}</span><span>${!x.left?'✔':w.prep?'⏳':'⚔️ '+x.left}</span></div>`).join('')}</div>`}
@@ -1025,7 +1026,7 @@ const w=y.offsetWidth;y.textContent=real;mo.takeRecords();
 for(const e of[a,b])e.style.fontSize=Math.min(1.5,w/e.offsetWidth)+'em'};
 const mo=new MutationObserver(()=>h1fit());{const y=document.getElementById('syt');if(y)mo.observe(y,{childList:true})}
 h1fit();addEventListener('resize',h1fit);addEventListener('load',h1fit);document.fonts&&document.fonts.ready.then(h1fit);
-if(navigator.getBattery)navigator.getBattery().then(b=>{const u=()=>{const e=document.getElementById('lbat');if(e)e.textContent=Math.round(b.level*100)+'%'};u();b.addEventListener('levelchange',u)}).catch(()=>{});
+if(navigator.getBattery)navigator.getBattery().then(b=>{/* 100%, "cargando" y 0 s para llenar es lo que responde el navegador cuando no puede leer la batería */const u=()=>{const e=document.getElementById('lbat');if(e)e.textContent=b.level===1&&b.charging&&b.chargingTime===0?'':Math.round(b.level*100)+'%'};u();['levelchange','chargingchange','chargingtimechange'].forEach(n=>b.addEventListener(n,u))}).catch(()=>{});
 (()=>{const t=()=>{const e=document.getElementById('lclk');if(e)e.textContent=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',hourCycle:'h23'})};t();setInterval(t,1000)})()</script>
 <script>(()=>{const D=864e5;
 /* Los links no traen fecha de caducidad: se estima 3 días y se borran a los 7 */
