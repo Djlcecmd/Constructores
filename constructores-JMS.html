@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Constructores">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover">
 <style>
 :root{--bg:#111a15;--cd:#1a2620;--ln:#2c3a32;--tx:#f1ede2;--mu:#98a69b;--ac:#f5b73b;--ok:#6fcf7f;--hl:#3a331c;--chip:#f1ede2;--chipt:#111;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 :root[data-theme=light]{--bg:#f4f1e8;--cd:#fff;--ln:#dcd6c6;--tx:#1d241f;--mu:#667269;--ac:#b97f00;--ok:#238a3c;--hl:#fbefcf;--chip:#1d241f;--chipt:#fff;color-scheme:light}
@@ -632,7 +632,9 @@ function R(){hh();S.acc.forEach(a=>{a.hp=fixHp(a.hp||[])});ap();$('#main').inner
 /* achica el texto de una celda cuando no cabe en su columna */
 function fitC(){const r=document.createRange();document.querySelectorAll('#sm .tr>span:not(.zp)').forEach(e=>{e.style.fontSize='';const w=e.clientWidth;if(!w)return;r.selectNodeContents(e);const t=r.getBoundingClientRect().width;if(t>w)e.style.fontSize=(parseFloat(getComputedStyle(e).fontSize)*w/t).toFixed(1)+'px'})}
 function fitN(){fitC();document.querySelectorAll('.tr .nmx').forEach(e=>{if(!e.clientWidth)return;e.style.fontSize='1em';let z=1;const r=document.createRange();r.selectNodeContents(e);while(z>.6&&(e.scrollWidth>e.clientWidth||r.getBoundingClientRect().width>e.getBoundingClientRect().width)){z-=.04;e.style.fontSize=z.toFixed(2)+'em'}})}
-addEventListener('resize',fitN);document.addEventListener('toggle',fitN,true);
+addEventListener('resize',fitN);
+/* ventana flotante: si cambia el ancho, se vuelve a dibujar la pantalla con la medida nueva */
+let ANCHO=innerWidth,ANT=0;addEventListener('resize',()=>{clearTimeout(ANT);ANT=setTimeout(()=>{if(innerWidth!==ANCHO&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){ANCHO=innerWidth;R()}},300)});document.addEventListener('toggle',fitN,true);
 function tick(){queueMicrotask(fitC);const n=now(),zx=Math.floor(Date.now()/2200);document.querySelectorAll('.zp.on').forEach(z=>[...z.children].forEach((c,j,L)=>c.classList.toggle('hide',zx%L.length!=j)));document.querySelectorAll('[data-e][data-f]').forEach(e=>{const r=e.dataset.e-n,f=e.dataset.f;e.textContent=f=='e'?(r<=0?'✔':r>=3600?(r/3600|0)+'h':r>=60?(r/60|0)+'m':(r|0)+'s'):f=='c'?fc(r):f=='a'?fa(Math.max(1,-r)):f=='t'?(r<=0?'✔':fa(r)):f=='s'?fs(r):fl(r);if(f!='c'&&f!='a')e.classList.toggle(e.dataset.c||'ok',r<=0)});
 const pb=$('#pb');if(pb){const s=+pb.dataset.s,x=+pb.dataset.e;pb.style.width=Math.min(100,Math.max(4,100-(x-n)/MXS(pb.dataset.ty)*100))+'%'}
 document.querySelectorAll('.tc[data-ps]').forEach(e=>{const s=+e.dataset.ps,x=+e.dataset.pe;e.style.setProperty('--p',(x>n?Math.min(100,Math.max(4,100-(x-n)/MXS(e.dataset.ty)*100)):100).toFixed(2)+'%')})}
