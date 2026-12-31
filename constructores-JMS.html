@@ -217,7 +217,7 @@ if(k==='bus'){if(RB.w)return;RB.w=1;RB.m='';R();try{const j=await(await fetch(u+
 if(k==='mis'){const tags=[...new Set(CLN.map(ctag).filter(Boolean).map(t=>'#'+String(t).replace('#','')).concat(r.c))];for(const t of tags){try{const s=((await(await fetch(u+'?raid='+encodeURIComponent(t.replace('#','')))).json()).items||[])[0];if(!s||s.state!=='ongoing')continue;(s.members||[]).forEach(m=>{if(S.acc.some(a=>a.tag===m.tag))r.m[m.tag]={...r.m[m.tag],n:m.attacks,lim:m.attackLimit+m.bonusAttackLimit}})}catch(e){}}sv(1)}}
 R()});
 </script>
-<style>.es{padding:0;min-height:2em;font-weight:800;font-size:.85em}.es.ok{color:var(--ok)}.es.no{color:#f5c542}.es.old{color:#e5484d}.el{display:grid;grid-template-columns:minmax(0,1fr) 5em 4em;gap:6px;align-items:center;padding:4px 6px;text-align:center}.el>b{text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.el .es{min-height:40px;font-size:1em}.gg .gn{font-size:.9em}</style>
+<style>.es{padding:0;min-height:2em;font-weight:800;font-size:.85em}.es.ok{color:var(--ok)}.es.no{color:#f5c542}.es.old{color:#e5484d}.el{display:grid;grid-template-columns:minmax(0,1fr) 5em 4em;gap:6px;align-items:center;padding:4px 6px;text-align:center}.el>b{text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.el .es{min-height:40px;font-size:1em}.el>span,.el>button{display:flex;justify-content:center;align-items:center;width:100%;box-sizing:border-box;margin:0}.el.eh{cursor:pointer;min-height:44px;position:sticky;top:calc(var(--hh,64px) + env(safe-area-inset-top,0px));z-index:6;background:var(--cd);border-bottom:1px solid var(--ln)}.gg .gn{font-size:.9em}</style>
 <script>
 /* bonus estelar: 5 estrellas, se acumulan 2, el siguiente llega 24 h después de completar */
 const STAR_P='<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.2 6-5.5-3-5.5 3 1.2-6-4.5-4.2 6.1-.8z"/>';
@@ -231,12 +231,17 @@ const hace=t=>{if(!t)return'–';const s=now()-t;return s<3600?Math.max(1,s/60|0
 const viejo=t=>t&&now()-t>=172800;
 const estHead=()=>`<button class="gc" data-es="1" aria-label="Bonus estelar" style="color:#f5c542">${ic(STAR_P,22)}</button><span aria-label="Último ataque">${ic(IC.sw,20)}</span>`;
 const estCells=a=>{const x=estado(a);return`<button class="gc es ${x.p?'no':'ok'}" data-es="1" aria-label="Bonus estelar">${estTxt(x)}</button><span class="es ${viejo(x.ult)?'old':'mu'}">${hace(x.ult)}</span>`};
-const estPanel=()=>`<div class="card"><div class="el"><button class="chip" data-es="1">‹ Volver</button><span style="color:#f5c542">${ic(STAR_P,24)}</span><span>${ic(IC.sw,22)}</span></div>${S.acc.map((a,i)=>{const x=estado(a);return`<div class="el"><b style="color:${a.col}">${esc(a.name)}</b><button class="gc es ${x.p?'no':'ok'}" data-ee="${i}">${estTxt(x)}${!x.p&&x.nx>now()?' '+Math.ceil((x.nx-now())/3600)+'h':''}</button><span class="es ${viejo(x.ult)?'old':'mu'}">${hace(x.ult)}</span></div>`}).join('')}</div>`;
-document.addEventListener('click',ev=>{if(ev.target.closest('[data-es]')){S.est=!S.est;R();return}
+const estPanel=()=>`<div class="card"><div class="el eh" data-es="1" role="button" aria-label="Volver a Eventos"><span></span><span style="color:#f5c542">${ic(STAR_P,24)}</span><span>${ic(IC.sw,22)}</span></div>${S.acc.map((a,i)=>{const x=estado(a);return`<div class="el" data-tag="${esc(a.tag)}"><b style="color:${a.col}">${esc(a.name)}</b><button class="gc es ${x.p?'no':'ok'}" data-ee="${i}">${estTxt(x)}${!x.p&&x.nx>now()?' '+Math.ceil((x.nx-now())/3600)+'h':''}</button><span class="es ${viejo(x.ult)?'old':'mu'}">${hace(x.ult)}</span></div>`}).join('')}</div>`;
+document.addEventListener('click',ev=>{const t=ev.target.closest('[data-es]');if(t){estSwap(t);return}
 const b=ev.target.closest('[data-ee]');if(!b)return;const a=S.acc[+b.dataset.ee];if(!a)return;
 const q=prompt('¿Cuántas estrellas te faltan? (1 a 10)\nSi ya completaste, pon cuánto falta para el siguiente: 20h','');if(q===null||!q.trim())return;
 let p,nx;if(/^\s*\d+\s*$/.test(q)&&+q<=10){p=+q;nx=p>5?null:now()+86400}else{const h=potLee(q);if(!(h>0&&h<=24))return msg('⚠ Escribe un número de 1 a 10, o un tiempo como 20h');p=0;nx=now()+Math.round(h*3600)}
 (S.set.est||(S.set.est={}))[a.tag]={p,nx,t:now()};sv();R()});
+let ESTA='';
+function estSwap(b){const rows=()=>[...document.querySelectorAll(S.est?'.el[data-tag]':'.tr.gg')],tg=r=>r.dataset.tag||r.querySelector('[data-g=back]').dataset.k,head=document.querySelector(S.est?'.el.eh':'.th.gg'),lim=head?head.getBoundingClientRect().bottom:0,vis=r=>{const q=r.getBoundingClientRect();return q.top>=lim-2&&q.bottom<=innerHeight};
+let r=b.closest('.el[data-tag],.tr.gg');if(!r){const L=rows();r=L.find(x=>tg(x)===ESTA&&vis(x))||L.find(vis)}
+const tag=r&&tg(r),top=r&&r.getBoundingClientRect().top;ESTA=tag||'';S.est=!S.est;R();
+const n=tag&&rows().find(x=>tg(x)===tag);if(n)window.scrollBy({top:n.getBoundingClientRect().top-top,behavior:'instant'})}
 async function estPull(){const u=GSU();if(!u||document.hidden||now()-STAT<300)return;STAT=now();try{const j=await(await fetch(u+'?a=stars')).json();if(j.error)return;STL=j;localStorage.setItem('stl',JSON.stringify(j));if(S.tab=='g'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))R()}catch(e){}}
 setInterval(estPull,30000);setTimeout(estPull,2500);
 </script>
@@ -285,7 +290,7 @@ async function pegaClan(i,txt){let t=txt;if(t===undefined){try{t=await navigator
 t=String(t).trim();const m=/^#?[0289PYLQGRJCUV]{3,}$/i.test(t)?t:(t.match(/#[0289PYLQGRJCUV]{3,}/i)||t.match(/tag=(?:%23)?([0289PYLQGRJCUV]{3,})/i)||[]).pop();if(!m)return msg('⚠ No encontré una etiqueta de clan');closeM();ponClan(i,(m[0]=='#'?m:'#'+m).toUpperCase())}
 document.addEventListener('click',e=>{const x=e.target.closest('[data-ctx]'),p=e.target.closest('[data-ctp]');if(x)ponClan(x.dataset.ctx,'');else if(p)pegaClan(p.dataset.ctp)});
 const potOf=(a,k,s)=>(a.inv||[]).filter(x=>x.k==k&&(!s||x.s==s));
-const potPanel=()=>`<div class="card pa"><div class="pl ph"><button data-po="1">‹ Volver</button>${PTILE.map(([k,s,n,para,c])=>`<span style="color:${c}">${potIc(k,s,28)}</span>`).join('')}</div>${S.acc.map((a,i)=>{let ed='';return`<div class="pl${HL.k===a.tag&&Date.now()<HL.t?' ghl':''}" data-tag="${esc(a.tag)}" style="--hl:${a.col}"><b style="color:${a.col}"><span class="${potK(a)}">${esc(a.name)}</span></b>${PTILE.map(([k,s,n,para,c])=>{const l=potOf(a,k,s),u=l[l.length-1],id=i+'|'+k+'|'+s,on=S.ped==id;
+const potPanel=()=>`<div class="card pa"><div class="pl ph" data-po="1" role="button" aria-label="Volver a Eventos" style="cursor:pointer"><span></span>${PTILE.map(([k,s,n,para,c])=>`<span style="color:${c}">${potIc(k,s,28)}</span>`).join('')}</div>${S.acc.map((a,i)=>{let ed='';return`<div class="pl${HL.k===a.tag&&Date.now()<HL.t?' ghl':''}" data-tag="${esc(a.tag)}" style="--hl:${a.col}"><b style="color:${a.col}"><span class="${potK(a)}">${esc(a.name)}</span></b>${PTILE.map(([k,s,n,para,c])=>{const l=potOf(a,k,s),u=l[l.length-1],id=i+'|'+k+'|'+s,on=S.ped==id;
 if(on)ed=`<div class="pe" style="--c:${c}"><span>${potIc(k,s,28)}</span><button data-pm="${k}" data-s="${s}" data-i="${i}" aria-label="Quitar una" ${u?'':'disabled'}>−</button><label><input class="phr" type="text" autocomplete="off" placeholder="18h 23m" data-ph="${k}" data-s="${s}" data-i="${i}" value="${u?potF(u):''}" aria-label="Tiempo para que caduque"></label><button data-pc="1" aria-label="Listo">✓</button></div>`;
 return`<button class="pb${l.length?' has':''}${on?' on':''}" style="--c:${c}" data-pa="${k}" data-s="${s}" data-i="${i}" aria-label="${n} ${para}">${l.length||'+'}</button>`}).join('')}</div>${ed}`}).join('')}</div>`;
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-po],[data-pa],[data-pm],[data-pc]');if(!b)return;const d=b.dataset;if(d.po)return potSwap(b);if(d.pc){S.ped='';return R()}const a=S.acc[+d.i];if(!a)return;const L=a.inv||(a.inv=[]);
@@ -927,7 +932,7 @@ const preFull=S.acc.every(a=>G.ln.every(l=>G.ok['l|'+a.tag+'|'+l.u]==='1'));if(!
 if(GF&&GF!='pre'&&!vis.some(x=>x[0]==GF))GF=null;
 const hechos=(full.length||preFull&&G.ln.length)&&S.acc.length?`<div class="gdone"><small>Completados (toca para ver la columna)</small>${full.map(([k,t,i])=>`<button class="chip${GSH[k]?' on':''}" data-gsh="${esc(k)}" aria-pressed="${!!GSH[k]}">${i} ${t}</button>`).join('')}${preFull&&G.ln.length?`<button class="chip${GSH.pre?' on':''}" data-gsh="pre" aria-pressed="${!!GSH.pre}">${PRE} Premios</button>`:''}</div>`:'';
 const leyenda=`<p class="mu">${vis.filter(x=>x[0]!='ev').map(x=>x[2]+' '+x[1]).join(' · ')}${vis.length?' · ':''}${PRE} Premios</p><button class="chip${GLK?' on':''}" data-g="lkm" aria-expanded="${GLK}">${STAR} Evento: ${L?esc(L.n):'normal'} ✎</button>`;
-const cols=`grid-template-columns:repeat(${1+vis.length},${vis.length>4?'1.4em':'1.75em'}) minmax(3em,1fr)${preVis?' 1.3em':''} repeat(3,2em)`,pcols=S.pot?'grid-template-columns:1.9em minmax(0,1fr) repeat(3,4em)':cols;let tot=0;potSync();
+const cols=`grid-template-columns:repeat(${1+vis.length},${vis.length>4?'1.4em':'1.75em'}) minmax(3em,1fr)${preVis?' 1.3em':''} repeat(3,34px)`,pcols=S.pot?'grid-template-columns:1.9em minmax(0,1fr) repeat(3,4em)':cols;let tot=0;potSync();
 const rows=S.acc.map(a=>{const key=l=>'l|'+a.tag+'|'+l.u,falta=G.ln.filter(l=>G.ok[key(l)]!=='1').length,op=G.open[a.tag];tot+=falta;if(GF&&!gfOk(GF,a,falta,ex))return'';
 const hecho=!gPend(a).p.length&&!(pasOn&&gfOk('pase',a)),col=hecho?'var(--mu)':a.col;
 const prem=op?[...G.ln].sort((x,y)=>(G.ok[key(x)]==='1')-(G.ok[key(y)]==='1')).map(l=>G.ok[key(l)]==='1'?`<div class="gp"><span class="gb ok">✔ ${gIco(l.p)} ${esc(l.p)}</span><button data-g="un" data-k="${esc(key(l))}" aria-label="Deshacer ${esc(l.p)}">↺</button></div>`:`<div class="gp"><a class="gb go" href="${esc(l.u)}" target="_blank" rel="noopener" data-g="go" data-k="${esc(key(l))}">${gIco(l.p)} ${esc(l.p)}</a></div>`).join('')||'<p class="mu">No hay premios guardados.</p>':'';
@@ -1155,5 +1160,13 @@ limpia();setInterval(limpia,36e5);R()})()</script>
 <script>/* buscar diseños: en pestaña nueva, sin salir de la página */
 document.addEventListener('click',e=>{const a=e.target.closest('a.nt');if(!a)return;const w=window.open(a.href,'_blank');if(w){e.preventDefault();try{w.opener=null}catch(_){}}});</script>
 
+<style>/* Eventos, pociones y estrellas: mismo tamaño que pociones, todo centrado */
+.card .tr.gg,.card .th.gg,.pa .pl,.el{font-size:1rem!important}
+.card .tr.gg,.pa .pl,.el{padding-top:3px!important;padding-bottom:3px!important;margin-top:0!important;margin-bottom:0!important}
+.card .tr.gg>*,.el>*{height:40px!important;min-height:0!important;line-height:40px!important;font-size:1rem!important}
+.card .tr.gg>.gn,.el>b{font-size:1rem!important;font-weight:700;text-align:left!important}
+.card .th.gg>*,.el.eh>*,.pa .ph>*{display:flex!important;justify-content:center!important;align-items:center!important;font-size:1rem!important;padding-left:0!important;padding-right:0!important}
+.card .th.gg svg,.el.eh svg,.pa .ph svg{width:24px!important;height:24px!important;max-width:100%;margin:0 auto}
+.card .tr.gg [data-g=back] svg{width:24px;height:24px}</style>
 </body>
 </html>
