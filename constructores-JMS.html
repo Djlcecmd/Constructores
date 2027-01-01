@@ -288,12 +288,12 @@ const sig=A.filter(t=>tys.includes(t.ty)).map(t=>({t,end:fin2(t)})).filter(x=>x.
 return{a,k,fin,sig,libre:(k[1]=='b'?libre:lab)>0}}).filter(r=>r.libre||r.sig.length)}
 const tkk=t=>t.ty+t.n+t.end;
 const COS={o:['oro','#f5c542'],e:['elixir','#e56bd8'],d:['oscuro','#b9a6d9'],g:['gemas','#6fcf7f']};
-function sigBox(a,sig){if(!sig.length)return'';const sum={};
+function sigBox(a,sig,k){const pc=(BST.find(b=>b[0]==k)||[])[2]||'inherit';if(!sig.length)return'';const sum={};
 const filas=sig.map(({t,end})=>{const c=cuH({...t,a});if(c){const x=CU[cuId(t)];sum[x[0]]=(sum[x[0]]||0)+x[2][t.lv]}
-return`<div class="sg"><span class="sn">${esc(t.n.replace(/ \(BC\)$/,''))}</span><span class="sl">${t.lv==null?'':c?`Lv.${t.lv+1}→${t.lv+2}`:`Lv.${t.lv+1}`}</span>${c||'<span></span>'}<b data-gl="${end*1000}">${gLeft(end*1000)}</b></div>`}).join(''),
+return`<div class="sg"><span class="sn">${esc(t.n.replace(/ \(BC\)$/,''))}</span><span class="sl">${t.lv==null?'':c?`Lv.${t.lv+1}→${t.lv+2}`:`Lv.${t.lv+1}`}</span>${c||'<span></span>'}<b style="color:${pc}" data-gl="${end*1000}">${gLeft(end*1000)}</b></div>`}).join(''),
 tot=Object.entries(sum).map(([k,v])=>`<span class="tv" style="color:${COS[k][1]}">${typeof gImg=='function'?gImg(COS[k][0]):''}${cuF(v)}</span>`).join('');
 return`<div class="sgb" data-bst="${esc(a.tag)}"><small>Acaban antes que la poción</small>${filas}${tot?`<div class="tot"><b>Total</b>${tot}</div>`:''}</div>`}
-function boostTop(){potSync();return S.acc.flatMap(boostRows).sort((x,y)=>x.fin-y.fin).map(r=>potBan(r.a,r.k,1,'c|'+r.a.tag+'|'+r.k,r.fin,true)+sigBox(r.a,r.sig)).join('')}
+function boostTop(){potSync();return S.acc.flatMap(boostRows).sort((x,y)=>x.fin-y.fin).map(r=>potBan(r.a,r.k,1,'c|'+r.a.tag+'|'+r.k,r.fin,true)+sigBox(r.a,r.sig,r.k)).join('')}
 document.addEventListener('click',ev=>{if(ev.target.closest('[data-ped]'))return;const b=ev.target.closest('[data-bst]');if(b)focusImp(b.dataset.bst,2)});
 const potName=a=>`<i style="display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;background:${a.col}"></i><span class="${potK(a)}">${esc(a.name)}</span>`;
 const potC=(k,s)=>k=='b'?'#e8955a':k=='s'?'#2ee6a8':s=='i'?'#c08cff':'#6f8dff';
@@ -1303,9 +1303,9 @@ body .pbn{font-size:.9rem}
 body .tc.ev .evr b{font-size:.9rem}
 body .pbn .pr{font-size:1em}
 body .pbn .pr b{font-size:1em}
-body .sgb{font-size:.9rem}
+body .sgb{font-size:.9rem;margin-left:0;padding-left:9px;padding-right:9px}
 body .sgb>small{font-size:.82rem}
-body .sg{grid-template-columns:minmax(0,1fr) auto auto auto;column-gap:7px}
+body .sg{grid-template-columns:minmax(0,1fr) auto auto 5.1em;column-gap:6px}
 body .sg .sn{white-space:normal;line-height:1.15}
 body .sg>:not(.sn){white-space:nowrap}
 body .rchips .acb.sel{background:var(--a);color:#14110f;border-color:var(--a);box-shadow:0 0 0 2px var(--cd),0 0 0 4px var(--a)}
