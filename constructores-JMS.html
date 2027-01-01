@@ -1361,16 +1361,17 @@ function gcRoute(D,t,A){const out=[],halls={};
 const need=A.tr.map(id=>{const[n,k,un,c]=GT[id],dh=gcDH(D,k),max=dh>=un?Math.min(dh,c.length):0,cur=max?Math.max(Math.min((S.set.gclv||{})[t+'|'+id]||0,c.length),c[0]?0:1):0;
 if(max<c.length){const to=Math.max(dh+1,un);if(to<=GHD[k].length&&D.ch>=GHD[k][to-1])halls[k]=to}
 return{id,n,k,un,c,dh,max,cur}});
-const row=(a,b,extra)=>`<div class="gcs"><div><b>${a}</b><div class="sm">${b}</div></div>${extra||''}</div>`;
-need.forEach(x=>{if(!x.max){const ch=GHD[x.k][x.un-1];out.push(row('🔒 '+x.n,D.ch<ch?`Se abre con Capital ${ch}`:`Sube el ayuntamiento de ${GDN[x.k]} a ${x.un}`));return}
-const st=x.cur>=x.max?`<span style="color:var(--ok)">✔ al máximo por ahora</span>`:`Siguiente: nivel ${x.cur+1} · ${gcN(x.c[x.cur])}`;
-out.push(row(x.n,`${st} · tope actual ${x.max}`,`<span class="gcl"><button data-gc2="lv" data-v="${x.id}:-1">−</button><b>${x.cur}</b><button data-gc2="lv" data-v="${x.id}:1" data-m="${x.max}">+</button></span>`))});
+const row=(a,b,extra)=>`<div class="gcs"><div><b>${a}</b>${b}</div>${extra||''}</div>`,dist=k=>`<div class="gcd"><i>${k+1}</i>${GDN[k]}</div>`;
+const ord=x=>!x.max?2e9:x.cur>=x.max?1e9:x.c[x.cur];
+[...need].sort((a,b)=>ord(a)-ord(b)).forEach(x=>{if(!x.max){const ch=GHD[x.k][x.un-1];out.push(row('🔒 '+x.n,dist(x.k)+`<div class="sm">${D.ch<ch?`Se abre con Capital ${ch}`:`Sube el ayuntamiento de ese distrito a ${x.un}`}</div>`));return}
+const full=x.cur>=x.max;
+out.push(row(x.n,(full?'<div class="sm" style="color:var(--ok)">✔ Al máximo por ahora</div>':dist(x.k)+`<div class="sm"><b class="or">Nivel ${x.cur+1} · ${gcN(x.c[x.cur])}</b></div>`)+`<div class="sm">Tope actual ${x.max}</div>`,`<span class="gcl"><button data-gc2="lv" data-v="${x.id}:-1">−</button><b>${x.cur}</b><button data-gc2="lv" data-v="${x.id}:1" data-m="${x.max}">+</button></span>`))});
 const pend=need.filter(x=>x.max&&x.cur<x.max).sort((a,b)=>a.c[a.cur]-b.c[b.cur]);
-const hk=Object.entries(halls).map(([k,to])=>row('Ayuntamiento de '+GDN[k]+' → '+to,gcN(GHCOST[to-1])+' · sube el tope de tus tropas')).join('');
+const hk=Object.entries(halls).sort((a,b)=>a[1]-b[1]).map(([k,to])=>row('Ayuntamiento nivel '+to,dist(+k)+`<div class="sm"><b class="or">${gcN(GHCOST[to-1])}</b> · sube el tope de tus tropas</div>`)).join('');
 const nx=D.ch<10?D.ch+1:0,nw=nx?Object.values(GT).filter(x=>GHD[x[1]][x[2]-1]===nx).map(x=>x[0]):[];
-return`<h3>RUTA DE MEJORAS</h3><div class="sm">Opcional: marca el nivel que ya tiene cada tropa (el API no lo da).</div>${out.join('')}
+return`<h3>RUTA DE MEJORAS</h3><div class="sm">Marca el nivel de cada tropa. Precios en oro capital, lo más barato arriba.</div>${out.join('')}
 <div style="margin-top:10px"><b class="or">Haz ahora, en orden:</b><ol style="margin:6px 0;padding-left:20px">
-${pend.length?`<li>Sube ${pend.map(x=>x.n).join(', luego ')} hasta el tope.</li>`:'<li>Tus tropas de este ataque ya están al tope.</li>'}
+${pend.length?`<li>Sube ${pend.map(x=>`${x.n} (distrito ${x.k+1})`).join(', luego ')} hasta el tope.</li>`:'<li>Tus tropas de este ataque ya están al tope.</li>'}
 ${hk?'<li>Sube los ayuntamientos de distrito de abajo y vuelve a subir tropas.</li>':''}
 <li>Campamentos del ejército: más espacio es más fuerza.</li>
 <li>${nx?`Completa lo más barato que te pida el juego y sube a <b>Capital ${nx}</b> (${gcN(GHC[nx])})${nw.length?': abre '+nw.join(', '):''}.`:'Ya tienes la Capital al máximo.'}</li>
@@ -1455,5 +1456,13 @@ for(const e of['click','change'])document.addEventListener(e,()=>setTimeout(tick
 addEventListener('online',()=>sync());
 sync()}
 </script>
+<style>/* Gran Capital compacta */
+.gch2{margin:6px 0;gap:6px}.gch2+.card{padding:5px;margin:4px 0}
+.gcg3{gap:4px;margin-bottom:4px}.gcg3 .cx{gap:4px;margin-bottom:2px!important}.gcg3 input{margin-bottom:3px!important}
+.gch2+.card h3{margin:7px 2px 3px}.gch2+.card .pf{margin:2px}.gch2+.card>details{margin:0 2px}
+.gca{padding:5px 7px;margin:4px 0;border-radius:10px}.gca .sm{margin-top:1px}.gca .gcp{margin-top:4px}
+.gcs{padding:4px 2px;gap:6px}.gcs .sm{margin:0}
+.gcd{display:flex;align-items:center;gap:5px;font-size:.9em}.gcd i{font-style:normal;font-weight:800;min-width:1.45em;height:1.45em;border-radius:50%;background:var(--ac);color:var(--bg);display:inline-flex;align-items:center;justify-content:center;flex:none}
+</style>
 </body>
 </html>
