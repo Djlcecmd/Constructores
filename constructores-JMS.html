@@ -1329,7 +1329,7 @@ GHCOST=[12500,25000,75000,150000,300000],
 /* tropa: [nombre, distrito, ayunt. de distrito para desbloquear, costos nivel 1..5] */
 GT={sb:['Súper Bárbaros',1,1,[0,12500,50000,125000,250000]],sa:['Arqueras Furtivas',1,1,[0,12500,50000,125000,250000]],sg:['Súper Gigantes',1,1,[7500,20000,75000,200000,400000]],br:['Arietes de Batalla',1,1,[7500,20000,75000,200000,400000]],mi:['Horda de Esbirros',1,2,[5000,12500,50000,125000,250000]],sw:['Súper Magos',2,1,[10000,25000,100000,250000,500000]],rb:['Globos Cohete',3,1,[0,25000,100000,250000,500000]],sk:['Barriles Esqueleto',3,1,[10000,25000,100000,250000,500000]],ff:['Fortaleza Voladora',3,2,[25000,50000,150000,300000,600000]],rc:['Carreta de Asalto',4,1,[0,25000,100000,250000,500000]],pk:['P.E.K.K.A Eléctrico',4,2,[10000,25000,100000,250000,500000]],hr:['Montapuercos',5,1,[10000,25000,100000,250000,500000]],sd:['Súper Dragones',5,2,[10000,25000,100000,250000,500000]],mg:['Gólem de Montaña',6,1,[0,50000,150000,300000,600000]],id:['Dragón Infernal',7,1,[0,35000,125000,275000]],sm:['Súper Mineros',8,1,[17500,50000,150000,300000]],ms:['Mega Chispitas',8,2,[37500,75000,200000,400000]]},
 /* hechizo: [nombre, distrito] */
-GS={he:['Curación',2],ju:['Salto',2],li:['Rayo',3],fr:['Escarcha',4],ra:['Furia',5],gy:['Cementerio',7],eh:['Rapidez infinita',8]},
+GS={he:['Curación',2,1,[0,25000,50000,100000,200000]],ju:['Salto',2,2,[10000,20000,40000,80000,160000]],li:['Rayo',3,2,[10000,20000,40000,80000,160000]],fr:['Escarcha',4,3,[15000,30000,60000,120000,250000]],ra:['Furia',5,1,[0,30000,60000,120000,250000]],gy:['Cementerio',7,2,[20000,40000,75000,150000]],eh:['Rapidez infinita',8,2,[25000,50000,125000,250000]]},
 /* ataques: [nombre, tropas, hechizos, cómo tirarlo]; van de más fuerte a más básico */
 GA=[
 ['Súper Mineros',['sm','br','sa'],['fr'],'Arietes abren, Mineros juntos por un lado y Escarcha sobre las defensas que más peguen.'],
@@ -1358,26 +1358,29 @@ const gcDH=(D,k)=>D.full?D.d[k]:(D.ch>=GHD[k][0]?1:0),gcHas=(D,id)=>gcDH(D,GT[id
 function gcArmies(D){const mine=gcMine().map(m=>({n:m.n,tr:m.tr,sp:m.sp,tip:'Tu ejército.',own:m.id,id:m.id})),base=GA.map((a,k)=>({n:a[0],tr:a[1],sp:a[2],tip:a[3],id:'b'+k}));
 const ok=base.filter(a=>a.tr.every(id=>gcHas(D,id)));return[...mine,...ok.slice(0,2)]}
 function gcRoute(D,t,A){const out=[],halls={};
-const need=A.tr.map(id=>{const[n,k,un,c]=GT[id],dh=gcDH(D,k),max=dh>=un?Math.min(dh,c.length):0,cur=max?Math.max(Math.min((S.set.gclv||{})[t+'|'+id]||0,c.length),c[0]?0:1):0;
+const need=[...A.tr,...A.sp].map(id=>{const[n,k,un,c]=GT[id]||GS[id],dh=gcDH(D,k),max=dh>=un?Math.min(dh,c.length):0,cur=max?Math.max(Math.min((S.set.gclv||{})[t+'|'+id]||0,c.length),c[0]?0:1):0;
 if(max<c.length){const to=Math.max(dh+1,un);if(to<=GHD[k].length&&D.ch>=GHD[k][to-1])halls[k]=to}
 return{id,n,k,un,c,dh,max,cur}});
 const row=(a,b,extra)=>`<div class="gcs"><div><b>${a}</b>${b}</div>${extra||''}</div>`,dist=k=>`<div class="gcd"><i>${k+1}</i>${GDN[k]}</div>`;
-const ord=x=>!x.max?2e9:x.cur>=x.max?1e9:x.c[x.cur];
+const ord=x=>!x.max?1e9:x.c[x.cur],done=[];
+const btns=x=>`<span class="gcl"><button data-gc2="lv" data-v="${x.id}:-1">−</button><b>${x.cur}</b><button data-gc2="lv" data-v="${x.id}:1" data-m="${x.max}">+</button></span>`;
 [...need].sort((a,b)=>ord(a)-ord(b)).forEach(x=>{if(!x.max){const ch=GHD[x.k][x.un-1];out.push(row('🔒 '+x.n,dist(x.k)+`<div class="sm">${D.ch<ch?`Se abre con Capital ${ch}`:`Sube el ayuntamiento de ese distrito a ${x.un}`}</div>`));return}
-const full=x.cur>=x.max;
-out.push(row(x.n,(full?'<div class="sm" style="color:var(--ok)">✔ Al máximo por ahora</div>':dist(x.k)+`<div class="sm"><b class="or">Nivel ${x.cur+1} · ${gcN(x.c[x.cur])}</b></div>`)+`<div class="sm">Tope actual ${x.max}</div>`,`<span class="gcl"><button data-gc2="lv" data-v="${x.id}:-1">−</button><b>${x.cur}</b><button data-gc2="lv" data-v="${x.id}:1" data-m="${x.max}">+</button></span>`))});
+if(x.cur>=x.max){done.push(row(x.n,`<div class="sm">Tope actual ${x.max}</div>`,btns(x)));return}
+out.push(`<div class="gcs gcp1" role="button" tabindex="0" data-gc2="up" data-v="${x.id}" data-n="${x.cur+1}" data-t="${x.n}"><div><b>${x.n}</b>${dist(x.k)}<div class="sm"><b class="or">Nivel ${x.cur+1} · ${gcN(x.c[x.cur])}</b></div><div class="sm">Tope actual ${x.max}</div></div>${btns(x)}</div>`)});
+if(!out.length)out.push('<p class="sm" style="color:var(--ok)">No falta nada de este ataque por ahora.</p>');
+if(done.length)out.push(`<details class="gcdone" data-o="gcm" ${OP.gcm?'open':''}><summary>✔ Al máximo (${done.length})</summary>${done.join('')}</details>`);
 const pend=need.filter(x=>x.max&&x.cur<x.max).sort((a,b)=>a.c[a.cur]-b.c[b.cur]);
-const hk=Object.entries(halls).sort((a,b)=>a[1]-b[1]).map(([k,to])=>row('Ayuntamiento nivel '+to,dist(+k)+`<div class="sm"><b class="or">${gcN(GHCOST[to-1])}</b> · sube el tope de tus tropas</div>`)).join('');
+const hk=Object.entries(halls).sort((a,b)=>a[1]-b[1]).map(([k,to])=>row('Ayuntamiento nivel '+to,dist(+k)+`<div class="sm"><b class="or">${gcN(GHCOST[to-1])}</b> · sube el tope de tus tropas y hechizos</div>`)).join('');
 const nx=D.ch<10?D.ch+1:0,nw=nx?Object.values(GT).filter(x=>GHD[x[1]][x[2]-1]===nx).map(x=>x[0]):[];
-return`<h3>RUTA DE MEJORAS</h3><div class="sm">Marca el nivel de cada tropa. Precios en oro capital, lo más barato arriba.</div>${out.join('')}
+return`<h3>RUTA DE MEJORAS</h3><div class="sm">Toca una mejora cuando ya la hayas subido. Precios en oro capital, lo más barato arriba.</div>${out.join('')}
 <div style="margin-top:10px"><b class="or">Haz ahora, en orden:</b><ol style="margin:6px 0;padding-left:20px">
-${pend.length?`<li>Sube ${pend.map(x=>`${x.n} (distrito ${x.k+1})`).join(', luego ')} hasta el tope.</li>`:'<li>Tus tropas de este ataque ya están al tope.</li>'}
+${pend.length?`<li>Sube ${pend.map(x=>`${x.n} (distrito ${x.k+1})`).join(', luego ')} hasta el tope.</li>`:'<li>Las tropas y hechizos de este ataque ya están al tope.</li>'}
 ${hk?'<li>Sube los ayuntamientos de distrito de abajo y vuelve a subir tropas.</li>':''}
 <li>Campamentos del ejército: más espacio es más fuerza.</li>
 <li>${nx?`Completa lo más barato que te pida el juego y sube a <b>Capital ${nx}</b> (${gcN(GHC[nx])})${nw.length?': abre '+nw.join(', '):''}.`:'Ya tienes la Capital al máximo.'}</li>
 <li>Defensas: al final.</li></ol>${hk}</div>`}
 function gcEdit(A){const chip=(k,id,n,on,lock)=>`<button class="acb${on?' on':''}" style="--a:var(--ac);${lock?'opacity:.45':''}" data-gc2="${k}" data-v="${id}">${lock?'🔒 ':''}${n}</button>`,D=GC.data[ctag(GC.sel)];
-return`<div class="sm">Toca para poner o quitar.</div><div class="gcp">${Object.entries(GT).map(([id,x])=>chip('tr',id,x[0],GX.tr.includes(id),!gcHas(D,id))).join('')}</div><div class="sm" style="margin-top:8px">Hechizos</div><div class="gcp">${Object.entries(GS).map(([id,x])=>chip('sp',id,x[0],GX.sp.includes(id),!gcDH(D,x[1]))).join('')}</div>
+return`<div class="sm">Toca para poner o quitar.</div><div class="gcp">${Object.entries(GT).map(([id,x])=>chip('tr',id,x[0],GX.tr.includes(id),!gcHas(D,id))).join('')}</div><div class="sm" style="margin-top:8px">Hechizos</div><div class="gcp">${Object.entries(GS).map(([id,x])=>chip('sp',id,x[0],GX.sp.includes(id),!(gcDH(D,x[1])>=x[2]))).join('')}</div>
 <input id="gcnm" placeholder="Nombre de tu ataque" value="${esc(GX.n)}" style="width:100%;margin:8px 0"><div class="gcp"><button class="chip" data-gc2="save">✔ Guardar</button><button class="chip" data-gc2="cancel">Cancelar</button></div>`}
 function gcBody(){const nom=i=>esc(S.set['cn'+(i+1)]||(ctag(i)?'Clan '+'ABCDEF'[i]:'')),bt=i=>{if(!ctag(i))return'';const B=bd(i),col=(B&&B.c)||CLC[i];return`<button class="cln${GC.sel===i?' sel':''}" style="--k:${col}" data-gc2="sel" data-v="${i}">${B?`<img src="${esc(B.u)}" alt="">`:''}<b>${nom(i)}</b></button>`},
 x='<path d="M6 6l12 12M18 6L6 18"/>',p='<path d="M9 4h6v3H9zM9 5.500H5V21h14V5.500h-4"/>',
@@ -1386,7 +1389,7 @@ const t=ctag(GC.sel),D=GC.data[t];let info='';
 if(GW)info='<p class="mu">Buscando…</p>';else if(GE)info=`<p style="color:#e8836b">${esc(GE)}</p>`;else if(!D)info='<p class="mu">Toca un clan o actualizar.</p>';
 else{const as=gcArmies(D),sel=as.find(a=>a.id===(S.set.gca||{})[t])||as.find(a=>!a.own)||as[0];
 info=`<div class="pf" style="margin-top:6px"><b>${esc(D.name||nom(GC.sel))}</b><b class="or">Capital ${D.ch}</b></div>${D.full?`<details data-o="gcd" ${OP.gcd?'open':''}><summary class="sm">Ver distritos</summary>${GDN.map((n,k)=>`<div class="pf"><span>${n}</span><span>${D.d[k]?'Nivel '+D.d[k]:'🔒'}</span></div>`).join('')}</details>`:'<p class="sm">La API no devolvió los distritos; la guía usa solo el nivel de Capital.</p>'}`;
-info+=GX?gcEdit():(D.ch<2?'<p class="mu">Con Capital 1 todavía no hay asaltos: sube a Capital 2.</p>':`<h3>ELIGE TU ATAQUE</h3>${as.map(a=>{const on=sel&&a.id===sel.id,rec=!a.own&&a.id===(as.find(q=>!q.own)||{}).id;return`<div class="gca${on?' on':''}"><button data-gc2="army" data-v="${a.id}"><b>${on?'● ':'○ '}${esc(a.n)}</b> ${rec?'<span class="or">★ recomendado</span>':''}<div class="sm">${a.tr.map(id=>GT[id][0]).join(' + ')}${a.sp.some(id=>gcDH(D,GS[id][1]))?' · Hechizos: '+a.sp.filter(id=>gcDH(D,GS[id][1])).map(id=>GS[id][0]).join(', '):''}</div></button>${on?`<div class="sm" style="margin-top:6px">${a.tip}</div><div class="gcp"><button class="chip" data-gc2="edit" data-v="${a.id}">✏️ ${a.own?'Editar':'Editar copia'}</button>${a.own?`<button class="chip" data-gc2="del" data-v="${a.id}">Borrar</button>`:''}</div>`:''}</div>`}).join('')}<button class="chip" data-gc2="new">＋ Mi propio ataque</button>${sel?gcRoute(D,t,sel):''}`)}
+info+=GX?gcEdit():(D.ch<2?'<p class="mu">Con Capital 1 todavía no hay asaltos: sube a Capital 2.</p>':`<h3>ELIGE TU ATAQUE</h3>${as.map(a=>{const on=sel&&a.id===sel.id,rec=!a.own&&a.id===(as.find(q=>!q.own)||{}).id;return`<div class="gca${on?' on':''}"><button data-gc2="army" data-v="${a.id}"><b>${on?'● ':'○ '}${esc(a.n)}</b> ${rec?'<span class="or">★ recomendado</span>':''}<div class="sm">${a.tr.map(id=>GT[id][0]).join(' + ')}${a.sp.length?' · Hechizos: '+a.sp.map(id=>GS[id][0]+(gcDH(D,GS[id][1])>=GS[id][2]?'':' 🔒')).join(', '):''}</div></button>${on?`<div class="sm" style="margin-top:6px">${a.tip}</div><div class="gcp"><button class="chip" data-gc2="edit" data-v="${a.id}">✏️ ${a.own?'Editar':'Editar copia'}</button>${a.own?`<button class="chip" data-gc2="del" data-v="${a.id}">Borrar</button>`:''}</div>`:''}</div>`}).join('')}<button class="chip" data-gc2="new">＋ Mi propio ataque</button>${sel?gcRoute(D,t,sel):''}`)}
 return`<div class="card"><div class="gcg3">${bt(2)}${bt(0)}${bt(1)}</div><div class="gcg3">${[3,4,5].map(box).join('')}</div>${info}</div>`}
 function gcH(){const D=GC.data[ctag(GC.sel)];return`<div class="gch2"><button class="gct" data-gc2="open">${GC.open?'▾':'▸'} GRAN CAPITAL${D&&!GC.open?' · '+esc(D.name||'')+' '+D.ch:''}</button><button class="rf${GW?' go':''}" data-gc2="find" title="Actualizar" aria-label="Actualizar capital" style="margin:0;padding:4px 12px"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 4v7h-7"/></svg></button></div>${GC.open?gcBody():''}`}
 document.addEventListener('click',e=>{const p=e.target.closest('[data-gcp]');if(p){GC.sel=+p.dataset.gcp;GE='';gcSv();return}
@@ -1395,7 +1398,8 @@ if(k==='open'){GC.open=GC.open?0:1;gcSv();if(GC.open&&!GC.data[t])return gcLoad(
 if(k==='find'){if(GW)return;GC.open=1;GX=0;gcSv();return gcLoad()}
 if(k==='sel'){if(GW)return;GC.sel=+v;GX=0;GE='';gcSv();return gcLoad()}
 if(k==='army'){S.set.gca[t]=v;sv()}
-else if(k==='lv'){const[id,s]=v.split(':'),L=S.set.gclv,q=t+'|'+id,n=Math.max(0,Math.min((L[q]||(GT[id][3][0]?0:1))+ +s,+s>0?+b.dataset.m:9));if(n)L[q]=n;else delete L[q];sv()}
+else if(k==='lv'){const[id,s]=v.split(':'),L=S.set.gclv,q=t+'|'+id,n=Math.max(0,Math.min((L[q]||((GT[id]||GS[id])[3][0]?0:1))+ +s,+s>0?+b.dataset.m:9));if(n)L[q]=n;else delete L[q];sv()}
+else if(k==='up'){if(!confirm('¿Subiste '+b.dataset.t+' a nivel '+b.dataset.n+'?'))return;S.set.gclv[t+'|'+v]=+b.dataset.n;sv()}
 else if(k==='new')GX={id:'m'+Date.now(),n:'',tr:[],sp:[]};
 else if(k==='edit'){const a=gcArmies(D).find(a=>a.id===v);GX={id:a.own||'m'+Date.now(),n:a.own?a.n:'Mi '+a.n,tr:[...a.tr],sp:[...a.sp]}}
 else if(k==='tr'||k==='sp'){const l=GX[k],i=l.indexOf(v);i<0?l.push(v):l.splice(i,1)}
@@ -1464,5 +1468,6 @@ sync()}
 .gcs{padding:4px 2px;gap:6px}.gcs .sm{margin:0}
 .gcd{display:flex;align-items:center;gap:5px;font-size:.9em}.gcd i{font-style:normal;font-weight:800;min-width:1.45em;height:1.45em;border-radius:50%;background:var(--ac);color:var(--bg);display:inline-flex;align-items:center;justify-content:center;flex:none}
 </style>
+<style>.gcp1{cursor:pointer}.gcp1>div{flex:1}.gcdone summary{padding:7px 2px;color:var(--ok);font-weight:700;cursor:pointer}</style>
 </body>
 </html>
