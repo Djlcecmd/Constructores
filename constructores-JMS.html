@@ -293,7 +293,7 @@ const filas=sig.map(({t,end})=>{const c=cuH({...t,a});if(c){const x=CU[cuId(t)];
 return`<div class="sg"><span class="sn">${esc(t.n.replace(/ \(BC\)$/,''))}</span><span class="sl">${t.lv==null?'':c?`Lv.${t.lv+1}→${t.lv+2}`:`Lv.${t.lv+1}`}</span>${c||'<span></span>'}<b style="color:${pc}" data-gl="${end*1000}">${gLeft(end*1000)}</b></div>`}).join(''),
 tot=Object.entries(sum).map(([k,v])=>`<span class="tv" style="color:${COS[k][1]}">${typeof gImg=='function'?gImg(COS[k][0]):''}${cuF(v)}</span>`).join('');
 return`<div class="sgb" data-bst="${esc(a.tag)}"><small>Acaban antes que la poción</small>${filas}${tot?`<div class="tot"><b>Total</b>${tot}</div>`:''}</div>`}
-function boostTop(){potSync();return S.acc.flatMap(boostRows).sort((x,y)=>x.fin-y.fin).map(r=>potBan(r.a,r.k,1,'c|'+r.a.tag+'|'+r.k,r.fin,true)+sigBox(r.a,r.sig,r.k)).join('')}
+function boostTop(){potSync();/* mismo tiempo en pantalla (al minuto): arriba la que tiene la mejora que termina antes */const n=now(),mn=r=>Math.floor((r.fin-n)/60),pr=r=>r.sig.length?r.sig[0].end:Number.MAX_SAFE_INTEGER;return S.acc.flatMap(boostRows).sort((x,y)=>mn(x)-mn(y)||pr(x)-pr(y)).map(r=>potBan(r.a,r.k,1,'c|'+r.a.tag+'|'+r.k,r.fin,true)+sigBox(r.a,r.sig,r.k)).join('')}
 document.addEventListener('click',ev=>{if(ev.target.closest('[data-ped]'))return;const b=ev.target.closest('[data-bst]');if(b)focusImp(b.dataset.bst,2)});
 const potName=a=>`<i style="display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;background:${a.col}"></i><span class="${potK(a)}">${esc(a.name)}</span>`;
 const potC=(k,s)=>k=='b'?'#e8955a':k=='s'?'#2ee6a8':s=='i'?'#c08cff':'#6f8dff';
