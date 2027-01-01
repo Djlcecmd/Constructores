@@ -195,7 +195,7 @@ function rayo(){const Z=[...document.querySelectorAll('.zp.on')],T=(document.tim
 Z.forEach(z=>{const L=[...z.children],s=L.find(c=>c.dataset.k==g)||L[x%L.length];L.forEach(c=>c.classList.toggle('hide',c!==s));z.querySelectorAll('svg').forEach(v=>v.getAnimations&&v.getAnimations().forEach(a=>{if(a.startTime!==0)a.startTime=0}))})}
 </script>
 <script>
-const gLeft=t=>{const m=Math.floor((t-Date.now())/6e4),d=Math.floor(m/1440);return(d?d+'d ':'')+Math.floor(m%1440/60)+'h '+m%60+'m'};
+const gLeft=t=>{const x=Math.max(0,Math.floor((t-Date.now())/1e3));if(x<3600)return fl(x||.1).replace('¡Listo!','0s');const m=x/60|0,d=m/1440|0,h=m%1440/60|0,mm=m%60;return[d&&d+'d',h&&h+'h',mm&&mm+'m'].filter(Boolean).join(' ')};
 </script>
 </head>
 <body>
@@ -401,7 +401,7 @@ S.acc.forEach(a=>{a.b=Math.min(7,a.b);a.l=Math.min(2,a.l)});S.set.ck=22;S.set.hp
 if(S.set.lt==null)S.set.lt=matchMedia('(prefers-color-scheme: light)').matches?1:0;
 const sv=np=>{try{localStorage.setItem('cot',JSON.stringify({acc:S.acc,set:S.set}))}catch(e){}if(!np)push()};
 const TYMX={c:16,h:16,l:16,b:12,g:10,f:3};function MXS(ty){const v=+S.set['mx_'+ty];return(v>0?v:TYMX[ty]||16)*86400}
-function fl(s){if(s<=0)return'¡Listo!';const d=s/86400|0,h=s%86400/3600|0,m=s%3600/60|0;return d?`${d}d ${h}h ${m}m`:h?`${h}h ${m}m`:m?`${m}m`:`${s|0}s`}
+function fl(s){if(s<=0)return'¡Listo!';const d=s/86400|0,h=s%86400/3600|0,m=s%3600/60|0;if(d||h)return[d&&d+'d',h&&h+'h',m&&m+'m'].filter(Boolean).join(' ');return m?`${m}m ${String(s%60|0).padStart(2,'0')}s`:`${s|0}s`}
 function fa(s){if(s<=0)return'Listo';return s>=86400?(s/86400|0)+'d':s>=3600?(s/3600|0)+'h':s>=60?(s/60|0)+'m':(s|0)+'s'}
 function fs(s){if(s<=0)return'Listo';const d=s/86400|0,h=s%86400/3600|0,m=s%3600/60|0;return d?`${d}d ${h}h`:h?`${h}h`:m?`${m}m`:`${s|0}s`}
 const fc=s=>{s=Math.max(0,s|0);return`${p2(s/3600|0)}:${p2(s%3600/60|0)}:${p2(s%60)}`};
@@ -943,7 +943,7 @@ if(!G.s3){G.s3=1;[['Árbol de Clashvidad','2026-12-01'],['Pase de oro de diciemb
 if(G.ev.some(e=>e.n==='Desafío de caza controlada')){G.ev=G.ev.filter(e=>e.n!=='Desafío de caza controlada');gStore()}
 /* aviso en Temporizadores: lo que acaba en menos de 48 h */
 function gSoon(){gLoad();const t=Date.now();return gList().map(e=>({n:e.n,a:e.i?Date.parse(e.i):0,b:Date.parse(e.f)})).filter(e=>e.a<=t&&e.b>t&&e.b-t<=1728e5).sort((p,q)=>p.b-q.b).map(e=>`<button class="tc ev acc lento gsoon" data-g="goev" style="--c:var(--ev)"><span class="tn">${esc(e.n)}</span><span class="evr"><b data-gl="${e.b}">${gLeft(e.b)}</b></span></button>`).join('')}
-setInterval(()=>document.querySelectorAll('[data-gl]').forEach(e=>e.textContent=gLeft(+e.dataset.gl)),3e4);
+setInterval(()=>document.querySelectorAll('[data-gl]').forEach(e=>e.textContent=gLeft(+e.dataset.gl)),1000);
 /* calendario compacto: un toque en el día */
 const gCal=(y,m,sel)=>{const f=(new Date(y,m,1).getDay()+6)%7,n=new Date(y,m+1,0).getDate(),nav=(k,x)=>{const d=new Date(y,m+k,1);return`<button data-gc="nav" data-y="${d.getFullYear()}" data-m="${d.getMonth()}">${x}</button>`};
 return`<div class="gch">${nav(-1,'‹')}<b>${new Date(y,m,1).toLocaleDateString('es',{month:'long',year:'numeric'}).replace(' de ',' ')}</b>${nav(1,'›')}</div><div class="gcg">${['Lu','Ma','Mi','Ju','Vi','Sá','Do'].map(d=>`<small>${d}</small>`).join('')}${'<span></span>'.repeat(f)}${Array.from({length:n},(_,i)=>{const k=y+'-'+m+'-'+(i+1);return`<button data-gc="day" data-d="${k}" class="${k===sel?'on':''}">${i+1}</button>`}).join('')}</div>`};
@@ -1298,5 +1298,17 @@ return`<div class="rdet"><div class="pf"><b style="color:${a.col}">${esc(a.name)
 let cwAt=0;async function cwPull(){const u=GSU();if(!u||document.hidden||now()-cwAt<300)return;cwAt=now();S.wr=S.wr||{};let ch=0;for(const i of CLN){if(!ctag(i))continue;try{const j=await(await fetch(u+'?clan='+encodeURIComponent(ctag(i)))).json();if(j.state){S.wr[i]=j;ch=1}}catch(e){}}if(ch){sv(1);if(!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))R()}}
 setTimeout(cwPull,1500);setInterval(cwPull,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)cwPull()});
 </script>
+<style>
+body .pbn{font-size:.9rem}
+body .tc.ev .evr b{font-size:.9rem}
+body .pbn .pr{font-size:1em}
+body .pbn .pr b{font-size:1em}
+body .sgb{font-size:.9rem}
+body .sgb>small{font-size:.82rem}
+body .sg{grid-template-columns:minmax(0,1fr) auto auto auto;column-gap:7px}
+body .sg .sn{white-space:normal;line-height:1.15}
+body .sg>:not(.sn){white-space:nowrap}
+body .rchips .acb.sel{background:var(--a);color:#14110f;border-color:var(--a);box-shadow:0 0 0 2px var(--cd),0 0 0 4px var(--a)}
+</style>
 </body>
 </html>
