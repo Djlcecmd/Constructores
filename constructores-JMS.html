@@ -190,9 +190,9 @@ header #syi.ok{color:var(--ac)}header #syi.bad{color:#e5484d}header #syi.spin{co
 @keyframes ver{to{visibility:visible}}
 </style>
 <script>
-/* rayo: todos los latidos parten del mismo reloj y cada tipo de poción sale a la vez */
-function rayo(){const Z=[...document.querySelectorAll('.zp.on')],T=(document.timeline&&document.timeline.currentTime)||performance.now(),x=Math.floor(T/4400),U=['pb','pl','ct','sb','sl'].filter(k=>Z.some(z=>z.querySelector('[data-k="'+k+'"]'))),g=U[x%U.length];
-Z.forEach(z=>{const L=[...z.children],s=L.find(c=>c.dataset.k==g)||L[x%L.length];L.forEach(c=>c.classList.toggle('hide',c!==s));z.querySelectorAll('svg').forEach(v=>v.getAnimations&&v.getAnimations().forEach(a=>{if(a.startTime!==0)a.startTime=0}))})}
+/* rayo: 2 latidos (2,2 s) por icono y pasa al siguiente de esa cuenta */
+function rayo(){const Z=[...document.querySelectorAll('.zp.on')],T=(document.timeline&&document.timeline.currentTime)||performance.now(),x=Math.floor(T/2200);
+Z.forEach(z=>{const L=[...z.children],s=L[x%L.length];L.forEach(c=>c.classList.toggle('hide',c!==s));z.querySelectorAll('svg').forEach(v=>v.getAnimations&&v.getAnimations().forEach(a=>{if(a.startTime!==0)a.startTime=0}))})}
 </script>
 <script>
 const gLeft=t=>{const x=Math.max(0,Math.floor((t-Date.now())/1e3));if(x<3600)return fl(x||.1).replace('¡Listo!','0s');const m=x/60|0,d=m/1440|0,h=m%1440/60|0,mm=m%60;return[d&&d+'d',h&&h+'h',mm&&mm+'m'].filter(Boolean).join(' ')};
